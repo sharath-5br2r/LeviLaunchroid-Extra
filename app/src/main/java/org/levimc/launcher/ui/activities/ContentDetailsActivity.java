@@ -1,9 +1,14 @@
 package org.levimc.launcher.ui.activities;
 
+import android.app.Dialog;
 import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.WindowManager;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -12,13 +17,19 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import android.widget.ImageView;
+import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 
 import android.widget.Toast;
 
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.viewpager2.widget.ViewPager2;
 
 import com.bumptech.glide.Glide;
 import com.google.android.material.button.MaterialButton;
@@ -26,12 +37,19 @@ import com.google.android.material.button.MaterialButton;
 import org.levimc.launcher.R;
 import org.levimc.launcher.core.content.ContentImporter;
 import org.levimc.launcher.core.curseforge.CurseForgeClient;
+import org.levimc.launcher.core.discord.DiscordRpcManager;
 import org.levimc.launcher.core.curseforge.models.Content;
+import org.levimc.launcher.core.curseforge.models.ContentCategory;
 import org.levimc.launcher.core.curseforge.models.ContentFile;
+import org.levimc.launcher.core.curseforge.models.ContentScreenshot;
 import org.levimc.launcher.core.versions.GameVersion;
 import org.levimc.launcher.core.versions.VersionManager;
+import org.levimc.launcher.ui.adapter.CurseForgeGalleryAdapter;
+import org.levimc.launcher.ui.adapter.CurseForgeScreenshotPageAdapter;
+import org.levimc.launcher.ui.adapter.CurseForgeScreenshotThumbAdapter;
 import org.levimc.launcher.settings.FeatureSettings;
 import org.levimc.launcher.util.LauncherStorage;
+import org.levimc.launcher.util.UIHelper;
 
 
 
@@ -39,8 +57,14 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -54,13 +78,22 @@ public class ContentDetailsActivity extends BaseActivity {
     private ImageView icon;
     private TextView title;
     private TextView author;
-    private TextView metadata;
+    private TextView statDownloads;
+    private TextView statLikes;
+    private TextView statUpdated;
+    private TextView detailCategories;
 
     private WebView summary;
     
     private MaterialButton btnInstall;
     private MaterialButton btnBrowser;
     private ProgressBar progressBar;
+    private RadioGroup detailTabs;
+    private RecyclerView galleryRecycler;
+    private TextView galleryEmpty;
+    private CurseForgeGalleryAdapter galleryAdapter;
+    private Dialog viewerDialog;
+    private final List<ContentScreenshot> videoItems = new ArrayList<>();
 
     private ExecutorService downloadExecutor = Executors.newSingleThreadExecutor();
     private ContentImporter contentImporter;
@@ -90,6 +123,8 @@ public class ContentDetailsActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        DiscordRpcManager.getInstance().reportScreen(DiscordRpcManager.SCREEN_CURSEFORGE, R.string.rpc_curseforge_project,
+                content != null ? content.name : null);
         if (summary != null) {
             summary.onResume();
         }
@@ -98,6 +133,7 @@ public class ContentDetailsActivity extends BaseActivity {
     @Override
     protected void onPause() {
         super.onPause();
+        DiscordRpcManager.getInstance().clearScreen(DiscordRpcManager.SCREEN_CURSEFORGE);
         if (summary != null) {
             summary.onPause();
         }
@@ -117,7 +153,9 @@ public class ContentDetailsActivity extends BaseActivity {
     private void initWebView() {
         summary.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         WebSettings settings = summary.getSettings();
-        settings.setJavaScriptEnabled(false);
+        // Descriptions come from CurseForge project pages; embedded YouTube
+        // players are iframes that need JS, so it stays enabled here.
+        settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(false);
         settings.setDatabaseEnabled(false);
         settings.setLoadWithOverviewMode(true);
@@ -127,6 +165,7 @@ public class ContentDetailsActivity extends BaseActivity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setLoadsImagesAutomatically(true);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        UIHelper.applyYoutubeCompatibleUserAgent(summary);
         summary.setVerticalScrollBarEnabled(false);
         summary.setHorizontalScrollBarEnabled(false);
         summary.setWebViewClient(new WebViewClient() {
@@ -158,16 +197,60 @@ public class ContentDetailsActivity extends BaseActivity {
         icon = findViewById(R.id.detail_icon);
         title = findViewById(R.id.detail_title);
         author = findViewById(R.id.detail_author);
-        metadata = findViewById(R.id.detail_metadata);
+        statDownloads = findViewById(R.id.stat_downloads);
+        statLikes = findViewById(R.id.stat_likes);
+        statUpdated = findViewById(R.id.stat_updated);
+        detailCategories = findViewById(R.id.detail_categories);
         summary = findViewById(R.id.detail_summary);
         btnInstall = findViewById(R.id.btn_install_header);
         btnBrowser = findViewById(R.id.btn_browser);
         progressBar = findViewById(R.id.download_progress);
-        
+        detailTabs = findViewById(R.id.detail_tabs);
+        galleryRecycler = findViewById(R.id.gallery_recycler);
+        galleryEmpty = findViewById(R.id.gallery_empty);
+
+        galleryRecycler.setLayoutManager(new GridLayoutManager(this, 3));
+        galleryRecycler.setItemAnimator(null);
+        galleryRecycler.setNestedScrollingEnabled(false);
+        galleryAdapter = new CurseForgeGalleryAdapter(this::openScreenshot);
+        galleryRecycler.setAdapter(galleryAdapter);
+        applyGridSpan();
+
+        detailTabs.setOnCheckedChangeListener((group, checkedId) -> {
+            boolean gallery = checkedId == R.id.tab_gallery;
+            summary.setVisibility(gallery ? View.GONE : View.VISIBLE);
+            boolean hasShots = galleryAdapter.getItemCount() > 0;
+            galleryRecycler.setVisibility(gallery && hasShots ? View.VISIBLE : View.GONE);
+            galleryEmpty.setVisibility(gallery && !hasShots ? View.VISIBLE : View.GONE);
+        });
+
         initWebView();
-        
+
         btnInstall.setOnClickListener(v -> onInstallClick());
         btnBrowser.setOnClickListener(v -> onBrowserClick());
+        btnBrowser.setOnLongClickListener(v -> {
+            if (content.links == null || content.links.websiteUrl == null) return false;
+            ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            clipboard.setPrimaryClip(ClipData.newPlainText("url", content.links.websiteUrl));
+            Toast.makeText(this, R.string.link_copied, Toast.LENGTH_SHORT).show();
+            return true;
+        });
+    }
+
+    private void applyGridSpan() {
+        galleryRecycler.post(() -> {
+            int width = galleryRecycler.getWidth();
+            if (width == 0) return;
+            int cell = Math.round(110 * getResources().getDisplayMetrics().density);
+            int span = Math.max(3, Math.min(6, width / cell));
+            ((GridLayoutManager) galleryRecycler.getLayoutManager()).setSpanCount(span);
+        });
+    }
+
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        applyGridSpan();
     }
 
     private void bindData() {
@@ -179,24 +262,47 @@ public class ContentDetailsActivity extends BaseActivity {
             author.setVisibility(View.GONE);
         }
 
-        StringBuilder info = new StringBuilder();
-        double count = content.downloadCount;
-        if (count >= 1000000) {
-            info.append(String.format(java.util.Locale.getDefault(), "%.1fM", count / 1000000.0));
-        } else if (count >= 1000) {
-            info.append(String.format(java.util.Locale.getDefault(), "%.1fK", count / 1000.0));
+        statDownloads.setText(getString(R.string.stat_downloads_format, formatCount(content.downloadCount)));
+        View likesRow = findViewById(R.id.stat_likes_row);
+        if (content.thumbsUpCount > 0) {
+            likesRow.setVisibility(View.VISIBLE);
+            statLikes.setText(getString(R.string.stat_likes_format, formatCount(content.thumbsUpCount)));
         } else {
-            info.append((long) count);
+            likesRow.setVisibility(View.GONE);
         }
-        info.append(" downloads");
-        if (content.categories != null && !content.categories.isEmpty() && content.categories.get(0) != null) {
-            info.append("  ·  ").append(content.categories.get(0).name);
-        }
+        View updatedRow = findViewById(R.id.stat_updated_row);
         if (content.dateModified != null && content.dateModified.length() >= 10) {
-            info.append("  ·  ").append(content.dateModified, 0, 10);
+            updatedRow.setVisibility(View.VISIBLE);
+            statUpdated.setText(getString(R.string.stat_updated_format, content.dateModified.substring(0, 10)));
+        } else {
+            updatedRow.setVisibility(View.GONE);
         }
-        metadata.setText(info.toString());
-        org.levimc.launcher.ui.widget.UiKit.applyPrimary(btnInstall);
+        if (content.categories != null && !content.categories.isEmpty()) {
+            StringBuilder names = new StringBuilder();
+            for (int i = 0; i < content.categories.size(); i++) {
+                ContentCategory category = content.categories.get(i);
+                if (category == null || category.name == null) continue;
+                if (names.length() > 0) names.append(" · ");
+                names.append(category.name);
+            }
+            if (names.length() > 0) {
+                detailCategories.setVisibility(View.VISIBLE);
+                detailCategories.setText(names.toString());
+            } else {
+                detailCategories.setVisibility(View.GONE);
+            }
+        } else {
+            detailCategories.setVisibility(View.GONE);
+        }
+        org.levimc.launcher.util.PersonalizationManager personalization =
+                new org.levimc.launcher.util.PersonalizationManager(this);
+        if (personalization.hasCustomAccent()) {
+            btnInstall.setBackgroundTintList(android.content.res.ColorStateList.valueOf(personalization.getAccentColor()));
+            int onAccent = android.graphics.Color.luminance(personalization.getAccentColor()) > 0.42f
+                    ? android.graphics.Color.BLACK : android.graphics.Color.WHITE;
+            btnInstall.setTextColor(onAccent);
+            btnInstall.setIconTint(android.content.res.ColorStateList.valueOf(onAccent));
+        }
         if (content.logo != null && content.logo.thumbnailUrl != null) {
             Glide.with(this)
                     .load(content.logo.thumbnailUrl)
@@ -204,6 +310,48 @@ public class ContentDetailsActivity extends BaseActivity {
                     .placeholder(R.drawable.ic_minecraft_cube)
                     .error(R.drawable.ic_minecraft_cube)
                     .into(icon);
+        }
+
+        applyGalleryItems();
+    }
+
+    private String formatCount(double count) {
+        if (count >= 1000000) {
+            return String.format(java.util.Locale.getDefault(), "%.1fM", count / 1000000.0);
+        }
+        if (count >= 1000) {
+            return String.format(java.util.Locale.getDefault(), "%.1fK", count / 1000.0);
+        }
+        return String.valueOf((long) count);
+    }
+
+    private void applyGalleryItems() {
+        if (viewerDialog != null && viewerDialog.isShowing()) return;
+        List<ContentScreenshot> items = new ArrayList<>();
+        if (content.screenshots != null) items.addAll(content.screenshots);
+        items.addAll(videoItems);
+        galleryAdapter.setScreenshots(items);
+
+        boolean hasItems = !items.isEmpty();
+        RadioButton tabGallery = detailTabs.findViewById(R.id.tab_gallery);
+        tabGallery.setVisibility(hasItems ? View.VISIBLE : View.GONE);
+        RadioButton tabDescription = detailTabs.findViewById(R.id.tab_description);
+        LinearLayout.LayoutParams chipParams = (LinearLayout.LayoutParams) tabDescription.getLayoutParams();
+        chipParams.weight = hasItems ? 1f : 2f;
+        tabDescription.setLayoutParams(chipParams);
+    }
+
+    private void extractVideos(String html) {
+        Set<String> ids = new LinkedHashSet<>();
+        Matcher matcher = Pattern.compile(
+                "(?:youtube\\.com/(?:embed/|watch\\?v=|shorts/)|youtu\\.be/)([A-Za-z0-9_-]{6,})").matcher(html);
+        while (matcher.find()) {
+            ids.add(matcher.group(1));
+        }
+        videoItems.clear();
+        int n = 1;
+        for (String id : ids) {
+            videoItems.add(ContentScreenshot.video(id, getString(R.string.screenshot_video_title, n++)));
         }
     }
 
@@ -213,6 +361,8 @@ public class ContentDetailsActivity extends BaseActivity {
             public void onSuccess(String result) {
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed() || summary == null || result == null || result.isEmpty()) return;
+                    extractVideos(result);
+                    applyGalleryItems();
                     String html = "<html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
                             + "<style>body{color:" + getHexColor(R.color.on_surface)
                             + ";font-family:sans-serif;font-size:13px;line-height:1.5;overflow-wrap:anywhere;"
@@ -231,6 +381,63 @@ public class ContentDetailsActivity extends BaseActivity {
             public void onError(Throwable error) {
             }
         });
+    }
+
+    private void openScreenshot(int position) {
+        List<ContentScreenshot> items = galleryAdapter.getScreenshots();
+        if (items == null || items.isEmpty()) return;
+        Dialog dialog = new Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
+        dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED);
+        viewerDialog = dialog;
+        dialog.setContentView(R.layout.dialog_screenshot_viewer);
+
+        ViewPager2 pager = dialog.findViewById(R.id.viewer_pager);
+        TextView counter = dialog.findViewById(R.id.viewer_counter);
+        TextView title = dialog.findViewById(R.id.viewer_title);
+        ImageButton prev = dialog.findViewById(R.id.viewer_prev);
+        ImageButton next = dialog.findViewById(R.id.viewer_next);
+        RecyclerView thumbs = dialog.findViewById(R.id.viewer_thumbs);
+        dialog.findViewById(R.id.viewer_close).setOnClickListener(v -> dialog.dismiss());
+        CurseForgeScreenshotPageAdapter pageAdapter = new CurseForgeScreenshotPageAdapter(items);
+        dialog.setOnDismissListener(d -> {
+            viewerDialog = null;
+            pageAdapter.stopPlayback();
+            pager.post(pageAdapter::destroyWebViews);
+        });
+
+        pager.setAdapter(pageAdapter);
+        CurseForgeScreenshotThumbAdapter thumbAdapter = new CurseForgeScreenshotThumbAdapter(items,
+                pos -> pager.setCurrentItem(pos, true));
+        pager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageSelected(int pos) {
+                updateViewerChrome(counter, title, prev, next, items, pos);
+                thumbAdapter.setSelected(pos);
+                thumbs.scrollToPosition(pos);
+            }
+        });
+
+        prev.setOnClickListener(v -> pager.setCurrentItem(pager.getCurrentItem() - 1, true));
+        next.setOnClickListener(v -> pager.setCurrentItem(pager.getCurrentItem() + 1, true));
+
+        thumbs.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
+        thumbs.setItemAnimator(null);
+        thumbs.setAdapter(thumbAdapter);
+
+        pager.setCurrentItem(position, false);
+        updateViewerChrome(counter, title, prev, next, items, position);
+        dialog.show();
+    }
+
+    private void updateViewerChrome(TextView counter, TextView title, ImageButton prev, ImageButton next,
+                                    List<ContentScreenshot> items, int pos) {
+        counter.setText(getString(R.string.page_counter, pos + 1, items.size()));
+        ContentScreenshot screenshot = items.get(pos);
+        boolean hasTitle = screenshot.title != null && !screenshot.title.isEmpty();
+        title.setVisibility(hasTitle ? View.VISIBLE : View.GONE);
+        title.setText(hasTitle ? screenshot.title : null);
+        prev.setVisibility(pos > 0 ? View.VISIBLE : View.GONE);
+        next.setVisibility(pos < items.size() - 1 ? View.VISIBLE : View.GONE);
     }
 
     private void onInstallClick() {

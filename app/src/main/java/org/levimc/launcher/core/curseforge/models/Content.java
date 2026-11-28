@@ -17,12 +17,16 @@ public class Content implements Serializable {
     public int status;
     @SerializedName("downloadCount")
     public long downloadCount;
+    @SerializedName("thumbsUpCount")
+    public long thumbsUpCount;
     @SerializedName("categories")
     public List<ContentCategory> categories;
     @SerializedName("authors")
     public List<ContentAuthor> authors;
     @SerializedName("logo")
     public ContentAsset logo;
+    @SerializedName("screenshots")
+    public List<ContentScreenshot> screenshots;
     @SerializedName("latestFiles")
     public List<ContentFile> latestFiles;
     @SerializedName("dateModified")

@@ -1,22 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
 <!-- NOTE: Keep this file aligned with the English default (values/strings.xml):
      same resource keys and order, comments, sections, XML structure, and formatting
      (including indentation, spaces, and blank lines).
 
      Translations must remain grammatically and linguistically correct for the target
      language. Locale-specific plural forms may differ when required by the language.
-     Do not change placeholders or resource attributes. -->
-
-<resources>
+     Do not change placeholders or resource attributes. --><resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncher</string>
-    <string name="minecraft">Minecraft</string>
     <string name="launch">Başlat</string>
     <string name="beta_badge">Beta</string>
     <string name="debug_badge">Hata Ayıklama</string>
     <string name="cursor">İmleç</string>
     <string name="bedrock_edition">Bedrock Sürümü</string>
     <string name="current_instance">Mevcut Örnek</string>
-
     <!-- Mods -->
     <string name="mods_title">Modlar (%d)</string>
     <string name="mods_section_title">Modlar</string>
@@ -27,13 +23,11 @@
     <string name="mod_load_order">Yükleme sırası: %d</string>
     <string name="drag_to_reorder">Yeniden sıralamak için sürükle</string>
     <string name="mod_reordered">Mod sırası güncellendi</string>
-
     <!-- About -->
     <string name="about_title">☕ Hakkında</string>
     <string name="copyright">©2024–2026 LeviMC. Tüm hakları saklıdır.</string>
     <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLaunchroid</string>
     <string name="font_license">Bu uygulama Misans yazı tipini kullanmaktadır.</string>
-    <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLauncher-Android</string>
     <string name="quick_actions_title">Hızlı İşlemler</string>
     <string name="content_mgmt_section_title">İçerik Yönetimi</string>
     <string name="misc_section_title">Çeşitli</string>
@@ -42,14 +36,12 @@
     <string name="import_apk_subtitle">Minecraft\'ı APK veya APKS dosyasından yükle</string>
     <string name="ms_add_account">Hesap Ekle</string>
     <string name="ms_add_account_subtitle">Microsoft ile giriş yap</string>
-
     <!-- Dialogs -->
     <string name="content_detected_title">İçerik Algılandı</string>
     <string name="content_detected_message">Oyunu şimdi başlatmak istiyor musunuz?\n\nDosya: %s</string>
     <string name="launch_now">Şimdi Başlat</string>
     <string name="launch_later">Sonra Başlat</string>
     <string name="loading">Yükleniyor…</string>
-
     <string name="import_confirmation_title">Modları İçe Aktar</string>
     <string name="import_confirmation_message">Seçilen %d mod dosyasını içe aktarmak istediğinizden emin misiniz?</string>
     <string name="import_so_plugin_title">SO Eklentisi İçe Aktar</string>
@@ -63,42 +55,30 @@
     <string name="skip">Atla</string>
     <string name="confirm">Onayla</string>
     <string name="retry">Yeniden Dene</string>
-
     <string name="installed_packages">Yüklü Paketler</string>
     <string name="local_custom">Yerel Özel</string>
-
     <!-- Permissions -->
     <string name="grant_permission">İzin Ver</string>
     <string name="cancel">İptal</string>
-
     <!-- Feedback -->
     <string name="files_processed">%d mod dosyası başarıyla işlendi</string>
     <string name="user_cancelled">İçe aktarma kullanıcı tarafından iptal edildi</string>
-
-
     <string name="exit">Çıkış</string>
-
     <string name="overlay_permission_message">Lütfen katman iznini verin</string>
     <string name="overlay_permission_denied_message">Lütfen katman iznini verin; aksi hâlde günlük penceresi görüntülenemez.</string>
     <string name="overlay_permission_not_granted">Katman izni verilmedi</string>
-
     <string name="import_apk">APK İçe Aktar</string>
     <string name="install">Yükle</string>
     <string name="version_name">Sürüm adı</string>
     <string name="name_invalid">Bu ad kullanılamaz veya zaten alınmış!</string>
     <string name="install_done">Yükleme tamamlandı, sürüm: %1$s</string>
-
     <string name="illegal_apk_title">Geçersiz APK</string>
     <string name="not_mc_apk">Bu bir Minecraft APK\'sı değil</string>
     <string name="not_apk_or_apks">Lütfen bir APK veya APKS dosyası seçin</string>
-
     <string name="not_found_version">Sürüm bulunamadı</string>
-
     <string name="installing_title">Yükleniyor…</string>
     <string name="installing_message">Lütfen bekleyin, Minecraft yükleniyor</string>
-
     <string name="enable_debug_log">Hata Ayıklama Günlüğünü Etkinleştir</string>
-
     <string name="settings_title">Ayarlar</string>
     <string name="settings_desc">Başlatıcı ayarlarınız</string>
     <string name="settings_subtitle">Genel başlatıcı seçeneklerini yapılandır</string>
@@ -113,11 +93,8 @@
     <string name="settings_personalize_wallpaper">Duvar kağıdı</string>
     <string name="settings_current_version">Mevcut sürüm</string>
     <string name="settings_theme_desc">Uygulama temasını seçin</string>
-
-
     <string name="unknown_sources_permission_title">Yükleme İzni</string>
     <string name="unknown_sources_permission_message">Bu uygulamayı yüklemek veya güncellemek için bilinmeyen uygulamaların yüklenmesine izin verin. "İzin Ver"e tıklayarak sistem ayarlarını açın, bu uygulama için izni etkinleştirin ve devam etmek için geri dönün.</string>
-
     <string name="check_update">Güncellemeleri Kontrol Et</string>
     <string name="version_prefix">Sürüm: </string>
     <string name="unknown_error">Bilinmeyen hata</string>
@@ -129,7 +106,6 @@
     <string name="preloader_sigs_update_success">Çalışma zamanı verileri güncellendi</string>
     <string name="preloader_sigs_update_failed">Çalışma zamanı verileri güncellenemedi: %1$s</string>
     <string name="preloader_sigs_no_remote_url">Çalışma zamanı verileri güncelleme URL adresi yapılandırılmamış</string>
-
     <string name="dialog_title_no_version">Sürüm Seçilmedi</string>
     <string name="dialog_message_no_version">Lütfen başlatmadan önce bir oyun sürümü seçin.</string>
     <string name="dialog_title_version_isolation">Sürüm Yalıtımı Gerekli</string>
@@ -145,19 +121,10 @@
     <string name="dialog_positive_ok">Tamam</string>
     <string name="delete_account_title">Hesabı Sil</string>
     <string name="delete_account_confirm">Bu hesabı silmek istediğinizden emin misiniz?</string>
-
-
-    <string name="new_version_found">Yeni sürüm bulundu: %1$s</string>
-    <string name="update_question">En son sürümü indirip yüklemek istiyor musunuz?</string>
-    <string name="download_update">Güncellemeyi İndir</string>
-    <string name="ignore_this_version">Bu sürümü yoksay</string>
-    <string name="update_progress">İndirme ilerlemesi: %1$d%%</string>
     <string name="update_failed">İndirme başarısız: %1$s</string>
     <string name="install_failed">Güncelleme yüklenemiyor: %1$s</string>
     <string name="already_latest_version">Zaten en son sürüm (%1$s)</string>
-    <string name="version_ignored">Bu sürüm yoksayıldı</string>
     <string name="downloading_update">Güncelleme indiriliyor…</string>
-
     <string name="repair_libs_in_progress">Oyun kütüphane dosyaları onarılıyor…</string>
     <string name="repair_completed">Onarım Tamamlandı</string>
     <string name="repair_libs_success_message">Oyun kütüphane dosyaları başarıyla onarıldı. Artık oyunu başlatabilirsiniz.</string>
@@ -178,14 +145,12 @@
     <string name="theme_follow_system">Sistemi Takip Et</string>
     <string name="theme_light">Açık Mod</string>
     <string name="theme_dark">Koyu Mod</string>
-
     <string name="error_no_browser">Kullanılabilir tarayıcı yok</string>
     <!-- License & Security -->
-    <string name="eula_title">LeviLauncher lisans sözleşmesi</string>
-    <string name="eula_message"><b>LeviLauncher\'a Hoş Geldiniz</b>\n\nBu yazılımı kullanarak aşağıdakileri kabul etmiş olursunuz:\n\n• Bu <b>resmi olmayan</b> bir Minecraft başlatıcısıdır\n• <b>Lisanslı</b> bir Minecraft kopyasına sahip olmanız gerekir\n• Her türlü korsan kullanım veya hile yasaktır\n• Modlar/kaynak paketleri kendi sorumluluğunuzda kullanılır\n• Mojang/Microsoft ile bağlantılı değildir\n\nKullanmaya devam etmek kabul anlamına gelir</string>
+    <string name="eula_title">LeviLauncher Modder Lisans Sözleşmesi</string>
+    <string name="eula_message"><b>LeviLauncher Modder\'a Hoş Geldiniz</b>\n\nBu yazılımı kullanarak aşağıdakileri kabul etmiş olursunuz:\n\n• Bu <b>resmi olmayan</b> bir Minecraft başlatıcısıdır\n• <b>Lisanslı</b> bir Minecraft kopyasına sahip olmanız gerekir\n• Her türlü korsan kullanım veya hile yasaktır\n• Modlar/kaynak paketleri kendi sorumluluğunuzda kullanılır\n• Mojang/Microsoft ile bağlantılı değildir\n\nKullanmaya devam etmek kabul anlamına gelir</string>
     <string name="eula_agree">Kabul Et</string>
     <string name="eula_exit">Reddet</string>
-
     <string name="allow_unknown_sources">Devam etmeden önce lütfen bilinmeyen kaynaklardan yüklemeye izin verin</string>
     <!-- Version Management -->
     <string name="dialog_title_delete_version">Sürümü Sil</string>
@@ -203,10 +168,8 @@
     <string name="invalid_mcmod_package_message">Bir .mcmod, tam olarak mods/&lt;name&gt;/ klasörünün içeriğini barındırır: kökünde manifest.json bulunmalı; \"name\" klasör adı olmalı, \"type\": \"preload-native\" olmalı ve \"entry\" bir .so dosyasını göstermelidir.</string>
     <string name="mod_import_refused_by_packages">mods/%1$s içine aktarılamıyor: %2$s. Bunun yerine paket yöneticisiyle güncelleyin veya kaldırın.</string>
     <string name="error_versions">Hatalı Sürümler</string>
-
     <string name="dialog_title_delete_mod">Modu Sil</string>
     <string name="dialog_message_delete_mod">Bu modu silmek istediğinizden emin misiniz?</string>
-
     <string name="version_isolation">Sürüm Yalıtımı</string>
     <string name="launch_vertically">Dikey Başlat</string>
     <string name="launch_vertically_desc">Oyunu dikey modda başlatmaya zorla</string>
@@ -239,7 +202,7 @@
     <string name="instance_delete_confirm_title">Örneği Sil</string>
     <string name="instance_delete_confirm_msg">Bu örneği silmek istediğinizden emin misiniz? Dünyalar dahil tüm veriler kalıcı olarak kaldırılacak.</string>
     <string name="instance_backup_title">Örneği Yedekle</string>
-    <string name="instance_backup_desc">Bu örneğin tam yedeklemesini İndirilenler/LeviLauncher/Yedekler konumuna oluştur.</string>
+    <string name="instance_backup_desc">Bu örneğin tam yedeklemesini İndirilenler/LeviLauncher Modder/Yedekler konumuna oluştur.</string>
     <string name="instance_backup_button">Örneği Yedekle</string>
     <string name="instance_backup_confirm_message">Bu örneğin tam yedeği şimdi oluşturulsun mu? Yedekleme sırasında dosyaların değişmemesi için Minecraft çalışıyorsa önce çıkın.</string>
     <string name="instance_backup_in_progress">Örnek yedekleniyor…</string>
@@ -267,7 +230,6 @@
     <string name="instance_restore_success_message">Geri yüklendi: %1$s</string>
     <string name="instance_restore_failed_title">Geri Yükleme Başarısız</string>
     <string name="instance_restore_failed_message">Yedek geri yüklenemedi:\n%1$s</string>
-
     <!-- Language Setting -->
     <!-- Keep English at the top (default language). -->
     <!-- Sort all other languages alphabetically by their display name. -->
@@ -283,7 +245,6 @@
     <string name="spanish">Español (Spanish)</string>
     <string name="turkish">Türkçe (Turkish)</string>
     <string name="vietnamese">Tiếng Việt (Vietnamese)</string>
-
     <!-- Version Rename -->
     <string name="rename_version_title">Sürümü Yeniden Adlandır</string>
     <string name="rename_version_message">Bu sürüm için yeni bir ad girin:</string>
@@ -292,7 +253,6 @@
     <string name="rename_success">Sürüm başarıyla yeniden adlandırıldı</string>
     <string name="rename_failed">Yeniden adlandırma başarısız: %1$s</string>
     <string name="cannot_rename_installed">Yüklü sürümler yeniden adlandırılamaz</string>
-
     <!-- Content Management -->
     <string name="content_management">İçerik Yönetimi</string>
     <string name="worlds_title">Dünyalar</string>
@@ -324,7 +284,6 @@
     <string name="import_success">İçe aktarma başarıyla tamamlandı</string>
     <string name="import_failed">İçe aktarma başarısız</string>
     <string name="import_addon_success">Eklenti içe aktarıldı: %1$d kaynak paketi, %2$d davranış paketi</string>
-
     <!-- World Management -->
     <string name="world_size">Boyut: %s</string>
     <string name="world_last_played">Son oynama: %s</string>
@@ -336,7 +295,6 @@
     <string name="backup">Yedekle</string>
     <string name="delete">Sil</string>
     <string name="delete_pack">Sil</string>
-
     <!-- Resource Pack Management -->
     <string name="import_resource_pack">Kaynak Paketi İçe Aktar</string>
     <string name="import_behavior_pack">Davranış Paketi İçe Aktar</string>
@@ -344,7 +302,6 @@
     <string name="delete_resource_pack">Kaynak Paketini Sil</string>
     <string name="delete_skin_pack">Deri Paketini Sil</string>
     <string name="delete_behavior_pack">Davranış Paketini Sil</string>
-
     <!-- Content Operations -->
     <string name="confirm_delete_world">Bu dünyayı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</string>
     <string name="confirm_delete_resource_pack">Bu kaynak paketini silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</string>
@@ -359,7 +316,6 @@
     <string name="adding_server">Sunucu ekleniyor…</string>
     <string name="deleting_screenshot">Ekran görüntüsü siliniyor…</string>
     <string name="deleting_server">Sunucu siliniyor…</string>
-
     <!-- World Editor -->
     <string name="edit_world">Dünyayı Düzenle</string>
     <string name="edit">Düzenle</string>
@@ -375,7 +331,6 @@
     <string name="unsaved_changes">Kaydedilmemiş Değişiklikler</string>
     <string name="discard_changes_message">Kaydedilmemiş değişiklikleriniz var. Bunları iptal etmek istiyor musunuz?</string>
     <string name="discard">İptal Et</string>
-
     <!-- Custom Flat World -->
     <string name="custom_flat_world">Özel Düz Dünya</string>
     <string name="world_name">Dünya Adı</string>
@@ -403,19 +358,14 @@
         <item quantity="one">%1$d katman • alt → üst</item>
         <item quantity="other">%1$d katman • alt → üst</item>
     </plurals>
-
     <!-- Play Store Validation -->
-    <string name="minecraft_playstore_required_title">Play Store Sürümü Gerekli</string>
-    <string name="minecraft_playstore_required_message">Bu başlatıcı yalnızca Google Play Store\'daki resmi Minecraft uygulamasıyla çalışır. Devam etmek için Play Store sürümünü yükleyin.</string>
-    <string name="buy_minecraft">Minecraft\'ı Edin</string>
     <string name="minecraft_not_installed_title">Minecraft Yüklü Değil</string>
-    <string name="minecraft_not_installed_message">Cihazınızda Minecraft yüklü değil. Bu başlatıcıyı kullanmak için Google Play Store\'dan yükleyin.</string>
+    <string name="minecraft_not_installed_message">Cihazınızda Minecraft yüklü değil. Bu başlatıcıyı kullanmak için Google Play veya güvendiğiniz başka bir kaynaktan yükleyin.</string>
     <string name="install_minecraft">Minecraft\'ı Yükle</string>
     <string name="genuine_badge_label">Lisans doğrulanmadı</string>
     <string name="invalid_license_detected_toast">Orijinal olmayan Minecraft algılandı. Minecraft\'ın Google Play Store\'dan olduğundan emin olun</string>
-
     <string name="full_mods_title">Modlar </string>
-    <string name="total_mods">Toplam mod:</string>
+    <string name="total_mods">Toplam Mod:</string>
     <string name="enabled_mods">Etkin:</string>
     <string name="add_mod">Mod Ekle</string>
     <string name="external_mods">Harici Modlar</string>
@@ -446,15 +396,14 @@
     <string name="external_mods_open_link">Bağlantıyı Aç</string>
     <string name="external_mods_external_dialog_title">Harici İndirme</string>
     <string name="external_mods_ad_dialog_title">Reklam Destekli İndirme</string>
-    <string name="external_mods_external_dialog_message">%1$s, LeviLauncher dışında bir indirme sayfası kullanıyor.\n\n1. Bağlantıyı Aç’a dokunun ve .levipack veya .so dosyasını indirin.\n2. LeviLauncher’a dönün ve Modlar’ı açın.\n3. Tara’ya dokunun.\n4. İçe aktarmak istediğiniz modun yanındaki Ekle’ye dokunun.\n\nTarama yalnızca ana İndirilenler klasörünü kontrol eder. Tarayıcınız dosyayı başka bir yere kaydettiyse buraya taşıyın.</string>
-    <string name="external_mods_ad_dialog_message">%1$s, geliştiricisi tarafından seçilen reklam destekli bir indirme sayfası kullanıyor. LeviLauncher bu sayfayı veya reklamlarını kontrol etmez.\n\n1. Bağlantıyı Aç’a dokunun ve .levipack veya .so dosyasını indirin.\n2. LeviLauncher’a dönün ve Modlar’ı açın.\n3. Tara’ya dokunun.\n4. İçe aktarmak istediğiniz modun yanındaki Ekle’ye dokunun.\n\nTarama yalnızca ana İndirilenler klasörünü kontrol eder. Yalnızca mod dosyasını indirin; ilgisiz uygulamalar yüklemeyin veya bildirimlere izin vermeyin.</string>
+    <string name="external_mods_external_dialog_message">%1$s, LeviLauncher Modder dışında bir indirme sayfası kullanıyor.\n\n1. Bağlantıyı Aç’a dokunun ve .levipack veya .so dosyasını indirin.\n2. LeviLauncher Modder’a dönün ve Modlar’ı açın.\n3. Tara’ya dokunun.\n4. İçe aktarmak istediğiniz modun yanındaki Ekle’ye dokunun.\n\nTarama yalnızca ana İndirilenler klasörünü kontrol eder. Tarayıcınız dosyayı başka bir yere kaydettiyse buraya taşıyın.</string>
+    <string name="external_mods_ad_dialog_message">%1$s, geliştiricisi tarafından seçilen reklam destekli bir indirme sayfası kullanıyor. LeviLauncher Modder bu sayfayı veya reklamlarını kontrol etmez.\n\n1. Bağlantıyı Aç’a dokunun ve .levipack veya .so dosyasını indirin.\n2. LeviLauncher Modder’a dönün ve Modlar’ı açın.\n3. Tara’ya dokunun.\n4. İçe aktarmak istediğiniz modun yanındaki Ekle’ye dokunun.\n\nTarama yalnızca ana İndirilenler klasörünü kontrol eder. Yalnızca mod dosyasını indirin; ilgisiz uygulamalar yüklemeyin veya bildirimlere izin vermeyin.</string>
     <string name="external_mods_by_author">%1$s tarafından</string>
     <string name="external_mods_version">Mod %1$s</string>
     <string name="external_mods_minecraft_versions">Minecraft %1$s</string>
     <string name="external_mods_update">Güncelle</string>
     <string name="external_mods_installed_button">Yüklendi</string>
     <string name="external_mods_incompatible">Uyumsuz</string>
-
     <!-- Mod Detail -->
     <string name="mod_detail_title">Mod Ayrıntıları</string>
     <string name="delete_mod">Modu Sil</string>
@@ -464,7 +413,7 @@
     <string name="mod_filename_format">Dosya: %s</string>
     <string name="mod_enable_status">Etkinleştirme Durumu</string>
     <string name="mod_icon_content_description">Mod simgesi</string>
-    <string name="mod_author_byline">Yazar: %s</string>
+    <string name="mod_author_byline">%s tarafından</string>
     <string name="mod_version_chip">Sürüm %s</string>
     <string name="mod_metadata_title">Bilgi</string>
     <string name="mod_actions_title">İşlemler</string>
@@ -472,7 +421,7 @@
     <string name="mod_version_label">Sürüm</string>
     <string name="mod_minecraft_versions_label">Minecraft Sürümleri</string>
     <string name="mod_entry_label">Giriş Dosyası</string>
-    <string name="mod_id_label">Mod kimliği</string>
+    <string name="mod_id_label">Mod Kimliği</string>
     <string name="mod_config_files_label">Yapılandırma Dosyaları</string>
     <string name="mod_unknown_author">Bilinmeyen yazar</string>
     <string name="mod_unknown_version">Bilinmeyen sürüm</string>
@@ -514,11 +463,9 @@
         <item quantity="one">%d öğe</item>
         <item quantity="other">%d öğe</item>
     </plurals>
-
     <!-- Game Version Select Dialog -->
     <string name="game_version_select_title">Oyun Sürümü Seçin</string>
     <string name="back">Geri</string>
-
     <!-- Splash -->
     <string name="splash_logo_desc">Yaprak logosu</string>
     <string name="minecraft_loading_title">Minecraft Başlatılıyor</string>
@@ -532,7 +479,6 @@
     <string name="launcher_restart_title">Başlatıcıya Dön</string>
     <string name="launcher_restart_subtitle">Sizi geri götürürken bir an bekleyin</string>
     <string name="launcher_restart_status">Neredeyse tamam…</string>
-
     <!-- Accounts & Microsoft Login -->
     <string name="accounts_title">Hesaplar</string>
     <string name="microsoft_accounts">Microsoft Hesapları</string>
@@ -542,7 +488,6 @@
     <string name="sign_in">Oturum Aç</string>
     <string name="sign_out">Oturumu Kapat</string>
     <string name="accounts_active_privilege">Oturum açıldı</string>
-
     <string name="ms_login_title">Microsoft Girişi</string>
     <string name="ms_login_header_subtitle">Minecraft’ta güvenli şekilde oturum açın</string>
     <string name="ms_login_starting">Microsoft girişi başlatılıyor…</string>
@@ -560,9 +505,9 @@
     <string name="ms_device_code_login_desc">Cihaz kodu önceden doldurulmuş özel bir tarayıcı oturumu açın.</string>
     <string name="ms_webview_login">Gömülü oturum açmayı aç</string>
     <string name="ms_webview_option_title">Gömülü WebView</string>
-    <string name="ms_webview_login_desc">LeviLauncher’dan çıkmadan oturum açın. Tarayıcı akışı kullanılamadığında bunu kullanın.</string>
+    <string name="ms_webview_login_desc">LeviLauncher Modder’dan çıkmadan oturum açın. Tarayıcı akışı kullanılamadığında bunu kullanın.</string>
     <string name="ms_device_code_title">Cihaz Koduyla Oturum Aç</string>
-    <string name="ms_device_code_instructions">Microsoft’un cihaz oturum açma sayfasını açın, bu kodu girin ve erişimi onaylayın. LeviLauncher otomatik olarak tamamlayacaktır.</string>
+    <string name="ms_device_code_instructions">Microsoft’un cihaz oturum açma sayfasını açın, bu kodu girin ve erişimi onaylayın. LeviLauncher Modder otomatik olarak tamamlayacaktır.</string>
     <string name="ms_device_code_label">Microsoft cihaz kodu</string>
     <string name="ms_device_code_requesting">Güvenli kod isteniyor…</string>
     <string name="ms_device_code_waiting_code">--------</string>
@@ -576,29 +521,26 @@
     <string name="ms_device_code_copied">Kod kopyalandı</string>
     <string name="ms_device_code_open_browser">Microsoft oturum açmayı aç</string>
     <string name="ms_device_code_step_title">Oturum açmayı tarayıcınızda tamamlayın</string>
-    <string name="ms_device_code_browser_note">LeviLauncher varsayılan tarayıcınızı özel bir oturumda açar, kodu otomatik doldurur ve yeni bir Microsoft oturum açması ister.</string>
+    <string name="ms_device_code_browser_note">LeviLauncher Modder varsayılan tarayıcınızı özel bir oturumda açar, kodu otomatik doldurur ve yeni bir Microsoft oturum açması ister.</string>
     <string name="ms_choose_other_method">Diğer yöntem</string>
     <string name="ms_no_browser">Bu cihazda kullanılabilir tarayıcı yok.</string>
     <string name="ms_default_browser_no_private_mode">Varsayılan tarayıcınız özel oturum açmayı desteklemiyor. Güncelleyin veya WebView oturum açmayı kullanın.</string>
     <string name="ms_login_ssl_failed">Güvenli Microsoft oturum açma sayfası doğrulanamadı.</string>
     <string name="ms_login_state_failed">Microsoft oturum açma yanıtı doğrulanamadı. Oturum açmayı yeniden başlatın.</string>
     <string name="ms_login_missing_code">Microsoft bir oturum açma kodu döndürmedi. Oturum açmayı yeniden başlatın veya Cihaz Kodu ile oturum açmayı kullanın.</string>
-
     <string name="ms_set_active">Etkin Olarak Ayarla</string>
     <string name="ms_delete">Sil</string>
     <string name="ms_active_badge">Etkin</string>
     <string name="ms_account_subtitle_format">Kullanıcı Kimliği: %1$s • Güncelleme: %2$s</string>
     <string name="xbox_avatar">Xbox avatarı</string>
-    <string name="launcher_managed_mc_login">LeviLauncher ile Minecraft\'ta oturum aç</string>
+    <string name="launcher_managed_mc_login">LeviLauncher Modder ile Minecraft\'ta oturum aç</string>
     <string name="dialog_title_login_required">Oturum açma gerekli</string>
     <string name="dialog_message_login_required">Başlatıcı yönetimli giriş etkin, ancak oturum açılmamış. Oturum açmak için Hesaplar\'a gidin.</string>
     <string name="go_to_accounts">Hesaplar</string>
     <string name="disable_launcher_login_and_continue">Kapat</string>
-
     <string name="ms_feature_disabled_title">Özellik Devre Dışı</string>
-    <string name="ms_feature_disabled_desc">Microsoft hesaplarını yönetmek için Ayarlar’da “LeviLauncher ile Minecraft’ta oturum aç” seçeneğini etkinleştirin.</string>
+    <string name="ms_feature_disabled_desc">Microsoft hesaplarını yönetmek için Ayarlar’da “LeviLauncher Modder ile Minecraft’ta oturum aç” seçeneğini etkinleştirin.</string>
     <string name="ms_activated">Etkinleştirildi</string>
-
     <!-- Popup labels -->
     <string name="label_current_account">Mevcut Hesap</string>
     <string name="label_other_accounts">Diğer Hesaplar</string>
@@ -621,12 +563,12 @@
     <string name="dialog_message_exit_app">Çıkmak istediğinizden emin misiniz?</string>
     <string name="dialog_positive_exit">Çık</string>
     <string name="show_logcat_overlay">Logcat katmanı</string>
-
-
-
-
-
-
+    <string name="foreground_service">Ön plan hizmeti</string>
+    <string name="foreground_service_desc">Uygulamalar arasında geçiş yaparken Bedrock’un etkin oturumu askıya almasını önleyerek ve işlem, CPU ile Wi-Fi’yi etkin tutarak Minecraft’ın çalışmaya devam etmesini sağlar.</string>
+    <string name="foreground_service_warning">Not: Telefonunuzun daha hızlı ısınmasına ve pil kullanımının artmasına neden olabilir.</string>
+    <string name="foreground_service_channel">Minecraft arka plan koruması</string>
+    <string name="foreground_service_notification_title">Minecraft etkin tutuluyor</string>
+    <string name="foreground_service_notification_text">Minecraft arka plan modu etkin. Geçerli oturum için CPU ve ağ erişimi kullanılabilir tutuluyor.</string>
     <string name="logcat_live">Logcat: <b>canlı</b></string>
     <string name="logcat_paused">Logcat: duraklatıldı</string>
     <!-- Logcat Overlay i18n -->
@@ -640,7 +582,6 @@
     <string name="logcat_close">Kapat</string>
     <string name="logcat_corner_bottom_left">Yeniden boyutlandır: sol alt</string>
     <string name="logcat_corner_bottom_right">Yeniden boyutlandır: sağ alt</string>
-
     <!-- Inbuilt Mods -->
     <string name="inbuilt_mods">Yerleşik Modlar</string>
     <string name="inbuilt_mods_title">Yerleşik Modlar</string>
@@ -650,18 +591,17 @@
     <string name="inbuilt_mod_removed">%s modlardan kaldırıldı</string>
     <string name="add">Ekle</string>
     <string name="remove">Kaldır</string>
-    
     <!-- Inbuilt Mods -->
-    <string name="inbuilt_mod_quick_drop">Hızlı bırakma</string>
+    <string name="inbuilt_mod_quick_drop">Hızlı Bırak</string>
     <string name="inbuilt_mod_quick_drop_desc">Eşyaları hızlıca bırak</string>
     <string name="inbuilt_mod_camera">Hızlı Bakış Açısı</string>
     <string name="inbuilt_mod_camera_desc">Kamera görünümünü değiştir</string>
-    <string name="inbuilt_mod_hud">HUD’ı gizle</string>
+    <string name="inbuilt_mod_hud">HUD\'u Gizle</string>
     <string name="inbuilt_mod_hud_desc">Kısayol çubuğunu ve arayüzü gizle</string>
     <string name="mod_config_hide_launcher_hud">Başlatıcı HUD\'unu ve kaplama düğmelerini de gizle</string>
-    <string name="inbuilt_mod_autosprint">Otomatik koşma</string>
+    <string name="inbuilt_mod_autosprint">Otomatik Koş</string>
     <string name="inbuilt_mod_autosprint_desc">Koşmayı aç/kapat</string>
-    <string name="inbuilt_mod_chick_pet">Evcil civciv</string>
+    <string name="inbuilt_mod_chick_pet">Civciv Evcil Hayvan</string>
     <string name="inbuilt_mod_chick_pet_desc">Etrafta yürüyen, uyuyan ve dokunulunca koşan sevimli piksel civciv!</string>
     <string name="inbuilt_mod_zoom">Yakınlaştır</string>
     <string name="inbuilt_mod_zoom_desc">OptiFine yakınlaştırması gibi basılı tutarak yakınlaştır</string>
@@ -697,7 +637,6 @@
     <string name="overlay_button_lock">Konumu Kilitle</string>
     <string name="overlay_button_lock_desc">Sürüklemeyi ve yanlışlıkla etkinleştirmeyi engelle</string>
     <string name="settings">Ayarlar</string>
-
     <!-- Extract Structures -->
     <string name="extract_structures">Yapıları Çıkar</string>
     <string name="no_structures_found">Bu dünyada yapı bulunamadı</string>
@@ -711,7 +650,6 @@
     <string name="extract">Çıkar</string>
     <string name="structures_found_title">Yapılar Bulundu</string>
     <string name="structures_found_count">Bu dünyada %d yapı bulundu</string>
-
     <!-- Mod Menu -->
     <string name="mod_menu">Mod Menüsü</string>
     <string name="mod_menu_modules">Modüller</string>
@@ -783,7 +721,6 @@
     <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">Paneli taşımak için sürükleyin</string>
     <string name="hud_editor_drag_description">HUD Düzenleyici. Paneli taşımak için bu alanı sürükleyin.</string>
-
     <!-- Options Editor -->
     <string name="edit_options">Seçenekleri Düzenle</string>
     <string name="options_file_not_found">Seçenekler dosyası bulunamadı</string>
@@ -792,7 +729,6 @@
     <string name="no_matching_options">Eşleşen seçenek bulunamadı</string>
     <string name="error_loading_options">Seçenekler yüklenirken hata oluştu</string>
     <string name="options_saved">Seçenekler başarıyla kaydedildi</string>
-
     <!-- Quick Launch -->
     <string name="quick_launch_title">Hızlı Başlat</string>
     <string name="quick_launch_subtitle">URI protokolü kullanarak belirli işlemlerle Minecraft başlat</string>
@@ -820,10 +756,9 @@
     <string name="quick_launch_command_desc">Oyun içinde eğik çizgi komutu çalıştır</string>
     <string name="quick_launch_custom_uri">Özel URI</string>
     <string name="quick_launch_custom_uri_desc">Özel bir minecraft:// URI girin</string>
-
     <!-- Quick Launch Dialogs -->
     <string name="server_ip_hint">Sunucu IP Adresi</string>
-    <string name="server_port_hint">Bağlantı noktası (varsayılan: 19132)</string>
+    <string name="server_port_hint">Port (varsayılan: 19132)</string>
     <string name="server_name_hint">Sunucu Adı</string>
     <string name="realm_invite_code_hint">Realm Davet Kodu</string>
     <string name="world_name_hint">Dünya Adı</string>
@@ -832,7 +767,6 @@
     <string name="uri_hint">minecraft://…</string>
     <string name="custom_uri_hint">Tam bir minecraft:// URI girin. Örnekler:\nminecraft://openStore\nminecraft://?showStoreOffer=UUID</string>
     <string name="select_tab">Sekme Seçin:</string>
-
     <!-- Quick Launch Validation -->
     <string name="server_ip_required">Sunucu IP\'si gerekli</string>
     <string name="server_details_required">Sunucu adı ve IP gerekli</string>
@@ -841,17 +775,14 @@
     <string name="world_name_required">Dünya adı gerekli</string>
     <string name="command_required">Komut gerekli</string>
     <string name="invalid_minecraft_uri">Geçersiz minecraft:// URI</string>
-
     <!-- Quick Launch Actions -->
     <string name="connect">Bağlan</string>
     <string name="join">Katıl</string>
     <string name="load">Yükle</string>
     <string name="execute">Çalıştır</string>
-
     <!-- Quick Actions Menu -->
     <string name="quick_launch">Hızlı Başlat</string>
     <string name="quick_launch_menu_subtitle">URI işlemleriyle başlat</string>
-
     <!-- CurseForge -->
     <string name="curseforge_title">CurseForge</string>
     <string name="curseforge_subtitle">İçeriklere göz at ve indir</string>
@@ -861,7 +792,6 @@
     <string name="curseforge_importing">İçe aktarılıyor…</string>
     <string name="curseforge_download_failed">İndirme başarısız</string>
     <string name="curseforge_available_files">Mevcut Dosyalar</string>
-
     <!-- Navigation Bar -->
     <string name="nav_launch">Başlat</string>
     <string name="nav_download">İndir</string>
@@ -869,7 +799,6 @@
     <string name="nav_instances">Örnekler</string>
     <string name="nav_about">Hakkında</string>
     <string name="nav_settings">Ayarlar</string>
-
     <string name="search_instances_hint">Ara…</string>
     <string name="instances_label">Örnekler</string>
     <string name="select_instance_title">Örnek Seçin</string>
@@ -879,27 +808,25 @@
     <string name="tag_installed">Yüklü</string>
     <string name="tag_custom">Özel</string>
     <string name="vanilla_prefix">Vanilla %s</string>
-
     <string name="about_page_title">Hakkında</string>
-    <string name="about_subtitle">LeviLauncher — Modern Bir Minecraft Bedrock Başlatıcısı</string>
+    <string name="about_subtitle">LeviLauncher Modder — Modern Bir Minecraft Bedrock Başlatıcısı</string>
     <string name="about_authors_title">👥 Yazarlar ve Bakımcılar</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">Yazar</string>
-    <string name="about_author_role">LeviLauncher Yazarları</string>
+    <string name="about_author_role">LeviLauncher Modder Yazarları</string>
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">Kaynak Kodu ve Açık Kaynak</string>
-    <string name="about_github_repo">GitHub · LeviLauncher</string>
-    <string name="about_github_org">LiteLDev</string>
+    <string name="about_github_repo">GitHub · LeviLauncher Modder</string>
+    <string name="about_github_org">sang765</string>
     <string name="about_license_note">Lisans ayrıntıları için depo içindeki LICENSE dosyasına bakın.</string>
     <string name="about_contribute_title">Katkıda Bulun</string>
-    <string name="about_contribute_desc">LeviLauncher\'ı geliştirmek için Issue veya Pull Request aracılığıyla katkıda bulunabilirsiniz.</string>
-    <string name="about_issues">Sorun bildir</string>
-    <string name="about_star_fork">Yıldız / Çatalla</string>
-
+    <string name="about_contribute_desc">LeviLauncher Modder\'ı geliştirmek için Issue veya Pull Request aracılığıyla katkıda bulunabilirsiniz.</string>
+    <string name="about_issues">Sorun Bildir</string>
+    <string name="about_star_fork">Yıldızla / Çatalla</string>
     <string-array name="launcher_tips">
         <item>Ayarlar; tema, renk, arka plan ve diğer görünüm seçeneklerini isteğinize göre düzenlemenizi sağlar.</item>
-        <item>LeviLauncher açık kaynaklıdır. Başlatıcı sorunlarını bildirmek veya iyileştirme önermek için GitHub sorunlarını kullanın.</item>
+        <item>LeviLauncher Modder açık kaynaklıdır. Başlatıcı sorunlarını bildirmek veya iyileştirme önermek için GitHub sorunlarını kullanın.</item>
         <item>Mevcut örneği hızlıca değiştirmek için sürüm açılır menüsünü kullanın.</item>
         <item>İnsanlar gerçekten bunları okuyor mu?</item>
         <item>Modları yükleme önceliğini değiştirmek için sürükleyebilirsiniz.</item>
@@ -909,12 +836,6 @@
         <item>Başlatıcı içinde birden fazla Xbox hesabını yönetin ve aralarında sorunsuzca geçiş yapın.</item>
         <item>CurseForge, topluluk içeriklerine doğrudan göz atmanızı ve indirmenizi sağlar.</item>
         <item>Minecraft özelliklerini ve performansını genişletmek veya geliştirmek için mod içe aktarın.</item>
-        <item>Hareketli GIF’leri başlatıcı duvar kâğıdı olarak da kullanabilirsiniz.</item>
-        <item>Bir örneğin simgesini kendi ayarlarından değiştirebilirsiniz.</item>
-        <item>Mod menüsünde modüllere yıldız ekleyerek onları Favoriler’de kolayca bulun.</item>
-        <item>Mod menüsünü taşımak için başlığını, boyutunu değiştirmek için sağ alt köşesini sürükleyin.</item>
-        <item>Minecraft sürümünüze göre filtrelemek için Harici modlar’da Yalnızca uyumlu seçeneğini kullanın.</item>
-        <item>NBT verilerini düzenlemeden önce dünyanızı yedekleyin.</item>
     </string-array>
     <!-- Personalization -->
     <string name="theme_color_title">Tema Rengi</string>
@@ -931,10 +852,8 @@
     <string name="bg_image_brightness_value">%1$d%%</string>
     <string name="select_image">Görsel Seç</string>
     <string name="clear">Temizle</string>
-
     <string name="unsupported_version_title">Desteklenmeyen Sürüm</string>
     <string name="unsupported_version_msg">Bu başlatıcı 1.21.80\'den eski Minecraft sürümlerini desteklemiyor.</string>
-
     <!-- Generic UI strings added during localization cleanup -->
     <string name="close">Kapat</string>
     <string name="previous">Önceki</string>
@@ -985,13 +904,12 @@
     <string name="custom_color_hint">#RRGGBB veya R,G,B</string>
     <string name="screenshot_name_placeholder">Ekran Görüntüsü Adı</string>
     <string name="screenshot_date_placeholder">Tarih: 2024-01-01 12:00:00</string>
-
     <!-- More Buttons editor -->
     <string name="more_buttons_intro">Her biri tam olarak bir klavye tuşuna eşlenen Minecraft tarzı ekran düğmeleri oluşturun. Düğmeler makro, tuş dizisi, otomatik tekrar veya otomatik tıklama çalıştırmaz.</string>
     <string name="more_buttons_add_button">Düğme Ekle</string>
     <string name="more_buttons_limit_reached">En fazla %1$d özel düğme sınırına ulaşıldı.</string>
     <string name="more_buttons_empty">Henüz özel düğme yok. Bir tane oluşturmak için Düğme Ekle’ye dokunun.</string>
-    <string name="more_buttons_mode_toggle">Aç/kapat</string>
+    <string name="more_buttons_mode_toggle">Geçişli</string>
     <string name="more_buttons_mode_momentary">Anlık</string>
     <string name="more_buttons_summary_format">%1$s  •  %2$s  •  %3$d%% simge</string>
     <string name="more_buttons_tap_again_delete">Silmek İçin Tekrar Dokun</string>
@@ -1006,7 +924,7 @@
     <string name="more_buttons_tutorial_body">1. Bir simge kitaplığından basit bir SVG simgesi indirin. SVG Repo ve The SVG iyi başlangıç noktalarıdır.\n\n2. Bir düğme ekleyin ve tam olarak bir klavye tuşu seçin.\n\n3. Normal SVG’yi içe aktarın. Varsayılan olarak saf siyaha (#000000) yeniden renklendirilir.\n\n4. Basılı SVG isteğe bağlıdır. Sağlamazsanız normal SVG yeniden kullanılır. Varsayılan olarak basılı simge #E6E6E6 olarak renklendirilir ve Minecraft düğmesi gibi biraz aşağı kaydırılır.\n\n5. Orijinal Renkleri Koru seçeneği, normal ve basılı durumlar için SVG renklerini ayrı ayrı korumanızı sağlar.\n\n6. Simge Boyutu ve Simge X/Y Ofseti, Minecraft tarzı düğmenin içindeki görseli ayarlar. Düğme Boyutu tüm ekran kontrolünü değiştirir.\n\n7. Klavye eşlemesinin anlık mı yoksa geçişli mi olacağını seçin. Anlık mod, düğmeyi tuttuğunuz sürece eşlenen tuşu basılı tutar; Geçişli mod her dokunuşta tuşa basma ve bırakma arasında geçiş yapar.\n\nDaha Fazla Düğme, bilinçli olarak düğme başına yalnızca bir tuşu destekler ve makro, tuş dizisi, otomatik tekrar veya otomatik tıklama sağlamaz.</string>
     <string name="more_buttons_open_svg_repo">SVG Repo’yu Aç</string>
     <string name="more_buttons_open_the_svg">The SVG’yi Aç</string>
-    <string name="more_buttons_edit_title">%1$s düzenle</string>
+    <string name="more_buttons_edit_title">%1$s Düzenle</string>
     <string name="more_buttons_preview_normal_state">Normal Durumu Önizle</string>
     <string name="more_buttons_preview_pressed_state">Basılı Durumu Önizle</string>
     <string name="more_buttons_name">Ad</string>
@@ -1043,8 +961,6 @@
     <string name="more_buttons_save_failed">Bu düğme kaydedilemedi.</string>
     <string name="more_buttons_no_svg_selected">SVG seçilmedi</string>
     <string name="more_buttons_default_name">Düğme</string>
-
-
     <!-- Hotbar Slot -->
     <string name="inbuilt_mod_hotbar_slot">Hızlı Erişim Yuvası</string>
     <string name="inbuilt_mod_hotbar_slot_desc">Hızlı erişim yuvalarını seçmek için ayrı 1–9 düğmeleri ekler</string>
@@ -1056,10 +972,10 @@
     <string name="mod_config_hotbar_slot_opacity">Hotbar yuvası %1$d opaklığı</string>
     <!-- Changelog & News -->
     <string name="changelog_title">Yenilikler</string>
-    <string name="changelog_version">LeviLauncher %1$s</string>
+    <string name="changelog_version">LeviLauncher Modder %1$s</string>
     <string name="changelog_continue">Devam Et</string>
     <string name="news_title">Başlatıcı haberleri</string>
-    <string name="news_subtitle">LeviLauncher ekibinden güncellemeler, duyurular ve önemli bildirimler.</string>
+    <string name="news_subtitle">LeviLauncher Modder ekibinden güncellemeler, duyurular ve önemli bildirimler.</string>
     <string name="news_enable_notifications">Bildirimleri etkinleştir</string>
     <string name="news_refresh">Haberleri yenile</string>
     <string name="news_empty">Henüz haber yayımlanmadı.</string>
@@ -1069,7 +985,7 @@
     <string name="news_refresh_failed">Yenilenemedi. Kaydedilmiş haberler gösteriliyor.</string>
     <string name="news_unread_description">Başlatıcı haberleri, %1$d okunmamış</string>
     <string name="news_notification_channel">Başlatıcı haberleri</string>
-    <string name="news_notification_channel_description">Yeni LeviLauncher duyuruları ve önemli bildirimler</string>
+    <string name="news_notification_channel_description">Yeni LeviLauncher Modder duyuruları ve önemli bildirimler</string>
     <string name="mod_config_category_slots">Yuvalar</string>
     <string name="mod_config_category_appearance">Görünüm</string>
     <string name="mod_config_category_behavior">Davranış</string>

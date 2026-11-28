@@ -25,6 +25,7 @@ import org.levimc.launcher.core.modcatalog.ModCatalog;
 import org.levimc.launcher.core.mods.Mod;
 import org.levimc.launcher.ui.animation.DynamicAnim;
 import org.levimc.launcher.ui.widget.UiKit;
+import org.levimc.launcher.util.MinecraftTextFormatter;
 import org.levimc.launcher.util.PersonalizationManager;
 
 import java.util.ArrayList;
@@ -73,7 +74,6 @@ public final class ExternalModsAdapter extends RecyclerView.Adapter<ExternalMods
         notifyDataSetChanged();
     }
 
-    /** The GitHub proxy icons are loaded through (null for none); takes effect with the next {@link #submit}. */
     public void setGithubProxy(String proxy) {
         githubProxy = proxy;
     }
@@ -100,13 +100,13 @@ public final class ExternalModsAdapter extends RecyclerView.Adapter<ExternalMods
 
         Context ctx = holder.itemView.getContext();
         holder.divider.setVisibility(position == 0 ? View.GONE : View.VISIBLE);
-        holder.name.setText(mod.name);
+        holder.name.setText(MinecraftTextFormatter.format(mod.name));
         holder.author.setVisibility(TextUtils.isEmpty(mod.author) ? View.GONE : View.VISIBLE);
         holder.author.setText(TextUtils.isEmpty(mod.author) ? ""
                 : ctx.getString(R.string.mods_external_author, mod.author));
         holder.version.setText(release == null || TextUtils.isEmpty(release.version) ? ""
-                : versionLabel(release.version));
-        holder.description.setText(mod.description);
+                : "· " + versionLabel(release.version));
+        holder.description.setText(MinecraftTextFormatter.format(mod.description));
         holder.description.setVisibility(TextUtils.isEmpty(mod.description) ? View.GONE : View.VISIBLE);
 
         if (release == null || release.minecraftVersions == null || release.minecraftVersions.isEmpty()) {
@@ -143,7 +143,6 @@ public final class ExternalModsAdapter extends RecyclerView.Adapter<ExternalMods
             Glide.with(holder.icon).clear(holder.icon);
             holder.icon.setImageDrawable(placeholder);
         } else if (proxiedIcon != null) {
-            // Through the GitHub proxy, then directly.
             Glide.with(holder.icon)
                     .load(proxiedIcon)
                     .placeholder(placeholder)
@@ -185,10 +184,12 @@ public final class ExternalModsAdapter extends RecyclerView.Adapter<ExternalMods
         holder.action.setOnClickListener(canInstall && listener != null
                 ? v -> listener.onClick(mod, release) : null);
         DynamicAnim.applyPressScale(holder.action);
+
         new PersonalizationManager(ctx).applyGlassToView(holder.itemView);
+        new PersonalizationManager(holder.itemView.getContext())
+                .applyAccentToView(holder.itemView, holder.itemView.getContext());
     }
 
-    /** Replaces the catalog tags after the fixed version / download-type tags. */
     private void bindTags(Holder holder, ModCatalog.CatalogMod mod) {
         ViewGroup group = holder.tags;
         while (group.getChildCount() > FIXED_TAGS) {
@@ -207,7 +208,6 @@ public final class ExternalModsAdapter extends RecyclerView.Adapter<ExternalMods
         }
     }
 
-    /** The puzzle icon in the chip color, inset so it sits in the middle of the 60dp chip. */
     private static Drawable placeholderIcon(Context ctx, int color) {
         Drawable icon = AppCompatResources.getDrawable(ctx, R.drawable.ic_ui_puzzle);
         if (icon == null) return null;

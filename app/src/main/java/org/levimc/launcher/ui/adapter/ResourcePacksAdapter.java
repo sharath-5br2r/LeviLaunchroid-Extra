@@ -15,6 +15,7 @@ import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 
 import org.levimc.launcher.R;
 import org.levimc.launcher.core.content.ResourcePackItem;
+import org.levimc.launcher.util.MinecraftTextFormatter;
 import org.levimc.launcher.util.PersonalizationManager;
 import org.levimc.launcher.ui.views.ContentActionPopup;
 
@@ -133,7 +134,7 @@ public class ResourcePacksAdapter extends RecyclerView.Adapter<ResourcePacksAdap
         boolean selected = selectedPaths.contains(pathOf(pack));
         String version = pack.getVersion() == null || pack.getVersion().isEmpty() ? "?" : pack.getVersion();
 
-        holder.packName.setText(pack.getPackName());
+        holder.packName.setText(MinecraftTextFormatter.format(pack.getPackName()));
         holder.packMeta.setText(holder.itemView.getContext().getString(R.string.pack_meta, version, pack.getFormattedSize()));
         java.lang.ref.WeakReference<ResourcePackViewHolder> sizeHolder = new java.lang.ref.WeakReference<>(holder);
         pack.loadSizeAsync(() -> {
@@ -145,7 +146,7 @@ public class ResourcePacksAdapter extends RecyclerView.Adapter<ResourcePacksAdap
                 bound.packMeta.setText(bound.itemView.getContext().getString(R.string.pack_meta, version, pack.getFormattedSize()));
             }
         });
-        holder.packDescription.setText(pack.getDescription());
+        holder.packDescription.setText(MinecraftTextFormatter.format(pack.getDescription()));
         holder.packDescription.setVisibility(android.text.TextUtils.isEmpty(pack.getDescription()) ? View.GONE : View.VISIBLE);
         holder.itemView.setActivated(selected);
         holder.exportButton.setVisibility(selectionMode ? View.GONE : View.VISIBLE);
@@ -186,7 +187,7 @@ public class ResourcePacksAdapter extends RecyclerView.Adapter<ResourcePacksAdap
     }
 
     private void showOverflow(View anchor, ResourcePackItem pack) {
-        ContentActionPopup.show(anchor, pack.getPackName(), Arrays.asList(
+        ContentActionPopup.show(anchor, MinecraftTextFormatter.format(pack.getPackName()), Arrays.asList(
                 new ContentActionPopup.Action(R.drawable.ic_export, R.string.export, false, () -> {
                     if (onResourcePackActionListener != null) onResourcePackActionListener.onResourcePackExport(pack);
                 }),

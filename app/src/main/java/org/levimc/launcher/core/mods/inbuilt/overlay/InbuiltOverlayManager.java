@@ -74,6 +74,10 @@ public class InbuiltOverlayManager {
     private static final int SPACING = 70;
     private static final int START_X = 50;
     private long lastVisibilityStateHash = Long.MIN_VALUE;
+    private static final int VISIBILITY_APPLY_TICKS = 3;
+    private long pendingVisibilityStateHash = Long.MIN_VALUE;
+    private int pendingVisibilityTicks;
+    private boolean forceVisibilityApply = true;
     private volatile boolean launcherHudHidden;
     private final android.os.Handler runtimeHandler = new android.os.Handler(android.os.Looper.getMainLooper());
     private final java.util.concurrent.atomic.AtomicBoolean runtimeUpdateQueued = new java.util.concurrent.atomic.AtomicBoolean();
@@ -89,7 +93,8 @@ public class InbuiltOverlayManager {
 
     public InbuiltOverlayManager(Activity activity) {
         this.activity = activity;
-        this.modMenuEnabled = activity.getIntent().getBooleanExtra(MinecraftLauncher.EXTRA_MOD_MENU_ENABLED, true);
+        this.modMenuEnabled = activity.getIntent().getBooleanExtra(MinecraftLauncher.EXTRA_MOD_MENU_ENABLED, true)
+                && InbuiltModManager.getInstance(activity).isModMenuEnabled();
         instance = this;
     }
 
@@ -1191,6 +1196,9 @@ public class InbuiltOverlayManager {
     public void refreshRuntimeVisibility() {
         if (!modMenuEnabled || !activityActive || disposed) return;
         lastVisibilityStateHash = Long.MIN_VALUE;
+        pendingVisibilityStateHash = Long.MIN_VALUE;
+        pendingVisibilityTicks = 0;
+        forceVisibilityApply = true;
         runtimeHandler.removeCallbacks(runtimeUpdate);
         runtimeUpdateQueued.set(false);
         if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) runtimeUpdate.run();
@@ -1272,7 +1280,21 @@ public class InbuiltOverlayManager {
         stateHash = 31L * stateHash + (chickPetOverlay == null ? 0L : System.identityHashCode(chickPetOverlay));
         stateHash = 31L * stateHash + (modMenuButton == null ? 0L : System.identityHashCode(modMenuButton));
         stateHash = 31L * stateHash + (hudOverlay == null ? 0L : System.identityHashCode(hudOverlay));
-        if (stateHash == lastVisibilityStateHash) return;
+        if (stateHash == lastVisibilityStateHash) {
+            pendingVisibilityStateHash = Long.MIN_VALUE;
+            pendingVisibilityTicks = 0;
+            return;
+        }
+        if (!forceVisibilityApply) {
+            if (stateHash == pendingVisibilityStateHash) {
+                if (++pendingVisibilityTicks < VISIBILITY_APPLY_TICKS) return;
+            } else {
+                pendingVisibilityStateHash = stateHash;
+                pendingVisibilityTicks = 1;
+                return;
+            }
+        }
+        forceVisibilityApply = false;
         lastVisibilityStateHash = stateHash;
 
         activity.runOnUiThread(() -> {

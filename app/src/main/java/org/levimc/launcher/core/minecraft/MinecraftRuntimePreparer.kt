@@ -1,15 +1,21 @@
 package org.levimc.launcher.core.minecraft
 
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.os.Build
 import org.levimc.launcher.R
+import org.levimc.launcher.core.logging.AppLevelLogSink
+import org.levimc.launcher.core.auth.MsftAccountStore
 import org.levimc.launcher.core.auth.MsftAuthManager
 import org.levimc.launcher.core.packages.InstalledPackages
 import org.levimc.launcher.core.packages.PackageService
 import org.levimc.launcher.core.mods.Mod
 import org.levimc.launcher.core.mods.ModManager
+import org.levimc.launcher.core.mods.inbuilt.manager.InbuiltModManager
+import org.levimc.launcher.core.mods.inbuilt.model.ModIds
 import org.levimc.launcher.core.mods.ModNativeLoader
 import org.levimc.launcher.core.versions.GameVersion
 import org.levimc.launcher.preloader.PreloaderInput
@@ -24,7 +30,8 @@ object MinecraftRuntimePreparer {
     data class PreparedRuntime(
         val version: GameVersion?,
         val gameManager: GamePackageManager,
-        val skippedIncompatibleMods: List<String> = emptyList()
+        val skippedIncompatibleMods: List<String> = emptyList(),
+        val loadedModIds: Set<String> = emptySet()
     )
 
     private data class NativeModLoadResult(
@@ -44,6 +51,13 @@ object MinecraftRuntimePreparer {
     private val noopListener = object : ProgressListener {
         override fun onProgress(progress: Int, status: String, detail: String?) = Unit
         override fun onLog(message: String) = Unit
+    }
+
+    private fun isNetworkAvailable(context: Context): Boolean {
+        val manager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val network = manager.activeNetwork ?: return false
+        val capabilities = manager.getNetworkCapabilities(network) ?: return false
+        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
     }
 
     fun prepare(
@@ -138,19 +152,29 @@ object MinecraftRuntimePreparer {
         listener.onLog("Loading native mods")
 
         try {
+            org.levimc.launcher.core.mods.inbuilt.nativemod.InbuiltModsNative.setPreferNewSignatures(
+                gameManager.isVersionAtLeast(version.versionCode, "1.26.60.00")
+            )
             org.levimc.launcher.core.mods.inbuilt.nativemod.InbuiltModsNative.loadLibrary()
             org.levimc.launcher.core.mods.inbuilt.nativemod.GyroMod.nativePreResolve()
         } catch (_: Throwable) {}
 
         try {
-            org.levimc.launcher.core.mods.inbuilt.nativemod.HotbarSlotMod.initialize()
-            org.levimc.launcher.core.mods.inbuilt.overlay.HotbarSlotOverlay.preloadArtwork(context)
+            if (InbuiltModManager.getInstance(context).resolveInbuiltModEnabled(ModIds.HOTBAR_SLOT, false)) {
+                org.levimc.launcher.core.mods.inbuilt.nativemod.HotbarSlotMod.initialize()
+                org.levimc.launcher.core.mods.inbuilt.overlay.HotbarSlotOverlay.preloadArtwork(context)
+            }
         } catch (error: Throwable) {
             trace.warning("Hotbar Slot preparation unavailable", error.message ?: error.javaClass.simpleName)
         }
 
         //nativeSetupRuntime(modManager.currentVersion?.modsDir?.absolutePath.toString())
         val nativeModResult = loadNativeMods(context, launchIntent, modManager, listener, trace)
+
+        // Native loading is done; safe to hook liblog again.
+        if (FeatureSettings.getInstance().isAppLevelLoggingEnabled()) {
+            AppLevelLogSink.resumeCapture()
+        }
 
         try {
             val profileId = MinecraftLauncher.getStorageProfileId(version)
@@ -173,7 +197,7 @@ object MinecraftRuntimePreparer {
 
         listener.onProgress(100, "Runtime ready", "Entering Minecraft")
         trace.milestone("Runtime preparation finished")
-        return PreparedRuntime(version, gameManager, nativeModResult.skippedIncompatibleMods)
+        return PreparedRuntime(version, gameManager, nativeModResult.skippedIncompatibleMods, nativeModResult.loadedModIds)
     }
 
     /**
@@ -273,7 +297,7 @@ object MinecraftRuntimePreparer {
         launchIntent.putExtra(MinecraftLauncher.EXTRA_STORAGE_CACHE_DIR, cacheDir.absolutePath)
 
         val mcInfo: ApplicationInfo = if (version.isInstalled) {
-            gameManager.getPackageContext().applicationInfo
+            requireNotNull(gameManager.getPackageContext()).applicationInfo
         } else {
             val pkgName = version.packageName ?: MinecraftLauncher.MC_PACKAGE_NAME
             MinecraftLauncher(context).createFakeApplicationInfo(version, pkgName)
@@ -297,6 +321,10 @@ object MinecraftRuntimePreparer {
     ) {
         listener.onProgress(46, "Loading native libraries")
         trace.mark("Minecraft library loading started")
+
+        // Keep the log hook out of the whole native-loading window (game
+        // libs + inbuilt + user mods); reinstalled after mods are loaded.
+        AppLevelLogSink.suspendCapture()
 
         val initializeBundledSdk = gameManager.shouldLoadMallocRedirect()
         if (shouldLoadHttpClient(version)) {
@@ -361,7 +389,9 @@ object MinecraftRuntimePreparer {
                 loadLibrary(gameManager, "MallocRedirect", 66, true, listener, trace)
             }
             loadLibrary(gameManager, "minecraftpe", 70, true, listener, trace)
-            loadLibrary(gameManager, "gxcore", 74, true, listener, trace)
+            if (android.os.Process.is64Bit()) {
+                loadLibrary(gameManager, "gxcore", 74, true, listener, trace)
+            }
         }
         trace.mark("Minecraft library loading finished")
     }

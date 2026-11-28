@@ -1,25 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
 <!-- NOTE: Keep this file aligned with the English default (values/strings.xml):
      same resource keys and order, comments, sections, XML structure, and formatting
      (including indentation, spaces, and blank lines).
 
      Translations must remain grammatically and linguistically correct for the target
      language. Locale-specific plural forms may differ when required by the language.
-     Do not change placeholders or resource attributes. -->
-
-<resources>
+     Do not change placeholders or resource attributes. --><resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncher</string>
-    <string name="minecraft">Minecraft</string>
     <string name="launch">Luncurkan</string>
     <string name="beta_badge">Beta</string>
     <string name="debug_badge">Debug</string>
     <string name="cursor">Kursor</string>
     <string name="bedrock_edition">Edisi Bedrock</string>
     <string name="current_instance">Instans Saat Ini</string>
-
     <!-- Mods -->
-    <string name="mods_title">Mod (%d)</string>
-    <string name="mods_section_title">Mod</string>
+    <string name="mods_title">Mods (%d)</string>
+    <string name="mods_section_title">Mods</string>
     <string name="external_mods_label">Mods Eksternal</string>
     <string name="inbuilt_mods_label">Mods Bawaan</string>
     <string name="manage_mods">Kelola Mods</string>
@@ -27,12 +23,10 @@
     <string name="mod_load_order">Urutan pemuatan: %d</string>
     <string name="drag_to_reorder">Seret untuk mengubah urutan</string>
     <string name="mod_reordered">Urutan Mod diperbarui</string>
-
     <!-- About -->
     <string name="about_title">☕ Tentang</string>
-    <string name="copyright">©2024–2026 LeviMC. Seluruh hak cipta dilindungi.</string>
+    <string name="copyright">©2024–2026 LeviMC. All rights reserved.</string>
     <string name="font_license">Aplikasi ini menggunakan font Misans..</string>
-    <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLauncher-Android</string>
     <string name="quick_actions_title">Tindakan Cepat</string>
     <string name="content_mgmt_section_title">Manajemen Konten</string>
     <string name="misc_section_title">Lain-lain</string>
@@ -41,14 +35,12 @@
     <string name="import_apk_subtitle">Install Minecraft Dari APK Atau APKS file</string>
     <string name="ms_add_account">Tambahkan Akun</string>
     <string name="ms_add_account_subtitle">Masuk dengan Microsoft</string>
-
     <!-- Dialogs -->
     <string name="content_detected_title">Konten Terdeteksi</string>
     <string name="content_detected_message">Apakah Anda ingin meluncurkan game sekarang?\n\nFile: %s</string>
     <string name="launch_now">Luncurkan Sekarang</string>
     <string name="launch_later">Luncurkan Nanti</string>
     <string name="loading">Memuat…</string>
-
     <string name="import_confirmation_title">Impor Mod</string>
     <string name="import_confirmation_message">Apakah Anda yakin ingin mengimpor %d file mod yang dipilih?</string>
     <string name="import_so_plugin_title">Impor Plugin SO</string>
@@ -62,42 +54,30 @@
     <string name="skip">Melewati</string>
     <string name="confirm">Konfirmasi</string>
     <string name="retry">Coba Lagi</string>
-
     <string name="installed_packages">Paket Terinstal</string>
     <string name="local_custom">Paket Lokal</string>
-
     <!-- Permissions -->
     <string name="grant_permission">Izinkan</string>
     <string name="cancel">Batal</string>
-
     <!-- Feedback -->
     <string name="files_processed">Berhasil memproses %d file mod.</string>
     <string name="user_cancelled">Impor dibatalkan oleh pengguna.</string>
-
-
     <string name="exit">Keluar</string>
-
     <string name="overlay_permission_message">Mohon berikan izin overlay.</string>
     <string name="overlay_permission_denied_message">Mohon berikan izin overlay, jika tidak, jendela log tidak dapat ditampilkan.</string>
     <string name="overlay_permission_not_granted">Izin overlay tidak diberikan</string>
-
     <string name="import_apk">Impor APK</string>
-    <string name="install">Instal</string>
+    <string name="install">Install</string>
     <string name="version_name">Nama versi</string>
     <string name="name_invalid">Nama ini tidak dapat digunakan atau sudah dipakai!</string>
     <string name="install_done">Instalasi selesai, versi: %1$s</string>
-
     <string name="illegal_apk_title">APK ilegal</string>
     <string name="not_mc_apk">Bukan APK Minecraft</string>
     <string name="not_apk_or_apks">Silakan pilih file APK atau APKS.</string>
-
     <string name="not_found_version">Tidak ada versi yang ditemukan</string>
-
     <string name="installing_title">Memasang…</string>
     <string name="installing_message">Mohon tunggu, sedang menginstal Minecraft.</string>
-
     <string name="enable_debug_log">Aktifkan Log Debug</string>
-
     <string name="settings_title">Pengaturan</string>
     <string name="settings_desc">Pengaturan peluncur Anda</string>
     <string name="settings_subtitle">Konfigurasikan opsi launcher umum</string>
@@ -112,11 +92,8 @@
     <string name="settings_personalize_wallpaper">Wallpaper</string>
     <string name="settings_current_version">Versi saat ini</string>
     <string name="settings_theme_desc">Pilih tema aplikasi</string>
-
-
     <string name="unknown_sources_permission_title">Izin Instalasi</string>
     <string name="unknown_sources_permission_message">Untuk menginstal atau memperbarui aplikasi ini, mohon berikan izin untuk menginstal aplikasi yang tidak dikenal. Klik "Izinkan" untuk membuka pengaturan sistem, aktifkan izin untuk aplikasi ini, dan kembali untuk melanjutkan.</string>
-
     <string name="check_update">Periksa pembaruan</string>
     <string name="version_prefix">Versi: </string>
     <string name="unknown_error">Kesalahan tidak diketahui</string>
@@ -128,7 +105,6 @@
     <string name="preloader_sigs_update_success">Data runtime diperbarui</string>
     <string name="preloader_sigs_update_failed">Gagal memperbarui data runtime: %1$s</string>
     <string name="preloader_sigs_no_remote_url">URL pembaruan data runtime belum dikonfigurasi</string>
-
     <string name="dialog_title_no_version">Tidak Ada Versi yang Dipilih</string>
     <string name="dialog_message_no_version">Silakan pilih versi game sebelum memulai.</string>
     <string name="dialog_title_version_isolation">Isolasi Versi Diperlukan</string>
@@ -144,19 +120,10 @@
     <string name="dialog_positive_ok">OK</string>
     <string name="delete_account_title">Hapus Akun</string>
     <string name="delete_account_confirm">Yakin ingin menghapus akun ini?</string>
-
-
-    <string name="new_version_found">Versi baru ditemukan: %1$s</string>
-    <string name="update_question">Apakah Anda ingin mengunduh dan menginstal versi terbaru?</string>
-    <string name="download_update">Unduh Pembaruan</string>
-    <string name="ignore_this_version">Abaikan versi ini</string>
-    <string name="update_progress">Kemajuan pengunduhan: %1$d%%</string>
     <string name="update_failed">Pengunduhan gagal: %1$s</string>
     <string name="install_failed">Tidak dapat menginstal pembaruan: %1$s</string>
     <string name="already_latest_version">Sudah versi terbaru (%1$s)</string>
-    <string name="version_ignored">Versi ini telah diabaikan.</string>
     <string name="downloading_update">Mengunduh pembaruan…</string>
-
     <string name="repair_libs_in_progress">Memperbaiki file perpustakaan game…</string>
     <string name="repair_completed">Perbaikan Selesai</string>
     <string name="repair_libs_success_message">File pustaka game telah berhasil diperbaiki. Anda sekarang dapat meluncurkan game.</string>
@@ -177,14 +144,12 @@
     <string name="theme_follow_system">Ikuti Sistem</string>
     <string name="theme_light">Mode Siang</string>
     <string name="theme_dark">Mode Malam</string>
-
     <string name="error_no_browser">Tidak ada peramban yang tersedia.</string>
     <!-- License & Security -->
-    <string name="eula_title">Perjanjian lisensi LeviLauncher</string>
-    <string name="eula_message"><b>Selamat datang di LeviLauncher</b>\n\nBy using this software you agree to:\n\n• This is an <b>unofficial</b> Minecraft launcher\n• You must own a <b>licensed</b> copy of Minecraft\n• Any form of piracy or cheating is prohibited\n• Mods/resource packs are used at your own risk\n• Not affiliated with Mojang/Microsoft\n\nContinued use constitutes agreement</string>
+    <string name="eula_title">LeviLauncher Modder License Agreement</string>
+    <string name="eula_message"><b>Selamat datang di LeviLauncher Modder</b>\n\nBy using this software you agree to:\n\n• This is an <b>unofficial</b> Minecraft launcher\n• You must own a <b>licensed</b> copy of Minecraft\n• Any form of piracy or cheating is prohibited\n• Mods/resource packs are used at your own risk\n• Not affiliated with Mojang/Microsoft\n\nContinued use constitutes agreement</string>
     <string name="eula_agree">Terima</string>
     <string name="eula_exit">Tolak</string>
-
     <string name="allow_unknown_sources">Harap izinkan instalasi dari sumber yang tidak dikenal sebelum melanjutkan.</string>
     <!-- Version Management -->
     <string name="dialog_title_delete_version">Hapus Versi</string>
@@ -202,10 +167,8 @@
     <string name="invalid_mcmod_package_message">File .mcmod berisi tepat isi dari mods/&lt;name&gt;/: manifest.json di root-nya, dengan \"name\" sebagai nama folder, \"type\": \"preload-native\" dan file .so sebagai \"entry\".</string>
     <string name="mod_import_refused_by_packages">Tidak dapat mengimpor ke mods/%1$s: %2$s. Perbarui atau hapus melalui manajer paket.</string>
     <string name="error_versions">Versi Yang Rusak</string>
-
     <string name="dialog_title_delete_mod">Hapus Mod</string>
     <string name="dialog_message_delete_mod">Apakah Anda yakin ingin menghapus mod ini?</string>
-
     <string name="version_isolation">Isolasi Versi</string>
     <string name="launch_vertically">Luncurkan Vertikal</string>
     <string name="launch_vertically_desc">Paksa game diluncurkan dalam mode potret</string>
@@ -238,7 +201,7 @@
     <string name="instance_delete_confirm_title">Hapus Instans</string>
     <string name="instance_delete_confirm_msg">Apakah Anda yakin ingin menghapus instans ini? Semua data, termasuk dunia, akan dihapus permanen.</string>
     <string name="instance_backup_title">Cadangkan Instans</string>
-    <string name="instance_backup_desc">Buat cadangan lengkap instans ini di Download/LeviLauncher/Backups.</string>
+    <string name="instance_backup_desc">Buat cadangan lengkap instans ini di Download/LeviLauncher Modder/Backups.</string>
     <string name="instance_backup_button">Cadangkan Instans</string>
     <string name="instance_backup_confirm_message">Buat cadangan lengkap instans ini sekarang? Tutup Minecraft terlebih dahulu jika sedang berjalan agar file tidak berubah selama pencadangan.</string>
     <string name="instance_backup_in_progress">Mencadangkan instans…</string>
@@ -266,7 +229,6 @@
     <string name="instance_restore_success_message">Dipulihkan: %1$s</string>
     <string name="instance_restore_failed_title">Pemulihan Gagal</string>
     <string name="instance_restore_failed_message">Tidak dapat memulihkan cadangan:\n%1$s</string>
-
     <!-- Language Setting -->
     <!-- Keep English at the top (default language). -->
     <!-- Sort all other languages alphabetically by their display name. -->
@@ -282,7 +244,6 @@
     <string name="spanish">Español (Spanish)</string>
     <string name="turkish">Türkçe (Turkish)</string>
     <string name="vietnamese">Tiếng Việt (Vietnamese)</string>
-
     <!-- Version Rename -->
     <string name="rename_version_title">Ganti Nama Versi</string>
     <string name="rename_version_message">Masukkan nama baru untuk versi ini:</string>
@@ -291,7 +252,6 @@
     <string name="rename_success">Versi berhasil diganti namanya.</string>
     <string name="rename_failed">Penggantian nama gagal: %1$s</string>
     <string name="cannot_rename_installed">Tidak dapat mengganti nama versi yang terinstal</string>
-
     <!-- Content Management -->
     <string name="content_management">Manajemen Konten</string>
     <string name="worlds_title">Dunia</string>
@@ -305,13 +265,13 @@
     <string name="screenshots_category">Tangkapan Layar</string>
     <string name="servers_category">Server</string>
     <string name="storage_internal">Internal</string>
-    <string name="storage_external">Eksternal</string>
+    <string name="storage_external">External</string>
     <string name="storage_version_isolation">Isolasi Versi</string>
     <string name="select_storage_label">Pilih Penyimpanan:</string>
     <string name="search_hint">Mencari…</string>
     <string name="search_properties_hint">Cari properti…</string>
     <string name="no_matching_properties">Tidak ditemukan properti yang cocok</string>
-    <string name="transfer">Pindahkan</string>
+    <string name="transfer">Transfer</string>
     <string name="transfer_content">Transfer Konten</string>
     <string name="transfer_to">Transfer ke:</string>
     <string name="transfer_success">Transfer berhasil diselesaikan</string>
@@ -323,7 +283,6 @@
     <string name="import_success">Impor berhasil diselesaikan</string>
     <string name="import_failed">Impor gagal</string>
     <string name="import_addon_success">Addon diimpor: %1$d paket sumber daya, %2$d paket perilaku</string>
-
     <!-- World Management -->
     <string name="world_size">Ukuran: %s</string>
     <string name="world_last_played">Terakhir dimainkan: %s</string>
@@ -335,7 +294,6 @@
     <string name="backup">Cadangkan</string>
     <string name="delete">Hapus</string>
     <string name="delete_pack">Hapus</string>
-
     <!-- Resource Pack Management -->
     <string name="import_resource_pack">Impor Paket Sumber Daya</string>
     <string name="import_behavior_pack">Impor Paket Perilaku</string>
@@ -343,7 +301,6 @@
     <string name="delete_resource_pack">Hapus Paket Sumber Daya</string>
     <string name="delete_skin_pack">Hapus Paket Kulit(skin)</string>
     <string name="delete_behavior_pack">Hapus Paket Perilaku</string>
-
     <!-- Content Operations -->
     <string name="confirm_delete_world">Apakah Anda yakin ingin menghapus dunia ini? Tindakan ini tidak dapat dibatalkan.</string>
     <string name="confirm_delete_resource_pack">Apakah Anda yakin ingin menghapus paket sumber daya ini? Tindakan ini tidak dapat dibatalkan.</string>
@@ -358,7 +315,6 @@
     <string name="adding_server">Menambahkan server…</string>
     <string name="deleting_screenshot">Menghapus tangkapan layar…</string>
     <string name="deleting_server">Menghapus server…</string>
-
     <!-- World Editor -->
     <string name="edit_world">Edit Dunia</string>
     <string name="edit">Edit</string>
@@ -374,7 +330,6 @@
     <string name="unsaved_changes">Perubahan yang Belum Disimpan</string>
     <string name="discard_changes_message">Anda memiliki perubahan yang belum disimpan. Apakah Anda ingin menghapusnya?</string>
     <string name="discard">Membuang/Menghapus</string>
-
     <!-- Custom Flat World -->
     <string name="custom_flat_world">Dunia Datar Kustom</string>
     <string name="world_name">Nama Dunia</string>
@@ -402,19 +357,14 @@
         <item quantity="one">%1$d lapisan • bawah → atas</item>
         <item quantity="other">%1$d lapisan • bawah → atas</item>
     </plurals>
-
     <!-- Play Store Validation -->
-    <string name="minecraft_playstore_required_title">Versi Play Store Diperlukan</string>
-    <string name="minecraft_playstore_required_message">Peluncur ini hanya berfungsi dengan aplikasi Minecraft resmi dari Google Play Store. Silakan instal versi Play Store untuk melanjutkan.</string>
-    <string name="buy_minecraft">Dapatkan Minecraft Di Play Store</string>
     <string name="minecraft_not_installed_title">Minecraft Belum Terinstal</string>
-    <string name="minecraft_not_installed_message">Minecraft belum terpasang di perangkat Anda. Silakan instal dari Google Play Store untuk menggunakan peluncur ini.</string>
+    <string name="minecraft_not_installed_message">Minecraft belum terpasang di perangkat Anda. Silakan instal dari Google Play atau sumber lain yang Anda percaya untuk menggunakan peluncur ini.</string>
     <string name="install_minecraft">Instal Minecraft</string>
     <string name="genuine_badge_label">Lisensi tidak ter-verifikasi</string>
     <string name="invalid_license_detected_toast">Minecraft palsu terdeteksi. Pastikan Minecraft Anda berasal dari Google Play Store.</string>
-
-    <string name="full_mods_title">Mod </string>
-    <string name="total_mods">Total mod:</string>
+    <string name="full_mods_title">Mods </string>
+    <string name="total_mods">Total Mods:</string>
     <string name="enabled_mods">Aktif:</string>
     <string name="add_mod">Tambahkan Mod</string>
     <string name="external_mods">Mod Eksternal</string>
@@ -445,22 +395,21 @@
     <string name="external_mods_open_link">Buka Tautan</string>
     <string name="external_mods_external_dialog_title">Unduhan Eksternal</string>
     <string name="external_mods_ad_dialog_title">Unduhan dengan Iklan</string>
-    <string name="external_mods_external_dialog_message">%1$s menggunakan halaman unduhan di luar LeviLauncher.\n\n1. Ketuk Buka Tautan dan unduh file .levipack atau .so.\n2. Kembali ke LeviLauncher dan buka Mod.\n3. Ketuk Pindai.\n4. Ketuk Tambah di sebelah mod yang ingin Anda impor.\n\nPemindaian hanya memeriksa folder utama Unduhan. Pindahkan file ke sana jika browser menyimpannya di tempat lain.</string>
-    <string name="external_mods_ad_dialog_message">%1$s menggunakan halaman unduhan dengan iklan yang dipilih oleh pengembangnya. LeviLauncher tidak mengontrol halaman tersebut atau iklannya.\n\n1. Ketuk Buka Tautan dan unduh file .levipack atau .so.\n2. Kembali ke LeviLauncher dan buka Mod.\n3. Ketuk Pindai.\n4. Ketuk Tambah di sebelah mod yang ingin Anda impor.\n\nPemindaian hanya memeriksa folder utama Unduhan. Unduh hanya file mod; jangan memasang aplikasi yang tidak terkait atau mengizinkan notifikasi.</string>
+    <string name="external_mods_external_dialog_message">%1$s menggunakan halaman unduhan di luar LeviLauncher Modder.\n\n1. Ketuk Buka Tautan dan unduh file .levipack atau .so.\n2. Kembali ke LeviLauncher Modder dan buka Mod.\n3. Ketuk Pindai.\n4. Ketuk Tambah di sebelah mod yang ingin Anda impor.\n\nPemindaian hanya memeriksa folder utama Unduhan. Pindahkan file ke sana jika browser menyimpannya di tempat lain.</string>
+    <string name="external_mods_ad_dialog_message">%1$s menggunakan halaman unduhan dengan iklan yang dipilih oleh pengembangnya. LeviLauncher Modder tidak mengontrol halaman tersebut atau iklannya.\n\n1. Ketuk Buka Tautan dan unduh file .levipack atau .so.\n2. Kembali ke LeviLauncher Modder dan buka Mod.\n3. Ketuk Pindai.\n4. Ketuk Tambah di sebelah mod yang ingin Anda impor.\n\nPemindaian hanya memeriksa folder utama Unduhan. Unduh hanya file mod; jangan memasang aplikasi yang tidak terkait atau mengizinkan notifikasi.</string>
     <string name="external_mods_by_author">oleh %1$s</string>
     <string name="external_mods_version">Mod %1$s</string>
     <string name="external_mods_minecraft_versions">Minecraft %1$s</string>
     <string name="external_mods_update">Perbarui</string>
     <string name="external_mods_installed_button">Terpasang</string>
     <string name="external_mods_incompatible">Tidak kompatibel</string>
-
     <!-- Mod Detail -->
     <string name="mod_detail_title">Detail Mod</string>
     <string name="delete_mod">Hapus Mod</string>
     <string name="error_loading_mod">Terjadi kesalahan saat memuat detail mod.</string>
     <string name="mod_enabled">Mod diaktifkan</string>
     <string name="mod_disabled">Mod dinonaktifkan</string>
-    <string name="mod_filename_format">Berkas: %s</string>
+    <string name="mod_filename_format">File: %s</string>
     <string name="mod_enable_status">Status</string>
     <string name="mod_icon_content_description">Ikon mod</string>
     <string name="mod_author_byline">oleh %s</string>
@@ -471,7 +420,7 @@
     <string name="mod_version_label">Versi</string>
     <string name="mod_minecraft_versions_label">Versi Minecraft</string>
     <string name="mod_entry_label">File Entri</string>
-    <string name="mod_id_label">ID mod</string>
+    <string name="mod_id_label">ID Mod</string>
     <string name="mod_config_files_label">File Konfigurasi</string>
     <string name="mod_unknown_author">Pembuat tidak diketahui</string>
     <string name="mod_unknown_version">Versi tidak diketahui</string>
@@ -513,11 +462,9 @@
         <item quantity="one">%d item</item>
         <item quantity="other">%d item</item>
     </plurals>
-
     <!-- Game Version Select Dialog -->
     <string name="game_version_select_title">Pilih Versi Game</string>
     <string name="back">Kembali</string>
-
     <!-- Splash -->
     <string name="splash_logo_desc">Logo daun</string>
     <string name="minecraft_loading_title">Memulai Minecraft</string>
@@ -531,7 +478,6 @@
     <string name="launcher_restart_title">Kembali ke Launcher</string>
     <string name="launcher_restart_subtitle">Tunggu sebentar, kamu akan kembali ke halaman utama</string>
     <string name="launcher_restart_status">Hampir selesai…</string>
-
     <!-- Accounts & Microsoft Login -->
     <string name="accounts_title">Akun</string>
     <string name="microsoft_accounts">Akun Microsoft</string>
@@ -541,7 +487,6 @@
     <string name="sign_in">Masuk</string>
     <string name="sign_out">Keluar</string>
     <string name="accounts_active_privilege">Sudah masuk</string>
-
     <string name="ms_login_title">Login Microsoft</string>
     <string name="ms_login_header_subtitle">Masuk ke Minecraft dengan aman</string>
     <string name="ms_login_starting">Memulai proses login Microsoft…</string>
@@ -559,9 +504,9 @@
     <string name="ms_device_code_login_desc">Buka sesi browser privat dengan kode perangkat yang sudah terisi.</string>
     <string name="ms_webview_login">Buka masuk tertanam</string>
     <string name="ms_webview_option_title">WebView Tertanam</string>
-    <string name="ms_webview_login_desc">Masuk tanpa meninggalkan LeviLauncher. Gunakan saat alur browser tidak tersedia.</string>
+    <string name="ms_webview_login_desc">Masuk tanpa meninggalkan LeviLauncher Modder. Gunakan saat alur browser tidak tersedia.</string>
     <string name="ms_device_code_title">Masuk dengan Kode Perangkat</string>
-    <string name="ms_device_code_instructions">Buka halaman masuk perangkat Microsoft, masukkan kode ini, lalu setujui akses. LeviLauncher akan menyelesaikannya secara otomatis.</string>
+    <string name="ms_device_code_instructions">Buka halaman masuk perangkat Microsoft, masukkan kode ini, lalu setujui akses. LeviLauncher Modder akan menyelesaikannya secara otomatis.</string>
     <string name="ms_device_code_label">Kode perangkat Microsoft</string>
     <string name="ms_device_code_requesting">Meminta kode aman…</string>
     <string name="ms_device_code_waiting_code">--------</string>
@@ -575,29 +520,26 @@
     <string name="ms_device_code_copied">Kode disalin</string>
     <string name="ms_device_code_open_browser">Buka masuk Microsoft</string>
     <string name="ms_device_code_step_title">Selesaikan proses masuk di browser Anda</string>
-    <string name="ms_device_code_browser_note">LeviLauncher membuka browser default Anda dalam sesi privat, mengisi kode secara otomatis, dan meminta proses masuk Microsoft yang baru.</string>
+    <string name="ms_device_code_browser_note">LeviLauncher Modder membuka browser default Anda dalam sesi privat, mengisi kode secara otomatis, dan meminta proses masuk Microsoft yang baru.</string>
     <string name="ms_choose_other_method">Metode lain</string>
     <string name="ms_no_browser">Tidak ada browser yang tersedia di perangkat ini.</string>
     <string name="ms_default_browser_no_private_mode">Browser default Anda tidak mendukung masuk secara privat. Perbarui browser atau gunakan login WebView.</string>
     <string name="ms_login_ssl_failed">Halaman masuk Microsoft yang aman tidak dapat diverifikasi.</string>
     <string name="ms_login_state_failed">Respons masuk Microsoft tidak dapat diverifikasi. Mulai proses masuk lagi.</string>
     <string name="ms_login_missing_code">Microsoft tidak mengembalikan kode masuk. Mulai proses masuk lagi atau gunakan login Kode Perangkat.</string>
-
     <string name="ms_set_active">Aktifkan</string>
     <string name="ms_delete">Hapus</string>
     <string name="ms_active_badge">Aktif</string>
     <string name="ms_account_subtitle_format">ID Pengguna: %1$s • Diperbarui: %2$s</string>
     <string name="xbox_avatar">Avatar Xbox</string>
-    <string name="launcher_managed_mc_login">Masuk ke Minecraft menggunakan LeviLauncher</string>
+    <string name="launcher_managed_mc_login">Masuk ke Minecraft menggunakan LeviLauncher Modder</string>
     <string name="dialog_title_login_required">Login diperlukan</string>
     <string name="dialog_message_login_required">Login yang dikelola oleh launcher diaktifkan, tetapi belum ada akun yang masuk. Buka Akun untuk masuk.</string>
     <string name="go_to_accounts">Akun</string>
     <string name="disable_launcher_login_and_continue">Tutup</string>
-
     <string name="ms_feature_disabled_title">Fitur Dinonaktifkan</string>
-    <string name="ms_feature_disabled_desc">Aktifkan “Masuk ke Minecraft dengan LeviLauncher” di Pengaturan untuk mengelola akun Microsoft.</string>
+    <string name="ms_feature_disabled_desc">Aktifkan “Masuk ke Minecraft dengan LeviLauncher Modder” di Pengaturan untuk mengelola akun Microsoft.</string>
     <string name="ms_activated">Diaktifkan</string>
-
     <!-- Popup labels -->
     <string name="label_current_account">Akun Sekarang</string>
     <string name="label_other_accounts">Akun Lain</string>
@@ -619,13 +561,13 @@
     <string name="dialog_title_exit_app">Keluar dari Aplikasi</string>
     <string name="dialog_message_exit_app">Apakah Anda yakin ingin keluar?</string>
     <string name="dialog_positive_exit">Keluar</string>
-    <string name="show_logcat_overlay">Panel Logcat</string>
-
-
-
-
-
-
+    <string name="show_logcat_overlay">Logcat overlay</string>
+    <string name="foreground_service">Layanan latar depan</string>
+    <string name="foreground_service_desc">Biarkan Minecraft tetap berjalan saat Anda berpindah aplikasi dengan mencegah Bedrock menangguhkan sesi aktif serta menjaga proses, CPU, dan Wi-Fi tetap aktif.</string>
+    <string name="foreground_service_warning">Catatan: Dapat membuat ponsel lebih cepat panas dan meningkatkan penggunaan baterai.</string>
+    <string name="foreground_service_channel">Perlindungan Minecraft di latar belakang</string>
+    <string name="foreground_service_notification_title">Minecraft tetap dijaga aktif</string>
+    <string name="foreground_service_notification_text">Mode latar belakang Minecraft aktif. CPU dan akses jaringan tetap tersedia untuk sesi saat ini.</string>
     <string name="logcat_live">Logcat: <b>hidup(live)</b></string>
     <string name="logcat_paused">Logcat: terhenti</string>
     <!-- Logcat Overlay i18n -->
@@ -633,13 +575,12 @@
     <string name="logcat_blacklist_hint">Daftar hitam (dipisahkan koma)</string>
     <string name="logcat_filter_clear">Hapus filter</string>
     <string name="logcat_filter">Filter</string>
-    <string name="logcat_autoscroll">Gulir otomatis</string>
+    <string name="logcat_autoscroll">Auto-scroll</string>
     <string name="logcat_pause">Berhentikan(pause)</string>
     <string name="logcat_clear">Bersihkan</string>
     <string name="logcat_close">Tutup</string>
     <string name="logcat_corner_bottom_left">Ubah ukuran: kiri bawah</string>
     <string name="logcat_corner_bottom_right">Ubah ukuran: kanan bawah</string>
-
     <!-- Inbuilt Mods -->
     <string name="inbuilt_mods">Mod Bawaan</string>
     <string name="inbuilt_mods_title">🔧 Mod Bawaan</string>
@@ -649,18 +590,17 @@
     <string name="inbuilt_mod_removed">%s dihapus dari modifikasi</string>
     <string name="add">Tambahkan</string>
     <string name="remove">Hapuskan</string>
-    
     <!-- Inbuilt Mods -->
-    <string name="inbuilt_mod_quick_drop">Buang cepat</string>
+    <string name="inbuilt_mod_quick_drop">Quick Drop</string>
     <string name="inbuilt_mod_quick_drop_desc">Jatuhkan barang dengan cepat</string>
     <string name="inbuilt_mod_camera">Perspektif Kamera Cepat</string>
     <string name="inbuilt_mod_camera_desc">Alihkan tampilan kamera</string>
-    <string name="inbuilt_mod_hud">Sembunyikan HUD</string>
+    <string name="inbuilt_mod_hud">Hide HUD</string>
     <string name="inbuilt_mod_hud_desc">Sembunyikan hotbar dan UI</string>
     <string name="mod_config_hide_launcher_hud">Sembunyikan juga HUD launcher dan tombol overlay</string>
-    <string name="inbuilt_mod_autosprint">Lari otomatis</string>
+    <string name="inbuilt_mod_autosprint">Auto Sprint</string>
     <string name="inbuilt_mod_autosprint_desc">Aktifkan/nonaktifkan lari cepat</string>
-    <string name="inbuilt_mod_chick_pet">Anak ayam peliharaan</string>
+    <string name="inbuilt_mod_chick_pet">Chick Pet</string>
     <string name="inbuilt_mod_chick_pet_desc">Seekor anak ayam piksel yang lucu yang bisa berjalan, tidur, dan berlari saat disentuh!</string>
     <string name="inbuilt_mod_zoom">Zoom</string>
     <string name="inbuilt_mod_zoom_desc">Tahan untuk memperbesar, seperti zoom OptiFine</string>
@@ -696,7 +636,6 @@
     <string name="overlay_button_lock">Kunci Posisi</string>
     <string name="overlay_button_lock_desc">Mencegah penyeretan dan aktivasi tidak sengaja</string>
     <string name="settings">Pengaturan</string>
-
     <!-- Extract Structures -->
     <string name="extract_structures">Ekstrak Struktur</string>
     <string name="no_structures_found">Tidak ditemukan struktur apa pun di dunia ini.</string>
@@ -710,7 +649,6 @@
     <string name="extract">Ekstrak</string>
     <string name="structures_found_title">Struktur Ditemukan</string>
     <string name="structures_found_count">%d struktur yang ditemukan di dunia ini</string>
-
     <!-- Mod Menu -->
     <string name="mod_menu">Menu Mod</string>
     <string name="mod_menu_modules">Modul</string>
@@ -782,7 +720,6 @@
     <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">Seret untuk memindahkan panel</string>
     <string name="hud_editor_drag_description">Editor HUD. Seret area ini untuk memindahkan panel.</string>
-
     <!-- Options Editor -->
     <string name="edit_options">Edit Opsi</string>
     <string name="options_file_not_found">File opsi tidak ditemukan</string>
@@ -791,7 +728,6 @@
     <string name="no_matching_options">Tidak ada opsi yang cocok</string>
     <string name="error_loading_options">Gagal memuat opsi</string>
     <string name="options_saved">Opsi berhasil disimpan</string>
-
     <!-- Quick Launch -->
     <string name="quick_launch_title">Peluncuran Cepat</string>
     <string name="quick_launch_subtitle">Luncurkan Minecraft dengan tindakan tertentu menggunakan protokol URI</string>
@@ -819,10 +755,9 @@
     <string name="quick_launch_command_desc">Jalankan perintah slash di dalam game</string>
     <string name="quick_launch_custom_uri">URI Kustom</string>
     <string name="quick_launch_custom_uri_desc">Masukkan URI minecraft:// kustom</string>
-
     <!-- Quick Launch Dialogs -->
     <string name="server_ip_hint">Alamat IP Server</string>
-    <string name="server_port_hint">Port (bawaan: 19132)</string>
+    <string name="server_port_hint">Port (default: 19132)</string>
     <string name="server_name_hint">Nama Server</string>
     <string name="realm_invite_code_hint">Kode Undangan Realm</string>
     <string name="world_name_hint">Nama Dunia</string>
@@ -831,7 +766,6 @@
     <string name="uri_hint">minecraft://…</string>
     <string name="custom_uri_hint">Masukkan URI minecraft:// lengkap. Contoh:\nminecraft://openStore\nminecraft://?showStoreOffer=UUID</string>
     <string name="select_tab">Pilih Tab:</string>
-
     <!-- Quick Launch Validation -->
     <string name="server_ip_required">IP Server diperlukan</string>
     <string name="server_details_required">Nama dan IP server diperlukan</string>
@@ -840,17 +774,14 @@
     <string name="world_name_required">Nama dunia diperlukan</string>
     <string name="command_required">Perintah diperlukan</string>
     <string name="invalid_minecraft_uri">URI minecraft:// tidak valid</string>
-
     <!-- Quick Launch Actions -->
     <string name="connect">Hubungkan</string>
     <string name="join">Gabung</string>
     <string name="load">Muat</string>
     <string name="execute">Jalankan</string>
-
     <!-- Quick Actions Menu -->
     <string name="quick_launch">Peluncuran Cepat</string>
     <string name="quick_launch_menu_subtitle">Luncurkan dengan tindakan URI</string>
-
     <!-- CurseForge -->
     <string name="curseforge_title">CurseForge</string>
     <string name="curseforge_subtitle">Jelajahi dan unduh konten</string>
@@ -860,7 +791,6 @@
     <string name="curseforge_importing">engimpor…</string>
     <string name="curseforge_download_failed">Gagal mengunduh</string>
     <string name="curseforge_available_files">File yang Tersedia</string>
-
     <!-- Navigation Bar -->
     <string name="nav_launch">Luncurkan</string>
     <string name="nav_download">Unduh</string>
@@ -868,7 +798,6 @@
     <string name="nav_instances">Instans</string>
     <string name="nav_about">Tentang</string>
     <string name="nav_settings">Pengaturan</string>
-
     <string name="search_instances_hint">Cari…</string>
     <string name="instances_label">Instans</string>
     <string name="select_instance_title">Pilih Instans</string>
@@ -878,27 +807,25 @@
     <string name="tag_installed">Terinstal</string>
     <string name="tag_custom">Kustom</string>
     <string name="vanilla_prefix">Vanilla %s</string>
-
     <string name="about_page_title">Tentang</string>
-    <string name="about_subtitle">LeviLauncher — Launcher Minecraft Bedrock Modern</string>
+    <string name="about_subtitle">LeviLauncher Modder — Launcher Minecraft Bedrock Modern</string>
     <string name="about_authors_title">👥 Penulis &amp; Pemelihara</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">Penulis</string>
-    <string name="about_author_role">Penulis LeviLauncher</string>
+    <string name="about_author_role">Penulis LeviLauncher Modder</string>
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">Kode Sumber &amp; Open Source</string>
-    <string name="about_github_repo">GitHub · LeviLauncher</string>
-    <string name="about_github_org">LiteLDev</string>
+    <string name="about_github_repo">GitHub · LeviLauncher Modder</string>
+    <string name="about_github_org">sang765</string>
     <string name="about_license_note">Lihat LICENSE di repositori untuk detail lisensi.</string>
     <string name="about_contribute_title">Berkontribusi</string>
-    <string name="about_contribute_desc">Kontribusi melalui Issues atau Pull Requests dipersilakan untuk meningkatkan LeviLauncher.</string>
-    <string name="about_issues">Laporkan masalah</string>
-    <string name="about_star_fork">Bintang / Fork</string>
-
+    <string name="about_contribute_desc">Kontribusi melalui Issues atau Pull Requests dipersilakan untuk meningkatkan LeviLauncher Modder.</string>
+    <string name="about_issues">Issue</string>
+    <string name="about_star_fork">Star / Fork</string>
     <string-array name="launcher_tips">
         <item>Pengaturan memungkinkan Anda menyesuaikan tema, warna, latar belakang, dan opsi tampilan lain agar sesuai dengan setup Anda.</item>
-        <item>LeviLauncher bersifat open source. Gunakan GitHub issues untuk melaporkan masalah launcher atau menyarankan perbaikan.</item>
+        <item>LeviLauncher Modder bersifat open source. Gunakan GitHub issues untuk melaporkan masalah launcher atau menyarankan perbaikan.</item>
         <item>Gunakan dropdown versi untuk mengganti instans saat ini dengan cepat.</item>
         <item>Apakah ada yang benar-benar membaca ini?</item>
         <item>Anda dapat menyeret mod untuk mengubah prioritas pemuatannya.</item>
@@ -908,12 +835,6 @@
         <item>Kelola beberapa akun Xbox di dalam launcher dan beralih antar akun dengan mudah.</item>
         <item>CurseForge memungkinkan Anda menjelajahi dan mengunduh konten komunitas secara langsung.</item>
         <item>Muat modul SO native eksternal untuk memperluas atau meningkatkan fitur dan performa Minecraft.</item>
-        <item>GIF animasi juga dapat digunakan sebagai wallpaper peluncur.</item>
-        <item>Ubah ikon instans dari pengaturannya.</item>
-        <item>Beri bintang pada modul di menu mod agar mudah ditemukan di Favorit.</item>
-        <item>Seret judul menu mod untuk memindahkannya, atau sudut kanan bawahnya untuk mengubah ukuran.</item>
-        <item>Gunakan Hanya yang kompatibel di Mod eksternal untuk memfilter versi Minecraft Anda.</item>
-        <item>Cadangkan dunia Anda sebelum mengedit data NBT-nya.</item>
     </string-array>
     <!-- Personalization -->
     <string name="theme_color_title">Warna Tema</string>
@@ -930,10 +851,8 @@
     <string name="bg_image_brightness_value">%1$d%%</string>
     <string name="select_image">Pilih Gambar</string>
     <string name="clear">Bersihkan</string>
-
     <string name="unsupported_version_title">Versi Tidak Didukung</string>
     <string name="unsupported_version_msg">Peluncur ini tidak mendukung versi Minecraft yang lebih lama dari 1.21.80.</string>
-
     <!-- Generic UI strings added during localization cleanup -->
     <string name="close">Tutup</string>
     <string name="previous">Sebelumnya</string>
@@ -984,13 +903,12 @@
     <string name="custom_color_hint">#RRGGBB atau R,G,B</string>
     <string name="screenshot_name_placeholder">Nama Tangkapan Layar</string>
     <string name="screenshot_date_placeholder">Tanggal: 2024-01-01 12:00:00</string>
-
     <!-- More Buttons editor -->
     <string name="more_buttons_intro">Buat tombol layar bergaya Minecraft yang masing-masing dipetakan ke tepat satu tombol keyboard. Tombol tidak pernah menjalankan makro, urutan tombol, pengulangan otomatis, atau autoclick.</string>
     <string name="more_buttons_add_button">Tambah Tombol</string>
     <string name="more_buttons_limit_reached">Batas maksimum %1$d tombol kustom telah tercapai.</string>
     <string name="more_buttons_empty">Belum ada tombol kustom. Ketuk Tambah Tombol untuk membuatnya.</string>
-    <string name="more_buttons_mode_toggle">Beralih</string>
+    <string name="more_buttons_mode_toggle">Toggle</string>
     <string name="more_buttons_mode_momentary">Sesaat</string>
     <string name="more_buttons_summary_format">%1$s  •  %2$s  •  ikon %3$d%%</string>
     <string name="more_buttons_tap_again_delete">Ketuk Lagi untuk Menghapus</string>
@@ -1042,8 +960,6 @@
     <string name="more_buttons_save_failed">Tombol ini tidak dapat disimpan.</string>
     <string name="more_buttons_no_svg_selected">Tidak ada SVG yang dipilih</string>
     <string name="more_buttons_default_name">Tombol</string>
-
-
     <!-- Hotbar Slot -->
     <string name="inbuilt_mod_hotbar_slot">Slot Hotbar</string>
     <string name="inbuilt_mod_hotbar_slot_desc">Menambahkan tombol 1–9 terpisah untuk memilih slot hotbar</string>
@@ -1055,10 +971,10 @@
     <string name="mod_config_hotbar_slot_opacity">Opasitas slot hotbar %1$d</string>
     <!-- Changelog & News -->
     <string name="changelog_title">Yang baru</string>
-    <string name="changelog_version">LeviLauncher %1$s</string>
+    <string name="changelog_version">LeviLauncher Modder %1$s</string>
     <string name="changelog_continue">Lanjutkan</string>
     <string name="news_title">Berita launcher</string>
-    <string name="news_subtitle">Pembaruan, pengumuman, dan pemberitahuan penting dari tim LeviLauncher.</string>
+    <string name="news_subtitle">Pembaruan, pengumuman, dan pemberitahuan penting dari tim LeviLauncher Modder.</string>
     <string name="news_enable_notifications">Aktifkan notifikasi</string>
     <string name="news_refresh">Segarkan berita</string>
     <string name="news_empty">Belum ada berita yang diterbitkan.</string>
@@ -1068,7 +984,7 @@
     <string name="news_refresh_failed">Tidak dapat menyegarkan. Menampilkan berita yang tersimpan.</string>
     <string name="news_unread_description">Berita launcher, %1$d belum dibaca</string>
     <string name="news_notification_channel">Berita launcher</string>
-    <string name="news_notification_channel_description">Pengumuman dan pemberitahuan penting baru dari LeviLauncher</string>
+    <string name="news_notification_channel_description">Pengumuman dan pemberitahuan penting baru dari LeviLauncher Modder</string>
     <string name="mod_config_category_slots">Slot</string>
     <string name="mod_config_category_appearance">Tampilan</string>
     <string name="mod_config_category_behavior">Perilaku</string>

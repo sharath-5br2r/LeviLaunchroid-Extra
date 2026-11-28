@@ -12,10 +12,12 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.CheckBox;
 import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
+import androidx.core.app.ActivityOptionsCompat;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -26,6 +28,10 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.lifecycle.ViewModelProvider;
 
 import org.levimc.launcher.R;
+import com.bumptech.glide.Glide;
+import org.levimc.launcher.core.auth.MsftAccountStore;
+import org.levimc.launcher.core.curseforge.CurseForgeClient;
+import org.levimc.launcher.core.discord.DiscordRpcManager;
 import org.levimc.launcher.core.minecraft.MinecraftImportIntents;
 import org.levimc.launcher.core.minecraft.LaunchTrace;
 import org.levimc.launcher.core.minecraft.MinecraftLauncher;
@@ -35,11 +41,16 @@ import org.levimc.launcher.core.mods.inbuilt.manager.InbuiltModManager;
 import org.levimc.launcher.core.news.ChangelogManager;
 import org.levimc.launcher.core.versions.GameVersion;
 import org.levimc.launcher.core.versions.VersionManager;
+import org.levimc.launcher.core.xbox.XboxLiveClient;
+import org.levimc.launcher.ui.dialogs.AbiWarningDialog;
+import org.levimc.launcher.util.MinecraftUriHandler;
 import org.levimc.launcher.databinding.ActivityMainBinding;
 import org.levimc.launcher.settings.FeatureSettings;
 
 import org.levimc.launcher.ui.animation.DynamicAnim;
 import org.levimc.launcher.ui.dialogs.CustomAlertDialog;
+import org.levimc.launcher.ui.dialogs.GameCrashDialogs;
+import org.levimc.launcher.ui.dialogs.PlayStoreValidationDialog;
 
 import org.levimc.launcher.ui.views.MainViewModel;
 import org.levimc.launcher.ui.widget.UiKit;
@@ -55,6 +66,7 @@ import org.levimc.launcher.util.LauncherStorage;
 import org.levimc.launcher.util.StorageAccess;
 import org.levimc.launcher.util.PermissionsHandler;
 import org.levimc.launcher.util.PersonalizationManager;
+import org.levimc.launcher.util.PlayStoreValidator;
 import org.levimc.launcher.util.ResourcepackHandler;
 
 import org.levimc.launcher.util.UIHelper;
@@ -84,6 +96,9 @@ public class MainActivity extends BaseActivity {
     private final android.os.Handler tipHandler = new android.os.Handler(android.os.Looper.getMainLooper());
     private Runnable tipRotator;
     private boolean tipsVisible;
+    private int titleTapCount;
+    private boolean bugrockTitle;
+    private static final int TITLE_EASTER_EGG_TAPS = 7;
     private PermissionsHandler permissionsHandler;
     private FileHandler fileHandler;
     private ApkImportManager apkImportManager;
@@ -101,6 +116,8 @@ public class MainActivity extends BaseActivity {
     private OnBackPressedCallback onBackPressedCallback;
     private boolean launcherInitialized;
     private boolean postEulaFlowRunning;
+    private XboxLiveClient xboxClient;
+    private String xboxFriendsAccountId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -116,6 +133,7 @@ public class MainActivity extends BaseActivity {
         showEulaIfNeeded();
         setupOnBackPressedCallback();
 
+        setupTitleEasterEgg();
         binding.getRoot().post(this::showPostEulaFlow);
     }
 
@@ -150,6 +168,25 @@ public class MainActivity extends BaseActivity {
         });
     }
 
+    private void setupTitleEasterEgg() {
+        if (binding == null) return;
+        View.OnClickListener tap = v -> {
+            if (++titleTapCount < TITLE_EASTER_EGG_TAPS) return;
+            titleTapCount = 0;
+            bugrockTitle = !bugrockTitle;
+            binding.bedrockSubtitleText.setText(bugrockTitle
+                    ? R.string.bedrock_edition_bugrock : R.string.bedrock_edition);
+        };
+        binding.minecraftTitleText.setOnClickListener(tap);
+        binding.bedrockSubtitleText.setOnClickListener(tap);
+    }
+
+    private MsftAccountStore.MsftAccount getActiveAccount() {
+        java.util.List<MsftAccountStore.MsftAccount> list = MsftAccountStore.list(this);
+        for (MsftAccountStore.MsftAccount a : list) if (a.active) return a;
+        return null;
+    }
+
      private void setupOnBackPressedCallback() {
          onBackPressedCallback = new OnBackPressedCallback(true) {
              @Override
@@ -160,6 +197,7 @@ public class MainActivity extends BaseActivity {
                          .setMessage(getString(org.levimc.launcher.R.string.dialog_message_exit_app))
                          .setPositiveButton(getString(org.levimc.launcher.R.string.dialog_positive_exit), v -> {
                              exitDialog.dismissImmediately();
+                             startActivity(new Intent(MainActivity.this, FarewellActivity.class));
                              finishAffinity();
                          })
                          .setNegativeButton(getString(org.levimc.launcher.R.string.dialog_negative_cancel), null)
@@ -203,6 +241,8 @@ public class MainActivity extends BaseActivity {
         initModsSection();
         initContentManagementSection();
         initMiscellaneousSection();
+        initXboxFriendsCard();
+        refreshXboxFriendsCard();
         initializeVersionManager();
     }
 
@@ -338,9 +378,10 @@ public class MainActivity extends BaseActivity {
             return;
         }
         postEulaFlowRunning = true;
+        initializeLauncher();
         ChangelogManager.showIfNeeded(this, () -> {
+            AbiWarningDialog.showIfNeeded(this);
             postEulaFlowRunning = false;
-            initializeLauncher();
         });
     }
 
@@ -384,6 +425,7 @@ public class MainActivity extends BaseActivity {
             showPostEulaFlow();
             return;
         }
+        new GameCrashDialogs(this, this::performActualLaunch).showIfPending();
         if (versionManager != null) {
             setTextMinecraftVersion();
             viewModel.refreshMods();
@@ -391,6 +433,12 @@ public class MainActivity extends BaseActivity {
         }
         if (binding != null && versionManager != null) {
             setLaunchEnabled(true);
+        }
+        if (binding != null) {
+            syncXboxFriendsCardAccount();
+            if (xboxClient != null) {
+                refreshXboxFriendsCard();
+            }
         }
     }
 
@@ -508,7 +556,11 @@ public class MainActivity extends BaseActivity {
     }
 
     private void initMiscellaneousSection() {
-        binding.miscCurseforgeRow.setOnClickListener(v -> startActivity(new Intent(this, CurseForgeActivity.class)));
+        if (CurseForgeClient.isConfigured()) {
+            binding.miscCurseforgeRow.setOnClickListener(v -> startActivity(new Intent(this, CurseForgeActivity.class)));
+        } else {
+            binding.miscCurseforgeRow.setVisibility(View.GONE);
+        }
         binding.miscPkgRow.setOnClickListener(v -> startActivity(org.levimc.launcher.ui.packages.PackagesActivity.intent(
                 this, versionManager != null ? versionManager.getSelectedVersion() : null, null)));
         binding.miscExternalModsRow.setOnClickListener(v -> startActivity(new Intent(this, ExternalModsActivity.class)));
@@ -532,6 +584,7 @@ public class MainActivity extends BaseActivity {
         binding.homeLaunchMenuButton.setImageTintList(ColorStateList.valueOf(onAccent));
         binding.homeLaunchDivider.setBackgroundColor(onAccent);
 
+        UiKit.tintIconChip(binding.homeModsChip, binding.homeModsIcon, UiKit.INDIGO);
         UiKit.tintIconChip(binding.homeContentChip, binding.homeContentIcon, UiKit.PINK);
         UiKit.tintIconChip(binding.homeDownloadChip, binding.homeDownloadIcon, UiKit.ORANGE);
         UiKit.tintIconChip(binding.homeWorldsChip, binding.homeWorldsIcon, UiKit.BLUE);
@@ -541,6 +594,7 @@ public class MainActivity extends BaseActivity {
         UiKit.tintIconChip(binding.homeCurseforgeChip, null, UiKit.ORANGE);
         UiKit.tintIconChip(binding.homePkgChip, binding.homePkgIcon, UiKit.GREEN);
         UiKit.tintIconChip(binding.homeExternalModsChip, binding.homeExternalModsIcon, UiKit.INDIGO);
+        UiKit.tintIconChip(binding.xboxFriendsChip, binding.xboxFriendsIcon, UiKit.GREEN);
     }
 
     private void setLaunchEnabled(boolean enabled) {
@@ -570,6 +624,113 @@ public class MainActivity extends BaseActivity {
         startActivity(intent);
     }
 
+    private void initXboxFriendsCard() {
+        xboxClient = new XboxLiveClient(this);
+        MsftAccountStore.MsftAccount active = getActiveAccount();
+        xboxFriendsAccountId = active != null ? active.id : null;
+        View.OnClickListener openFriends = v -> startActivity(
+                new Intent(this, XboxFriendsActivity.class),
+                ActivityOptionsCompat.makeCustomAnimation(this, R.anim.fade_in, R.anim.fade_out).toBundle());
+        binding.xboxFriendsViewAll.setOnClickListener(openFriends);
+        DynamicAnim.applyPressScale(binding.xboxFriendsViewAll);
+    }
+
+    private void refreshXboxFriendsCard() {
+        if (binding == null || isFinishing() || isDestroyed()) return;
+        binding.xboxFriendsProgress.setVisibility(View.VISIBLE);
+        binding.xboxFriendsEmptyText.setVisibility(View.GONE);
+        binding.xboxFriendsListContainer.removeAllViews();
+        xboxClient.fetchFriends(new XboxLiveClient.FriendsCallback() {
+            @Override
+            public void onFriends(List<XboxLiveClient.XboxFriend> friends) {
+                if (binding == null || isFinishing() || isDestroyed()) return;
+                binding.xboxFriendsProgress.setVisibility(View.GONE);
+                if (friends.isEmpty()) {
+                    binding.xboxFriendsEmptyText.setText(R.string.xbox_friends_empty_friends);
+                    binding.xboxFriendsEmptyText.setVisibility(View.VISIBLE);
+                    return;
+                }
+                for (XboxLiveClient.XboxFriend friend : friends) {
+                    addXboxFriendEntry(friend);
+                }
+            }
+
+            @Override
+            public void onError(String message) {
+                if (binding == null || isFinishing() || isDestroyed()) return;
+                binding.xboxFriendsProgress.setVisibility(View.GONE);
+                binding.xboxFriendsEmptyText.setText(message);
+                binding.xboxFriendsEmptyText.setVisibility(View.VISIBLE);
+            }
+        });
+    }
+
+    private void syncXboxFriendsCardAccount() {
+        if (binding == null) return;
+        MsftAccountStore.MsftAccount active = getActiveAccount();
+        String activeId = active != null ? active.id : null;
+        boolean accountChanged = !java.util.Objects.equals(xboxFriendsAccountId, activeId);
+        boolean clientMissing = xboxClient == null;
+        if (accountChanged || clientMissing) {
+            xboxFriendsAccountId = activeId;
+            xboxClient = new XboxLiveClient(this);
+        }
+    }
+
+    private void addXboxFriendEntry(XboxLiveClient.XboxFriend friend) {
+        if (isFinishing() || isDestroyed()) return;
+        int pad = (int) (3 * getResources().getDisplayMetrics().density);
+        LinearLayout entry = new LinearLayout(this);
+        entry.setOrientation(LinearLayout.HORIZONTAL);
+        entry.setGravity(Gravity.CENTER_VERTICAL);
+        entry.setPadding(0, pad, 0, pad);
+
+        int size = (int) (40 * getResources().getDisplayMetrics().density);
+        ImageView avatar = new ImageView(this);
+        avatar.setLayoutParams(new LinearLayout.LayoutParams(size, size));
+        avatar.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        avatar.setPadding(4, 4, 4, 4);
+        applyOnlineBorder(avatar, friend);
+        if (!isFinishing() && !isDestroyed()) {
+            Glide.with(this).load(friend.displayPicRaw).circleCrop().into(avatar);
+        }
+
+        LinearLayout column = new LinearLayout(this);
+        column.setOrientation(LinearLayout.VERTICAL);
+
+        TextView gamertag = new TextView(this);
+        gamertag.setText(XboxLiveClient.displayName(friend));
+        gamertag.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12);
+        gamertag.setTextColor(ContextCompat.getColor(this, R.color.on_surface));
+        gamertag.setTypeface(getResources().getFont(R.font.misans));
+        gamertag.setMaxLines(1);
+        gamertag.setEllipsize(TextUtils.TruncateAt.END);
+
+        TextView presence = new TextView(this);
+        presence.setText(XboxLiveClient.presenceLabel(this, friend));
+        presence.setTextColor(XboxLiveClient.presenceColor(this, friend));
+        presence.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 10);
+        presence.setTypeface(getResources().getFont(R.font.misans));
+
+        column.addView(gamertag);
+        column.addView(presence);
+
+        entry.addView(avatar);
+        entry.addView(column);
+        entry.setOnClickListener(v -> startActivity(
+                new Intent(MainActivity.this, XboxFriendsActivity.class),
+                ActivityOptionsCompat.makeCustomAnimation(MainActivity.this, R.anim.fade_in, R.anim.fade_out).toBundle()));
+        binding.xboxFriendsListContainer.addView(entry);
+    }
+
+    private static void applyOnlineBorder(ImageView avatar, XboxLiveClient.XboxFriend friend) {
+        if ("Online".equals(friend.presenceState)) {
+            avatar.setBackgroundResource(R.drawable.xbox_avatar_online_border);
+        } else {
+            avatar.setBackground(null);
+        }
+    }
+
     private void openModsFullscreen() {
         Intent intent = new Intent(this, ModsFullscreenActivity.class);
         startActivity(intent);
@@ -597,6 +758,14 @@ public class MainActivity extends BaseActivity {
             return;
         }
 
+        if (version.isMinecraftPatch()
+                && !FeatureSettings.getInstance().isPatchWarningSkipped()
+                && !version.directoryName.equals(patchWarningShownFor)) {
+            trace.mark("Minecraft Patch launch warning shown");
+            binding.launchButton.setEnabled(true);
+            showMinecraftPatchWarning(version);
+            return;
+        }
         if (FeatureSettings.getInstance().isLauncherManagedMcLoginEnabled()) {
             trace.mark("Checking launcher-managed login");
             MsftAccountStore.MsftAccount active = getActiveAccount();
@@ -647,6 +816,38 @@ public class MainActivity extends BaseActivity {
         }
     }
 
+    private String patchWarningShownFor;
+
+    private void showMinecraftPatchWarning(GameVersion version) {
+        LinearLayout content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        int padding = (int) (16 * getResources().getDisplayMetrics().density);
+
+        TextView message = new TextView(this);
+        message.setText(R.string.patch_warning_message);
+        message.setTextSize(15);
+        LinearLayout.LayoutParams messageParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        messageParams.bottomMargin = padding;
+        content.addView(message, messageParams);
+
+        CheckBox checkBox = new CheckBox(this);
+        checkBox.setText(R.string.patch_warning_dont_show);
+        content.addView(checkBox);
+
+        new CustomAlertDialog(this)
+                .setTitleText(getString(R.string.patch_warning_title))
+                .setCustomView(content)
+                .setPositiveButton(getString(R.string.patch_warning_ack), v -> {
+                    if (checkBox.isChecked()) {
+                        FeatureSettings.getInstance().setPatchWarningSkipped(true);
+                    }
+                    patchWarningShownFor = version.directoryName;
+                    binding.getRoot().post(this::performActualLaunch);
+                })
+                .show();
+    }
+
     private Intent createMinecraftLaunchIntent() {
         Intent launchIntent = new Intent();
         Intent sourceIntent = getIntent();
@@ -671,7 +872,20 @@ public class MainActivity extends BaseActivity {
         if (sourceIntent.hasExtra("MINECRAFT_URI_ACTION")) {
             launchIntent.putExtra("MINECRAFT_URI_ACTION", sourceIntent.getStringExtra("MINECRAFT_URI_ACTION"));
         }
+        Uri launchData = launchIntent.getData();
+        if (launchData != null) {
+            DiscordRpcManager.getInstance().setGameServerHint(presenceHintFor(MinecraftUriHandler.parse(launchData)));
+        }
         return launchIntent;
+    }
+
+    private String presenceHintFor(MinecraftUriHandler.MinecraftUri parsed) {
+        if (parsed == null) return null;
+        if (parsed.serverName != null) return parsed.serverName;
+        if (parsed.localWorldName != null) return parsed.localWorldName;
+        if (parsed.serverIp != null) return parsed.serverIp;
+        if (parsed.realmId != null) return getString(R.string.rpc_realm);
+        return null;
     }
 
      private void showVersionSelectDialog() {

@@ -7,13 +7,14 @@ public class FeatureSettings {
     private static Context appContext;
     private boolean versionIsolationEnabled = false;
     private boolean launcherManagedMcLoginEnabled = false;
+    private boolean patchWarningSkipped = false;
     private boolean logcatOverlayEnabled = false;
     private boolean memoryEditorEnabled = false;
+    private boolean appLevelLoggingEnabled = false;
     private boolean foregroundServiceEnabled = false;
     private Boolean crashUploadEnabled = true;
     /** Package mirror mode: "on" or "off"; null means auto (region detection). */
     private String pkgMirrorMode;
-    /** Whether packages' hook scripts run; null means true. */
     private Boolean pkgRunScripts = true;
 
     public enum StorageType {
@@ -48,8 +49,20 @@ public class FeatureSettings {
     public boolean isLauncherManagedMcLoginEnabled() { return launcherManagedMcLoginEnabled; }
     public void setLauncherManagedMcLoginEnabled(boolean enabled) { this.launcherManagedMcLoginEnabled = enabled; autoSave(); }
 
+    public boolean isPatchWarningSkipped() { return patchWarningSkipped; }
+    public void setPatchWarningSkipped(boolean skipped) { this.patchWarningSkipped = skipped; autoSave(); }
+
     public boolean isLogcatOverlayEnabled() { return logcatOverlayEnabled; }
     public void setLogcatOverlayEnabled(boolean enabled) { this.logcatOverlayEnabled = enabled; autoSave(); }
+
+    public boolean isAppLevelLoggingEnabled() { return appLevelLoggingEnabled; }
+    public void setAppLevelLoggingEnabled(boolean enabled) { this.appLevelLoggingEnabled = enabled; autoSave(); }
+
+    public boolean isForegroundServiceEnabled() { return foregroundServiceEnabled; }
+    public void setForegroundServiceEnabled(boolean enabled) { this.foregroundServiceEnabled = enabled; autoSave(); }
+
+    public boolean isDiscordRpcEnabled() { return discordRpcEnabled; }
+    public void setDiscordRpcEnabled(boolean enabled) { this.discordRpcEnabled = enabled; autoSave(); }
 
     public boolean isCrashUploadEnabled() { return crashUploadEnabled == null || crashUploadEnabled; }
     public void setCrashUploadEnabled(boolean enabled) { this.crashUploadEnabled = enabled; autoSave(); }

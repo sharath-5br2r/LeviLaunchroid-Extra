@@ -99,6 +99,12 @@
                     android:text="@string/nav_instances" />
 
                 <TextView
+                    android:id="@+id/nav_tab_explorer"
+                    style="@style/Widget.Levi.NavbarItem"
+                    android:drawableStart="@drawable/ic_nav_explorer"
+                    android:text="@string/nav_explorer" />
+
+                <TextView
                     android:id="@+id/nav_tab_about"
                     style="@style/Widget.Levi.NavbarItem"
                     android:drawableStart="@drawable/ic_nav_about"

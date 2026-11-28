@@ -8,6 +8,7 @@ import android.graphics.Color
 import android.os.Bundle
 import android.provider.OpenableColumns
 import android.text.InputType
+import android.util.Log
 import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -20,12 +21,16 @@ import android.view.inputmethod.InputMethodManager
 import androidx.appcompat.widget.AppCompatEditText
 import com.mojang.minecraftpe.MainActivity
 import org.levimc.launcher.core.crash.CrashReporter
+import org.levimc.launcher.core.crash.GameSessionTracker
+import org.levimc.launcher.core.logging.ThreadFreezeSampler
 import org.levimc.launcher.core.mods.ModManager
+import org.levimc.launcher.core.mods.inbuilt.manager.InbuiltModManager
 import org.levimc.launcher.core.mods.inbuilt.nativemod.PojavControlsMod
 import org.levimc.launcher.core.mods.inbuilt.overlay.InbuiltOverlayManager
 import org.levimc.launcher.preloader.PreloaderInput
 import org.levimc.launcher.settings.FeatureSettings
 import org.levimc.launcher.util.LauncherBackgroundController
+import org.levimc.launcher.util.LauncherStorage
 import org.levimc.pojavcontrols.PojavControls
 import org.levimc.pojavcontrols.PojavControlsHost
 import java.io.File
@@ -102,39 +107,71 @@ class MinecraftActivity : MainActivity(), PojavControlsHost {
         trace = LaunchTrace.ensure(intent)
         trace.mark("MinecraftActivity onCreate entered")
         window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(resolveLaunchBackgroundColor()))
+        window.decorView?.setForceDarkAllowed(false)
 
         if (savedInstanceState != null) {
             trace.mark("MinecraftActivity finishing restored instance")
             gameRuntimeStarted = true
-            super.onCreate(null)
+            // Process-death recreation skips runtime preparation, so
+            // GameActivity.onCreate fails to resolve initializeNativeCode.
+            try {
+                super.onCreate(null)
+            } catch (throwable: Throwable) {
+                trace.error("MinecraftActivity restored instance unavailable", formatLaunchFailure(throwable))
+                persistLaunchFailure("restored instance unavailable", throwable)
+                returnToLauncherAfterLaunchFailure()
+                return
+            }
             finish()
             return
         }
 
+        var hasLoadedNativeMods = false
         try {
             val preparedRuntime = MinecraftLaunchSession.getPreparedRuntime()
                 ?: MinecraftRuntimePreparer.prepare(applicationContext, intent)
             gameManager = preparedRuntime.gameManager
+            hasLoadedNativeMods = preparedRuntime.loadedModIds.isNotEmpty()
             configureMinecraftFirebase()
             trace.mark("Prepared runtime consumed")
         } catch (throwable: Throwable) {
             trace.error("MinecraftActivity prepare failed", formatLaunchFailure(throwable))
+            persistLaunchFailure("prepare failed", throwable)
             returnToLauncherAfterLaunchFailure()
             return
         }
         trace.mark("Native mod enable started")
-        ModManager.enableLoadedMods()
+        try {
+            com.bumptech.glide.Glide.get(applicationContext).clearMemory()
+        } catch (_: Throwable) {
+        }
+        System.gc()
+        val enableClientMods = hasLoadedNativeMods || InbuiltModManager.getInstance(this).isModMenuEnabled()
+        if (enableClientMods) {
+            ModManager.enableLoadedMods()
+        }
+        if (FeatureSettings.getInstance().isAppLevelLoggingEnabled()) {
+            ThreadFreezeSampler.start()
+        }
         trace.mark("Native mod enable finished")
+        setLeviKeepRunningInBackground(FeatureSettings.getInstance().isForegroundServiceEnabled())
         trace.mark("Mojang MainActivity super.onCreate starting")
         try {
             gameRuntimeStarted = true
             super.onCreate(savedInstanceState)
         } catch (throwable: Throwable) {
             trace.error("Mojang MainActivity super.onCreate failed", formatLaunchFailure(throwable))
+            persistLaunchFailure("super.onCreate failed", throwable)
             returnToLauncherAfterLaunchFailure()
             return
         }
         trace.mark("Mojang MainActivity super.onCreate finished")
+
+        if (enableClientMods) {
+            ClientModBridge.attach(this)
+        }
+
+        MinecraftForegroundService.startIfEnabled(this)
 
         val launchVertically = intent.getBooleanExtra("LAUNCH_VERTICALLY", false)
         if (launchVertically) {
@@ -144,6 +181,7 @@ class MinecraftActivity : MainActivity(), PojavControlsHost {
         initializePreloaderTextInput()
         PreloaderInput.setActivity(this)
         MinecraftActivityState.onCreated(this)
+        GameSessionTracker.markStart(this)
         trace.milestone("Minecraft activity ready")
     }
 
@@ -169,6 +207,27 @@ class MinecraftActivity : MainActivity(), PojavControlsHost {
         MinecraftLaunchSession.clear()
         MinecraftProcessRestarter.restartLauncherAfterMinecraftExit(this)
         finish()
+    }
+
+    // Both launch guards swallow the real throwable and only log it, which
+    // is invisible on devices where xcrash cannot read logcat (MIUI). Keep a
+    // copy next to the crash logs so the failure can be diagnosed after the
+    // process dies.
+    private fun persistLaunchFailure(stage: String, throwable: Throwable) {
+        try {
+            val file = File(
+                LauncherStorage.getCrashLogsDir(this),
+                "launch_failure_${trace.sessionId}.txt"
+            )
+            file.writeText(
+                "stage: $stage\n" +
+                    "elapsed: ${trace.elapsedMs()}ms\n" +
+                    "session: ${trace.sessionId}\n\n" +
+                    Log.getStackTraceString(throwable)
+            )
+        } catch (persistError: Throwable) {
+            trace.warning("Launch failure persist failed", persistError.message)
+        }
     }
 
     private fun formatLaunchFailure(throwable: Throwable): String {
@@ -500,6 +559,7 @@ class MinecraftActivity : MainActivity(), PojavControlsHost {
     }
 
     override fun onDestroy() {
+        ThreadFreezeSampler.stop()
         PreloaderInput.cancelDocumentRequest("Minecraft closed")
         ModManager.disableAndUnloadLoadedMods()
         val shouldPrepareNormalExit = shouldRestartAfterNormalExit()
@@ -513,6 +573,8 @@ class MinecraftActivity : MainActivity(), PojavControlsHost {
         MinecraftActivityState.onDestroyed(this)
         MinecraftLaunchSession.clear()
         stopInbuiltModServices()
+        setLeviKeepRunningInBackground(false)
+        MinecraftForegroundService.stop(this)
 
         try {
             super.onDestroy()

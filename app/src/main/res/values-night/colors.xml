@@ -16,15 +16,15 @@
     <color name="error">#F87171</color>
     <color name="on_error">#000000</color>
 
-    <color name="background">#000000</color>
-    <color name="surface">#151518</color>
-    <color name="surface_variant">#1A1A1A</color>
-    <color name="on_background">#FAFAFA</color>
-    <color name="on_surface">#FAFAFA</color>
-    <color name="on_surface_variant">#34D399</color>
+    <!-- Material 3 default dark neutral scheme -->
+    <color name="background">#1C1B1F</color>
+    <color name="surface">#211F26</color>
+    <color name="surface_variant">#2B2930</color>
+    <color name="on_background">#E6E0E9</color>
+    <color name="on_surface">#E6E0E9</color>
 
-    <color name="outline">#2C2C2E</color>
-    <color name="divider">#333333</color>
+    <color name="outline">#49454F</color>
+    <color name="divider">#36343B</color>
 
     <color name="white">#FFFFFF</color>
     <color name="scrim">#99000000</color>
@@ -32,12 +32,12 @@
     <color name="glow_green">#34D399</color>
     <color name="glow_cyan">#22D3EE</color>
 
-    <color name="abi_label_text">#FFFFFF</color>
-    <color name="accent_text">#34D399</color>
+    <color name="abi_label_text">#E6E0E9</color>
+    <color name="accent_text">#4AE0A0</color>
 
-    <color name="text_primary">#FAFAFA</color>
-    <color name="text_secondary">#A1A1AA</color>
-    <color name="qa_icon_color">#FAFAFA</color>
+    <color name="text_primary">#E6E0E9</color>
+    <color name="text_secondary">#CAC4D0</color>
+    <color name="qa_icon_color">#E6E0E9</color>
 
     <color name="ui_chrome">@color/surface</color>
     <color name="ui_default">#27272A</color>

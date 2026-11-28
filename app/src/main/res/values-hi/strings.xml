@@ -1,22 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
 <!-- NOTE: Keep this file aligned with the English default (values/strings.xml):
      same resource keys and order, comments, sections, XML structure, and formatting
      (including indentation, spaces, and blank lines).
 
      Translations must remain grammatically and linguistically correct for the target
      language. Locale-specific plural forms may differ when required by the language.
-     Do not change placeholders or resource attributes. -->
-
-<resources>
+     Do not change placeholders or resource attributes. --><resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncher</string>
-    <string name="minecraft">Minecraft</string>
     <string name="launch">लॉन्च करें</string>
     <string name="beta_badge">बीटा</string>
     <string name="debug_badge">डीबग</string>
     <string name="cursor">कर्सर</string>
     <string name="bedrock_edition">Bedrock Edition</string>
     <string name="current_instance">वर्तमान इंस्टेंस</string>
-
     <!-- Mods -->
     <string name="mods_title">मॉड्स (%d)</string>
     <string name="mods_section_title">मॉड्स</string>
@@ -27,13 +23,11 @@
     <string name="mod_load_order">लोड क्रम: %d</string>
     <string name="drag_to_reorder">क्रम बदलने के लिए खींचें</string>
     <string name="mod_reordered">मॉड का क्रम अपडेट हो गया</string>
-
     <!-- About -->
     <string name="about_title">☕ बारे में</string>
     <string name="copyright">©2024–2026 LeviMC. सर्वाधिकार सुरक्षित।</string>
     <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLaunchroid</string>
     <string name="font_license">यह ऐप Misans फ़ॉन्ट का उपयोग करता है।</string>
-    <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLauncher-Android</string>
     <string name="quick_actions_title">त्वरित कार्य</string>
     <string name="content_mgmt_section_title">सामग्री प्रबंधन</string>
     <string name="misc_section_title">विविध</string>
@@ -42,14 +36,12 @@
     <string name="import_apk_subtitle">APK या APKS फ़ाइल से Minecraft इंस्टॉल करें</string>
     <string name="ms_add_account">खाता जोड़ें</string>
     <string name="ms_add_account_subtitle">Microsoft के साथ साइन इन करें</string>
-
     <!-- Dialogs -->
     <string name="content_detected_title">सामग्री का पता चला</string>
     <string name="content_detected_message">क्या आप अभी गेम लॉन्च करना चाहते हैं?\n\nफ़ाइल: %s</string>
     <string name="launch_now">अभी लॉन्च करें</string>
     <string name="launch_later">बाद में लॉन्च करें</string>
     <string name="loading">लोड हो रहा है…</string>
-
     <string name="import_confirmation_title">मॉड्स आयात करें</string>
     <string name="import_confirmation_message">क्या आप सुनिश्चित हैं कि आप चयनित %d मॉड फ़ाइलों को आयात करना चाहते हैं?</string>
     <string name="import_so_plugin_title">SO प्लगइन आयात करें</string>
@@ -63,42 +55,30 @@
     <string name="skip">छोड़ें</string>
     <string name="confirm">पुष्टि करें</string>
     <string name="retry">फिर कोशिश करें</string>
-
     <string name="installed_packages">इंस्टॉल किए गए पैकेजेस</string>
     <string name="local_custom">स्थानीय कस्टम</string>
-
     <!-- Permissions -->
     <string name="grant_permission">अनुमति दें</string>
     <string name="cancel">रद्द करें</string>
-
     <!-- Feedback -->
     <string name="files_processed">%d मॉड फ़ाइलों को सफलतापूर्वक संसाधित किया गया</string>
     <string name="user_cancelled">उपयोगकर्ता द्वारा आयात रद्द किया गया</string>
-
-
     <string name="exit">बाहर निकलें</string>
-
     <string name="overlay_permission_message">कृपया ओवरले अनुमति प्रदान करें</string>
     <string name="overlay_permission_denied_message">कृपया ओवरले अनुमति प्रदान करें, अन्यथा लॉग विंडो प्रदर्शित नहीं की जा सकती।</string>
     <string name="overlay_permission_not_granted">ओवरले अनुमति नहीं दी गई</string>
-
     <string name="import_apk">APK आयात करें</string>
-    <string name="install">इंस्टॉल करें</string>
+    <string name="install">इंस्टॉल</string>
     <string name="version_name">संस्करण का नाम</string>
     <string name="name_invalid">यह नाम उपयोग नहीं किया जा सकता या पहले ही लिया जा चुका है!</string>
     <string name="install_done">इंस्टॉल पूरा हुआ, संस्करण: %1$s</string>
-
     <string name="illegal_apk_title">अवैध APK</string>
     <string name="not_mc_apk">Minecraft APK नहीं है</string>
     <string name="not_apk_or_apks">कृपया APK या APKS फ़ाइल चुनें</string>
-
     <string name="not_found_version">कोई संस्करण नहीं मिला</string>
-
     <string name="installing_title">इंस्टॉल हो रहा है…</string>
     <string name="installing_message">कृपया प्रतीक्षा करें, Minecraft इंस्टॉल हो रहा है</string>
-
     <string name="enable_debug_log">डीबग लॉग सक्षम करें</string>
-
     <string name="settings_title">सेटिंग्स</string>
     <string name="settings_desc">आपकी लॉन्चर सेटिंग्स</string>
     <string name="settings_subtitle">सामान्य लॉन्चर विकल्प कॉन्फ़िगर करें</string>
@@ -113,11 +93,8 @@
     <string name="settings_personalize_wallpaper">वॉलपेपर</string>
     <string name="settings_current_version">वर्तमान संस्करण</string>
     <string name="settings_theme_desc">एप्लिकेशन थीम चुनें</string>
-
-
     <string name="unknown_sources_permission_title">इंस्टॉल अनुमति</string>
     <string name="unknown_sources_permission_message">इस ऐप को इंस्टॉल या अपडेट करने के लिए, कृपया अज्ञात ऐप्स इंस्टॉल करने की अनुमति दें। सिस्टम सेटिंग्स खोलने के लिए "अनुमति दें" पर क्लिक करें, इस ऐप के लिए अनुमति सक्षम करें और जारी रखने के लिए वापस आएं।</string>
-
     <string name="check_update">अपडेट्स के लिए जांचें</string>
     <string name="version_prefix">संस्करण: </string>
     <string name="unknown_error">अज्ञात त्रुटि</string>
@@ -129,7 +106,6 @@
     <string name="preloader_sigs_update_success">रनटाइम डेटा अपडेट हो गया</string>
     <string name="preloader_sigs_update_failed">रनटाइम डेटा अपडेट विफल: %1$s</string>
     <string name="preloader_sigs_no_remote_url">रनटाइम डेटा अपडेट URL कॉन्फ़िगर नहीं है</string>
-
     <string name="dialog_title_no_version">कोई संस्करण नहीं चुना गया</string>
     <string name="dialog_message_no_version">लॉन्च करने से पहले कृपया एक गेम संस्करण चुनें।</string>
     <string name="dialog_title_version_isolation">संस्करण आइसोलेशन आवश्यक है</string>
@@ -145,19 +121,10 @@
     <string name="dialog_positive_ok">ठीक है</string>
     <string name="delete_account_title">खाता हटाएँ</string>
     <string name="delete_account_confirm">क्या आप वाकई यह खाता हटाना चाहते हैं?</string>
-
-
-    <string name="new_version_found">नया संस्करण मिला: %1$s</string>
-    <string name="update_question">क्या आप नवीनतम संस्करण डाउनलोड और इंस्टॉल करना चाहते हैं?</string>
-    <string name="download_update">अपडेट डाउनलोड करें</string>
-    <string name="ignore_this_version">इस संस्करण को अनदेखा करें</string>
-    <string name="update_progress">डाउनलोड प्रगति: %1$d%%</string>
     <string name="update_failed">डाउनलोड विफल: %1$s</string>
     <string name="install_failed">अपडेट इंस्टॉल करने में असमर्थ: %1$s</string>
     <string name="already_latest_version">पहले से ही नवीनतम संस्करण (%1$s)</string>
-    <string name="version_ignored">इस संस्करण को अनदेखा कर दिया गया है</string>
     <string name="downloading_update">अपडेट डाउनलोड हो रहा है…</string>
-
     <string name="repair_libs_in_progress">गेम लाइब्रेरी फ़ाइलों की मरम्मत हो रही है…</string>
     <string name="repair_completed">मरम्मत पूरी हुई</string>
     <string name="repair_libs_success_message">गेम लाइब्रेरी फ़ाइलों की सफलतापूर्वक मरम्मत की गई है। अब आप गेम लॉन्च कर सकते हैं।</string>
@@ -178,14 +145,12 @@
     <string name="theme_follow_system">सिस्टम का पालन करें</string>
     <string name="theme_light">लाइट मोड</string>
     <string name="theme_dark">डार्क मोड</string>
-
     <string name="error_no_browser">कोई ब्राउज़र उपलब्ध नहीं है</string>
     <!-- License & Security -->
-    <string name="eula_title">LeviLauncher लाइसेंस समझौता</string>
-    <string name="eula_message"><b>LeviLauncher में आपका स्वागत है</b>\n\nइस सॉफ़्टवेयर का उपयोग करके आप सहमत हैं:\n\n• यह एक <b>अनौपचारिक</b> Minecraft लॉन्चर है\n• आपके पास Minecraft की एक <b>लाइसेंस प्राप्त</b> प्रति होनी चाहिए\n• किसी भी प्रकार की पायरेसी या धोखाधड़ी निषिद्ध है\n• मॉड्स/रिसोर्स पैक्स का उपयोग आपके अपने जोखिम पर है\n• Mojang/Microsoft से संबद्ध नहीं है\n\nनिरंतर उपयोग समझौते का गठन करता है</string>
+    <string name="eula_title">LeviLauncher Modder लाइसेंस समझौता</string>
+    <string name="eula_message"><b>LeviLauncher Modder में आपका स्वागत है</b>\n\nइस सॉफ़्टवेयर का उपयोग करके आप सहमत हैं:\n\n• यह एक <b>अनौपचारिक</b> Minecraft लॉन्चर है\n• आपके पास Minecraft की एक <b>लाइसेंस प्राप्त</b> प्रति होनी चाहिए\n• किसी भी प्रकार की पायरेसी या धोखाधड़ी निषिद्ध है\n• मॉड्स/रिसोर्स पैक्स का उपयोग आपके अपने जोखिम पर है\n• Mojang/Microsoft से संबद्ध नहीं है\n\nनिरंतर उपयोग समझौते का गठन करता है</string>
     <string name="eula_agree">स्वीकार करें</string>
     <string name="eula_exit">अस्वीकार करें</string>
-
     <string name="allow_unknown_sources">कृपया आगे बढ़ने से पहले अज्ञात स्रोतों से इंस्टॉलेशन की अनुमति दें</string>
     <!-- Version Management -->
     <string name="dialog_title_delete_version">संस्करण हटाएं</string>
@@ -203,10 +168,8 @@
     <string name="invalid_mcmod_package_message">एक .mcmod में ठीक वही सामग्री होती है जो mods/&lt;name&gt;/ में होती है: इसके रूट में manifest.json, जिसमें \"name\" फ़ोल्डर का नाम हो, \"type\": \"preload-native\" हो और \"entry\" एक .so फ़ाइल हो।</string>
     <string name="mod_import_refused_by_packages">mods/%1$s में आयात नहीं किया जा सकता: %2$s। इसके बजाय पैकेज मैनेजर से इसे अपडेट करें या हटाएँ।</string>
     <string name="error_versions">त्रुटि वाले संस्करण</string>
-
     <string name="dialog_title_delete_mod">मॉड हटाएं</string>
     <string name="dialog_message_delete_mod">क्या आप सुनिश्चित हैं कि आप इस मॉड को हटाना चाहते हैं?</string>
-
     <string name="version_isolation">संस्करण आइसोलेशन</string>
     <string name="launch_vertically">लंबवत लॉन्च करें</string>
     <string name="launch_vertically_desc">गेम को पोर्ट्रेट मोड में लॉन्च करने के लिए बाध्य करें</string>
@@ -239,7 +202,7 @@
     <string name="instance_delete_confirm_title">इंस्टेंस हटाएं</string>
     <string name="instance_delete_confirm_msg">क्या आप सुनिश्चित हैं कि आप इस इंस्टेंस को हटाना चाहते हैं? वर्ल्ड्स सहित सभी डेटा स्थायी रूप से हटा दिया जाएगा।</string>
     <string name="instance_backup_title">इंस्टेंस बैकअप</string>
-    <string name="instance_backup_desc">इस इंस्टेंस का पूरा बैकअप Download/LeviLauncher/Backups में बनाएँ।</string>
+    <string name="instance_backup_desc">इस इंस्टेंस का पूरा बैकअप Download/LeviLauncher Modder/Backups में बनाएँ।</string>
     <string name="instance_backup_button">इंस्टेंस का बैकअप लें</string>
     <string name="instance_backup_confirm_message">क्या अभी इस इंस्टेंस का पूरा बैकअप बनाना है? यदि Minecraft चल रहा है तो पहले उसे बंद करें, ताकि बैकअप के दौरान फ़ाइलें न बदलें।</string>
     <string name="instance_backup_in_progress">इंस्टेंस का बैकअप लिया जा रहा है…</string>
@@ -267,7 +230,6 @@
     <string name="instance_restore_success_message">पुनर्स्थापित: %1$s</string>
     <string name="instance_restore_failed_title">पुनर्स्थापना विफल</string>
     <string name="instance_restore_failed_message">बैकअप पुनर्स्थापित नहीं किया जा सका:\n%1$s</string>
-
     <!-- Language Setting -->
     <!-- Keep English at the top (default language). -->
     <!-- Sort all other languages alphabetically by their display name. -->
@@ -283,7 +245,6 @@
     <string name="spanish">Español (Spanish)</string>
     <string name="turkish">Türkçe (Turkish)</string>
     <string name="vietnamese">Tiếng Việt (Vietnamese)</string>
-
     <!-- Version Rename -->
     <string name="rename_version_title">संस्करण का नाम बदलें</string>
     <string name="rename_version_message">इस संस्करण के लिए एक नया नाम दर्ज करें:</string>
@@ -292,7 +253,6 @@
     <string name="rename_success">संस्करण का नाम सफलतापूर्वक बदल दिया गया</string>
     <string name="rename_failed">नाम बदलना विफल: %1$s</string>
     <string name="cannot_rename_installed">इंस्टॉल किए गए संस्करणों का नाम नहीं बदला जा सकता</string>
-
     <!-- Content Management -->
     <string name="content_management">सामग्री प्रबंधन</string>
     <string name="worlds_title">वर्ल्ड्स</string>
@@ -312,7 +272,7 @@
     <string name="search_hint">खोजें…</string>
     <string name="search_properties_hint">गुण खोजें…</string>
     <string name="no_matching_properties">कोई मेल खाने वाले गुण नहीं मिले</string>
-    <string name="transfer">स्थानांतरित करें</string>
+    <string name="transfer">स्थानांतरण</string>
     <string name="transfer_content">सामग्री स्थानांतरित करें</string>
     <string name="transfer_to">इसमें स्थानांतरित करें:</string>
     <string name="transfer_success">स्थानांतरण सफलतापूर्वक पूरा हुआ</string>
@@ -324,7 +284,6 @@
     <string name="import_success">आयात सफलतापूर्वक पूरा हुआ</string>
     <string name="import_failed">आयात विफल</string>
     <string name="import_addon_success">एडऑन आयात किया गया: %1$d रिसोर्स पैक, %2$d बिहेवियर पैक</string>
-
     <!-- World Management -->
     <string name="world_size">आकार: %s</string>
     <string name="world_last_played">अंतिम बार खेला गया: %s</string>
@@ -336,7 +295,6 @@
     <string name="backup">बैकअप</string>
     <string name="delete">हटाएं</string>
     <string name="delete_pack">हटाएं</string>
-
     <!-- Resource Pack Management -->
     <string name="import_resource_pack">रिसोर्स पैक आयात करें</string>
     <string name="import_behavior_pack">बिहेवियर पैक आयात करें</string>
@@ -344,7 +302,6 @@
     <string name="delete_resource_pack">रिसोर्स पैक हटाएं</string>
     <string name="delete_skin_pack">स्किन पैक हटाएं</string>
     <string name="delete_behavior_pack">बिहेवियर पैक हटाएं</string>
-
     <!-- Content Operations -->
     <string name="confirm_delete_world">क्या आप निश्चित रूप से इस वर्ल्ड को हटाना चाहते हैं? यह कार्रवाई पूर्ववत नहीं की जा सकती।</string>
     <string name="confirm_delete_resource_pack">क्या आप निश्चित रूप से इस रिसोर्स पैक को हटाना चाहते हैं? यह कार्रवाई पूर्ववत नहीं की जा सकती।</string>
@@ -359,12 +316,11 @@
     <string name="adding_server">सर्वर जोड़ा जा रहा है…</string>
     <string name="deleting_screenshot">स्क्रीनशॉट हटाया जा रहा है…</string>
     <string name="deleting_server">सर्वर हटाया जा रहा है…</string>
-
     <!-- World Editor -->
     <string name="edit_world">वर्ल्ड संपादित करें</string>
     <string name="edit">संपादित करें</string>
     <string name="save">सहेजें</string>
-    <string name="reset">रीसेट करें</string>
+    <string name="reset">रीसेट</string>
     <string name="saved_to_gallery">गैलरी में सहेजा गया</string>
     <string name="level_dat_not_found">level.dat नहीं मिला</string>
     <string name="no_editable_properties">कोई संपादन योग्य गुण नहीं मिला</string>
@@ -375,7 +331,6 @@
     <string name="unsaved_changes">सहेजे न गए परिवर्तन</string>
     <string name="discard_changes_message">आपके पास सहेजे न गए परिवर्तन हैं। क्या आप उन्हें छोड़ना चाहते हैं?</string>
     <string name="discard">छोड़ दें</string>
-
     <!-- Custom Flat World -->
     <string name="custom_flat_world">कस्टम फ्लैट वर्ल्ड</string>
     <string name="world_name">वर्ल्ड का नाम</string>
@@ -403,17 +358,12 @@
         <item quantity="one">%1$d परत • नीचे → ऊपर</item>
         <item quantity="other">%1$d परतें • नीचे → ऊपर</item>
     </plurals>
-
     <!-- Play Store Validation -->
-    <string name="minecraft_playstore_required_title">Play Store संस्करण आवश्यक है</string>
-    <string name="minecraft_playstore_required_message">यह लॉन्चर केवल Google Play Store से आधिकारिक Minecraft ऐप के साथ काम करता है। कृपया जारी रखने के लिए Play Store संस्करण इंस्टॉल करें।</string>
-    <string name="buy_minecraft">Minecraft प्राप्त करें</string>
     <string name="minecraft_not_installed_title">Minecraft इंस्टॉल नहीं है</string>
-    <string name="minecraft_not_installed_message">आपके डिवाइस पर Minecraft इंस्टॉल नहीं है। कृपया इस लॉन्चर का उपयोग करने के लिए इसे Google Play Store से इंस्टॉल करें।</string>
+    <string name="minecraft_not_installed_message">आपके डिवाइस पर Minecraft इंस्टॉल नहीं है। इस लॉन्चर का उपयोग करने के लिए इसे Google Play या किसी अन्य विश्वसनीय स्रोत से इंस्टॉल करें।</string>
     <string name="install_minecraft">Minecraft इंस्टॉल करें</string>
     <string name="genuine_badge_label">लाइसेंस सत्यापित नहीं है</string>
     <string name="invalid_license_detected_toast">गैर-वास्तविक Minecraft का पता चला। सुनिश्चित करें कि Minecraft Google Play Store से है</string>
-
     <string name="full_mods_title">मॉड्स </string>
     <string name="total_mods">कुल मॉड्स:</string>
     <string name="enabled_mods">सक्षम:</string>
@@ -446,15 +396,14 @@
     <string name="external_mods_open_link">लिंक खोलें</string>
     <string name="external_mods_external_dialog_title">बाहरी डाउनलोड</string>
     <string name="external_mods_ad_dialog_title">विज्ञापन-समर्थित डाउनलोड</string>
-    <string name="external_mods_external_dialog_message">%1$s LeviLauncher के बाहर की डाउनलोड वेबसाइट का उपयोग करता है।\n\n1. लिंक खोलें पर टैप करें और .levipack या .so फ़ाइल डाउनलोड करें।\n2. LeviLauncher पर वापस जाएँ और Mods खोलें।\n3. स्कैन करें पर टैप करें।\n4. जिस मॉड को इम्पोर्ट करना चाहते हैं, उसके पास जोड़ें पर टैप करें।\n\nस्कैन केवल मुख्य Downloads फ़ोल्डर की जाँच करता है। अगर ब्राउज़र ने फ़ाइल कहीं और सेव की है, तो उसे इस फ़ोल्डर में ले जाएँ।</string>
-    <string name="external_mods_ad_dialog_message">%1$s अपने डेवलपर द्वारा चुनी गई विज्ञापन-समर्थित डाउनलोड वेबसाइट का उपयोग करता है। LeviLauncher उस वेबसाइट या उसके विज्ञापनों को नियंत्रित नहीं करता।\n\n1. लिंक खोलें पर टैप करें और .levipack या .so फ़ाइल डाउनलोड करें।\n2. LeviLauncher पर वापस जाएँ और Mods खोलें।\n3. स्कैन करें पर टैप करें।\n4. जिस मॉड को इम्पोर्ट करना चाहते हैं, उसके पास जोड़ें पर टैप करें।\n\nस्कैन केवल मुख्य Downloads फ़ोल्डर की जाँच करता है। केवल मॉड फ़ाइल डाउनलोड करें; असंबंधित ऐप इंस्टॉल न करें और नोटिफिकेशन की अनुमति न दें।</string>
+    <string name="external_mods_external_dialog_message">%1$s LeviLauncher Modder के बाहर की डाउनलोड वेबसाइट का उपयोग करता है।\n\n1. लिंक खोलें पर टैप करें और .levipack या .so फ़ाइल डाउनलोड करें।\n2. LeviLauncher Modder पर वापस जाएँ और Mods खोलें।\n3. स्कैन करें पर टैप करें।\n4. जिस मॉड को इम्पोर्ट करना चाहते हैं, उसके पास जोड़ें पर टैप करें।\n\nस्कैन केवल मुख्य Downloads फ़ोल्डर की जाँच करता है। अगर ब्राउज़र ने फ़ाइल कहीं और सेव की है, तो उसे इस फ़ोल्डर में ले जाएँ।</string>
+    <string name="external_mods_ad_dialog_message">%1$s अपने डेवलपर द्वारा चुनी गई विज्ञापन-समर्थित डाउनलोड वेबसाइट का उपयोग करता है। LeviLauncher Modder उस वेबसाइट या उसके विज्ञापनों को नियंत्रित नहीं करता।\n\n1. लिंक खोलें पर टैप करें और .levipack या .so फ़ाइल डाउनलोड करें।\n2. LeviLauncher Modder पर वापस जाएँ और Mods खोलें।\n3. स्कैन करें पर टैप करें।\n4. जिस मॉड को इम्पोर्ट करना चाहते हैं, उसके पास जोड़ें पर टैप करें।\n\nस्कैन केवल मुख्य Downloads फ़ोल्डर की जाँच करता है। केवल मॉड फ़ाइल डाउनलोड करें; असंबंधित ऐप इंस्टॉल न करें और नोटिफिकेशन की अनुमति न दें।</string>
     <string name="external_mods_by_author">%1$s द्वारा</string>
     <string name="external_mods_version">मॉड %1$s</string>
     <string name="external_mods_minecraft_versions">Minecraft %1$s</string>
     <string name="external_mods_update">अपडेट करें</string>
     <string name="external_mods_installed_button">इंस्टॉल किया गया</string>
     <string name="external_mods_incompatible">असंगत</string>
-
     <!-- Mod Detail -->
     <string name="mod_detail_title">मॉड विवरण</string>
     <string name="delete_mod">मॉड हटाएं</string>
@@ -514,11 +463,9 @@
         <item quantity="one">%d आइटम</item>
         <item quantity="other">%d आइटम</item>
     </plurals>
-
     <!-- Game Version Select Dialog -->
     <string name="game_version_select_title">गेम संस्करण चुनें</string>
     <string name="back">पीछे</string>
-
     <!-- Splash -->
     <string name="splash_logo_desc">पत्ती का लोगो</string>
     <string name="minecraft_loading_title">Minecraft शुरू हो रहा है</string>
@@ -532,7 +479,6 @@
     <string name="launcher_restart_title">लॉन्चर पर वापस</string>
     <string name="launcher_restart_subtitle">कृपया थोड़ा इंतज़ार करें, आप मुख्य पेज पर लौट रहे हैं</string>
     <string name="launcher_restart_status">लगभग हो गया…</string>
-
     <!-- Accounts & Microsoft Login -->
     <string name="accounts_title">खाते</string>
     <string name="microsoft_accounts">Microsoft खाते</string>
@@ -542,7 +488,6 @@
     <string name="sign_in">साइन इन करें</string>
     <string name="sign_out">साइन आउट करें</string>
     <string name="accounts_active_privilege">साइन इन किया गया</string>
-
     <string name="ms_login_title">Microsoft लॉगिन</string>
     <string name="ms_login_header_subtitle">Minecraft में सुरक्षित रूप से साइन इन करें</string>
     <string name="ms_login_starting">Microsoft लॉगिन शुरू हो रहा है…</string>
@@ -560,9 +505,9 @@
     <string name="ms_device_code_login_desc">पहले से भरे डिवाइस कोड के साथ एक निजी ब्राउज़र सत्र खोलें।</string>
     <string name="ms_webview_login">एम्बेडेड साइन-इन खोलें</string>
     <string name="ms_webview_option_title">एम्बेडेड WebView</string>
-    <string name="ms_webview_login_desc">LeviLauncher छोड़े बिना साइन इन करें। जब ब्राउज़र प्रक्रिया उपलब्ध न हो तब इसका उपयोग करें।</string>
+    <string name="ms_webview_login_desc">LeviLauncher Modder छोड़े बिना साइन इन करें। जब ब्राउज़र प्रक्रिया उपलब्ध न हो तब इसका उपयोग करें।</string>
     <string name="ms_device_code_title">डिवाइस कोड से साइन इन करें</string>
-    <string name="ms_device_code_instructions">Microsoft का डिवाइस साइन-इन पेज खोलें, यह कोड दर्ज करें और फिर एक्सेस स्वीकृत करें। LeviLauncher अपने-आप पूरा कर देगा।</string>
+    <string name="ms_device_code_instructions">Microsoft का डिवाइस साइन-इन पेज खोलें, यह कोड दर्ज करें और फिर एक्सेस स्वीकृत करें। LeviLauncher Modder अपने-आप पूरा कर देगा।</string>
     <string name="ms_device_code_label">Microsoft डिवाइस कोड</string>
     <string name="ms_device_code_requesting">सुरक्षित कोड का अनुरोध किया जा रहा है…</string>
     <string name="ms_device_code_waiting_code">--------</string>
@@ -576,29 +521,26 @@
     <string name="ms_device_code_copied">कोड कॉपी किया गया</string>
     <string name="ms_device_code_open_browser">Microsoft साइन-इन खोलें</string>
     <string name="ms_device_code_step_title">अपने ब्राउज़र में साइन-इन पूरा करें</string>
-    <string name="ms_device_code_browser_note">LeviLauncher आपके डिफ़ॉल्ट ब्राउज़र को निजी सत्र में खोलता है, कोड अपने-आप भरता है और नया Microsoft साइन-इन अनुरोध करता है।</string>
+    <string name="ms_device_code_browser_note">LeviLauncher Modder आपके डिफ़ॉल्ट ब्राउज़र को निजी सत्र में खोलता है, कोड अपने-आप भरता है और नया Microsoft साइन-इन अनुरोध करता है।</string>
     <string name="ms_choose_other_method">अन्य तरीका</string>
     <string name="ms_no_browser">इस डिवाइस पर कोई ब्राउज़र उपलब्ध नहीं है।</string>
     <string name="ms_default_browser_no_private_mode">आपका डिफ़ॉल्ट ब्राउज़र निजी साइन-इन का समर्थन नहीं करता। इसे अपडेट करें या WebView लॉगिन का उपयोग करें।</string>
     <string name="ms_login_ssl_failed">सुरक्षित Microsoft साइन-इन पेज सत्यापित नहीं किया जा सका।</string>
     <string name="ms_login_state_failed">Microsoft साइन-इन प्रतिक्रिया सत्यापित नहीं की जा सकी। फिर से साइन-इन शुरू करें।</string>
     <string name="ms_login_missing_code">Microsoft ने साइन-इन कोड नहीं दिया। फिर से साइन-इन शुरू करें या डिवाइस कोड लॉगिन का उपयोग करें।</string>
-
     <string name="ms_set_active">सक्रिय सेट करें</string>
     <string name="ms_delete">हटाएं</string>
     <string name="ms_active_badge">सक्रिय</string>
     <string name="ms_account_subtitle_format">यूज़र आईडी: %1$s • अपडेट किया गया: %2$s</string>
     <string name="xbox_avatar">Xbox अवतार</string>
-    <string name="launcher_managed_mc_login">LeviLauncher के साथ Minecraft में साइन इन करें</string>
+    <string name="launcher_managed_mc_login">LeviLauncher Modder के साथ Minecraft में साइन इन करें</string>
     <string name="dialog_title_login_required">साइन-इन आवश्यक है</string>
     <string name="dialog_message_login_required">लॉन्चर-प्रबंधित लॉगिन सक्षम है, लेकिन कोई खाता साइन इन नहीं है। साइन इन करने के लिए खातों में जाएं।</string>
     <string name="go_to_accounts">खाते</string>
     <string name="disable_launcher_login_and_continue">बंद करें</string>
-
     <string name="ms_feature_disabled_title">सुविधा अक्षम है</string>
-    <string name="ms_feature_disabled_desc">Microsoft खाते प्रबंधित करने के लिए सेटिंग्स में “LeviLauncher के साथ Minecraft में साइन इन करें” सक्षम करें।</string>
+    <string name="ms_feature_disabled_desc">Microsoft खाते प्रबंधित करने के लिए सेटिंग्स में “LeviLauncher Modder के साथ Minecraft में साइन इन करें” सक्षम करें।</string>
     <string name="ms_activated">सक्रिय</string>
-
     <!-- Popup labels -->
     <string name="label_current_account">वर्तमान खाता</string>
     <string name="label_other_accounts">अन्य खाते</string>
@@ -621,12 +563,12 @@
     <string name="dialog_message_exit_app">क्या आप सुनिश्चित हैं कि आप बाहर निकलना चाहते हैं?</string>
     <string name="dialog_positive_exit">बाहर निकलें</string>
     <string name="show_logcat_overlay">Logcat ओवरले</string>
-
-
-
-
-
-
+    <string name="foreground_service">फ़ोरग्राउंड सेवा</string>
+    <string name="foreground_service_desc">ऐप बदलते समय Bedrock को सक्रिय सेशन सस्पेंड करने से रोककर और प्रोसेस, CPU तथा Wi-Fi को सक्रिय रखकर Minecraft को चलता रहने देता है।</string>
+    <string name="foreground_service_warning">नोट: इससे फ़ोन जल्दी गर्म हो सकता है और बैटरी की खपत बढ़ सकती है।</string>
+    <string name="foreground_service_channel">Minecraft बैकग्राउंड सुरक्षा</string>
+    <string name="foreground_service_notification_title">Minecraft को सक्रिय रखा जा रहा है</string>
+    <string name="foreground_service_notification_text">Minecraft का बैकग्राउंड मोड सक्रिय है। मौजूदा सेशन के लिए CPU और नेटवर्क एक्सेस उपलब्ध रखे जा रहे हैं।</string>
     <string name="logcat_live">Logcat: <b>लाइव</b></string>
     <string name="logcat_paused">Logcat: रुका हुआ है</string>
     <!-- Logcat Overlay i18n -->
@@ -634,13 +576,12 @@
     <string name="logcat_blacklist_hint">ब्लैकलिस्ट (अल्पविराम से अलग)</string>
     <string name="logcat_filter_clear">फ़िल्टर साफ़ करें</string>
     <string name="logcat_filter">फ़िल्टर</string>
-    <string name="logcat_autoscroll">अपने आप स्क्रॉल करें</string>
+    <string name="logcat_autoscroll">ऑटो-स्क्रॉल</string>
     <string name="logcat_pause">रोकें</string>
     <string name="logcat_clear">साफ़ करें</string>
     <string name="logcat_close">बंद करें</string>
     <string name="logcat_corner_bottom_left">आकार बदलें: नीचे-बाएँ</string>
     <string name="logcat_corner_bottom_right">आकार बदलें: नीचे-दाएँ</string>
-
     <!-- Inbuilt Mods -->
     <string name="inbuilt_mods">अंतर्निर्मित मॉड्स</string>
     <string name="inbuilt_mods_title">अंतर्निर्मित मॉड्स</string>
@@ -650,18 +591,17 @@
     <string name="inbuilt_mod_removed">%s मॉड्स से हटाया गया</string>
     <string name="add">जोड़ें</string>
     <string name="remove">हटाएं</string>
-    
     <!-- Inbuilt Mods -->
-    <string name="inbuilt_mod_quick_drop">जल्दी फेंकें</string>
+    <string name="inbuilt_mod_quick_drop">क्विक ड्रॉप</string>
     <string name="inbuilt_mod_quick_drop_desc">आइटम जल्दी से छोड़ें</string>
     <string name="inbuilt_mod_camera">त्वरित परिप्रेक्ष्य</string>
     <string name="inbuilt_mod_camera_desc">कैमरा दृश्य टॉगल करें</string>
-    <string name="inbuilt_mod_hud">HUD छिपाएँ</string>
+    <string name="inbuilt_mod_hud">HUD छिपाएं</string>
     <string name="inbuilt_mod_hud_desc">हॉटबार और UI को छिपाएं</string>
     <string name="mod_config_hide_launcher_hud">लॉन्चर HUD और ओवरले बटन भी छिपाएँ</string>
-    <string name="inbuilt_mod_autosprint">अपने आप दौड़ें</string>
+    <string name="inbuilt_mod_autosprint">ऑटो स्प्रिंट</string>
     <string name="inbuilt_mod_autosprint_desc">स्प्रिंट चालू/बंद टॉगल करें</string>
-    <string name="inbuilt_mod_chick_pet">पालतू चूज़ा</string>
+    <string name="inbuilt_mod_chick_pet">चूजा पालतू</string>
     <string name="inbuilt_mod_chick_pet_desc">एक प्यारा पिक्सेल चूजा जो चलता है, सोता है, और छूने पर भागता है!</string>
     <string name="inbuilt_mod_zoom">ज़ूम</string>
     <string name="inbuilt_mod_zoom_desc">ज़ूम इन करने के लिए दबाए रखें, OptiFine ज़ूम की तरह</string>
@@ -697,7 +637,6 @@
     <string name="overlay_button_lock">स्थिति लॉक करें</string>
     <string name="overlay_button_lock_desc">खींचने और आकस्मिक सक्रियण को रोकें</string>
     <string name="settings">सेटिंग्स</string>
-
     <!-- Extract Structures -->
     <string name="extract_structures">संरचनाएं निकालें</string>
     <string name="no_structures_found">इस वर्ल्ड में कोई संरचना नहीं मिली</string>
@@ -711,7 +650,6 @@
     <string name="extract">निकालें</string>
     <string name="structures_found_title">संरचनाएं मिलीं</string>
     <string name="structures_found_count">इस वर्ल्ड में %d संरचनाएं मिलीं</string>
-
     <!-- Mod Menu -->
     <string name="mod_menu">मॉड मेनू</string>
     <string name="mod_menu_modules">मॉड्यूल</string>
@@ -783,7 +721,6 @@
     <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">पैनल को ले जाने के लिए खींचें</string>
     <string name="hud_editor_drag_description">HUD एडिटर। पैनल को ले जाने के लिए इस क्षेत्र को खींचें।</string>
-
     <!-- Options Editor -->
     <string name="edit_options">विकल्प संपादित करें</string>
     <string name="options_file_not_found">विकल्प फ़ाइल नहीं मिली</string>
@@ -792,7 +729,6 @@
     <string name="no_matching_options">कोई मेल खाने वाले विकल्प नहीं मिले</string>
     <string name="error_loading_options">विकल्प लोड करने में त्रुटि</string>
     <string name="options_saved">विकल्प सफलतापूर्वक सहेजे गए</string>
-
     <!-- Quick Launch -->
     <string name="quick_launch_title">त्वरित लॉन्च</string>
     <string name="quick_launch_subtitle">URI प्रोटोकॉल का उपयोग करके विशिष्ट कार्यों के साथ Minecraft लॉन्च करें</string>
@@ -820,7 +756,6 @@
     <string name="quick_launch_command_desc">इन-गेम एक स्लैश कमांड निष्पादित करें</string>
     <string name="quick_launch_custom_uri">कस्टम URI</string>
     <string name="quick_launch_custom_uri_desc">एक कस्टम minecraft:// URI दर्ज करें</string>
-
     <!-- Quick Launch Dialogs -->
     <string name="server_ip_hint">सर्वर IP पता</string>
     <string name="server_port_hint">पोर्ट (डिफ़ॉल्ट: 19132)</string>
@@ -832,7 +767,6 @@
     <string name="uri_hint">minecraft://…</string>
     <string name="custom_uri_hint">एक पूर्ण minecraft:// URI दर्ज करें। उदाहरण:\nminecraft://openStore\nminecraft://?showStoreOffer=UUID</string>
     <string name="select_tab">टैब चुनें:</string>
-
     <!-- Quick Launch Validation -->
     <string name="server_ip_required">सर्वर IP आवश्यक है</string>
     <string name="server_details_required">सर्वर का नाम और IP आवश्यक हैं</string>
@@ -841,17 +775,14 @@
     <string name="world_name_required">वर्ल्ड का नाम आवश्यक है</string>
     <string name="command_required">कमांड आवश्यक है</string>
     <string name="invalid_minecraft_uri">अमान्य minecraft:// URI</string>
-
     <!-- Quick Launch Actions -->
     <string name="connect">कनेक्ट करें</string>
     <string name="join">जुड़ें</string>
     <string name="load">लोड करें</string>
     <string name="execute">निष्पादित करें</string>
-
     <!-- Quick Actions Menu -->
     <string name="quick_launch">त्वरित लॉन्च</string>
     <string name="quick_launch_menu_subtitle">URI कार्यों के साथ लॉन्च करें</string>
-
     <!-- CurseForge -->
     <string name="curseforge_title">CurseForge</string>
     <string name="curseforge_subtitle">सामग्री ब्राउज़ करें और डाउनलोड करें</string>
@@ -861,7 +792,6 @@
     <string name="curseforge_importing">आयात हो रहा है…</string>
     <string name="curseforge_download_failed">डाउनलोड विफल</string>
     <string name="curseforge_available_files">उपलब्ध फ़ाइलें</string>
-
     <!-- Navigation Bar -->
     <string name="nav_launch">लॉन्च</string>
     <string name="nav_download">डाउनलोड</string>
@@ -869,7 +799,6 @@
     <string name="nav_instances">इंस्टेंस</string>
     <string name="nav_about">बारे में</string>
     <string name="nav_settings">सेटिंग्स</string>
-
     <string name="search_instances_hint">खोजें…</string>
     <string name="instances_label">इंस्टेंस</string>
     <string name="select_instance_title">इंस्टेंस चुनें</string>
@@ -879,27 +808,25 @@
     <string name="tag_installed">इंस्टॉल किया गया</string>
     <string name="tag_custom">कस्टम</string>
     <string name="vanilla_prefix">वैनिला %s</string>
-
     <string name="about_page_title">बारे में</string>
-    <string name="about_subtitle">LeviLauncher — एक आधुनिक Minecraft Bedrock लॉन्चर</string>
+    <string name="about_subtitle">LeviLauncher Modder — एक आधुनिक Minecraft Bedrock लॉन्चर</string>
     <string name="about_authors_title">👥 लेखक और मेंटेनर</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">लेखक</string>
-    <string name="about_author_role">LeviLauncher के लेखक</string>
+    <string name="about_author_role">LeviLauncher Modder के लेखक</string>
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">सोर्स कोड और ओपन सोर्स</string>
-    <string name="about_github_repo">GitHub · LeviLauncher</string>
-    <string name="about_github_org">LiteLDev</string>
+    <string name="about_github_repo">GitHub · LeviLauncher Modder</string>
+    <string name="about_github_org">sang765</string>
     <string name="about_license_note">लाइसेंस विवरण के लिए रिपॉजिटरी में LICENSE देखें।</string>
     <string name="about_contribute_title">योगदान करें</string>
-    <string name="about_contribute_desc">LeviLauncher को बेहतर बनाने के लिए Issues या Pull Requests के माध्यम से योगदान का स्वागत है।</string>
-    <string name="about_issues">समस्या की रिपोर्ट करें</string>
-    <string name="about_star_fork">स्टार / फ़ोर्क</string>
-
+    <string name="about_contribute_desc">LeviLauncher Modder को बेहतर बनाने के लिए Issues या Pull Requests के माध्यम से योगदान का स्वागत है।</string>
+    <string name="about_issues">Issue</string>
+    <string name="about_star_fork">Star / Fork</string>
     <string-array name="launcher_tips">
         <item>सेटिंग्स आपको अपने सेटअप से मेल खाने के लिए थीम, रंग, पृष्ठभूमि और अन्य उपस्थिति विकल्पों को समायोजित करने देती है।</item>
-        <item>LeviLauncher ओपन सोर्स है। लॉन्चर समस्याओं की रिपोर्ट करने या सुधार का सुझाव देने के लिए GitHub issues का उपयोग करें।</item>
+        <item>LeviLauncher Modder ओपन सोर्स है। लॉन्चर समस्याओं की रिपोर्ट करने या सुधार का सुझाव देने के लिए GitHub issues का उपयोग करें।</item>
         <item>वर्तमान इंस्टेंस को जल्दी से स्विच करने के लिए संस्करण ड्रॉपडाउन का उपयोग करें।</item>
         <item>क्या लोग वास्तव में इन्हें पढ़ते हैं?</item>
         <item>आप मॉड्स को उनके लोड प्राथमिकता को फिर से क्रमित करने के लिए खींच सकते हैं।</item>
@@ -909,12 +836,6 @@
         <item>लॉन्चर के अंदर कई Xbox खाते प्रबंधित करें और उनके बीच निर्बाध रूप से स्विच करें।</item>
         <item>CurseForge आपको सीधे सामुदायिक सामग्री ब्राउज़ और डाउनलोड करने देता है।</item>
         <item>Minecraft सुविधाओं और प्रदर्शन का विस्तार या वृद्धि करने के लिए बाहरी देशी SO मॉड्यूल लोड करें।</item>
-        <item>आप लॉन्चर के वॉलपेपर के रूप में एनिमेटेड GIF भी इस्तेमाल कर सकते हैं।</item>
-        <item>इंस्टेंस का आइकन उसकी सेटिंग्स से बदलें।</item>
-        <item>मॉड मेनू में मॉड्यूल पर स्टार लगाएँ ताकि वह पसंदीदा में आसानी से मिल जाए।</item>
-        <item>मॉड मेनू खिसकाने के लिए उसका शीर्षक खींचें और आकार बदलने के लिए नीचे-दाएँ कोने को खींचें।</item>
-        <item>अपने Minecraft संस्करण के मॉड छाँटने के लिए बाहरी मॉड्स में केवल संगत मॉड चुनें।</item>
-        <item>दुनिया का NBT डेटा बदलने से पहले उसका बैकअप लें।</item>
     </string-array>
     <!-- Personalization -->
     <string name="theme_color_title">थीम रंग</string>
@@ -931,10 +852,8 @@
     <string name="bg_image_brightness_value">%1$d%%</string>
     <string name="select_image">छवि चुनें</string>
     <string name="clear">साफ़ करें</string>
-
     <string name="unsupported_version_title">असमर्थित संस्करण</string>
     <string name="unsupported_version_msg">यह लॉन्चर 1.21.80 से पुराने Minecraft संस्करणों का समर्थन नहीं करता है।</string>
-
     <!-- Generic UI strings added during localization cleanup -->
     <string name="close">बंद करें</string>
     <string name="previous">पिछला</string>
@@ -952,7 +871,7 @@
     <string name="discord">Discord</string>
     <string name="screenshot_date_format">दिनांक: %1$s</string>
     <string name="pagination_page_of">पृष्ठ %1$d / %2$s</string>
-    <string name="pagination_page_one">पेज 1</string>
+    <string name="pagination_page_one">पृष्ठ 1</string>
     <string name="logcat_filter_all">सभी</string>
     <string name="invalid_color_format">अमान्य रंग प्रारूप</string>
     <string name="world_directory_not_found">वर्ल्ड निर्देशिका नहीं मिली</string>
@@ -985,13 +904,12 @@
     <string name="custom_color_hint">#RRGGBB या R,G,B</string>
     <string name="screenshot_name_placeholder">स्क्रीनशॉट का नाम</string>
     <string name="screenshot_date_placeholder">दिनांक: 2024-01-01 12:00:00</string>
-
     <!-- More Buttons editor -->
     <string name="more_buttons_intro">Minecraft-शैली के ऑन-स्क्रीन बटन बनाएँ, जिनमें प्रत्येक को ठीक एक कीबोर्ड कुंजी से मैप किया गया हो। बटन कभी भी मैक्रो, कुंजी अनुक्रम, स्वचालित रिपीट या ऑटोक्लिक नहीं चलाते।</string>
     <string name="more_buttons_add_button">बटन जोड़ें</string>
     <string name="more_buttons_limit_reached">अधिकतम %1$d कस्टम बटन की सीमा पूरी हो गई।</string>
     <string name="more_buttons_empty">अभी कोई कस्टम बटन नहीं है। एक बनाने के लिए बटन जोड़ें पर टैप करें।</string>
-    <string name="more_buttons_mode_toggle">चालू/बंद</string>
+    <string name="more_buttons_mode_toggle">टॉगल</string>
     <string name="more_buttons_mode_momentary">क्षणिक</string>
     <string name="more_buttons_summary_format">%1$s  •  %2$s  •  %3$d%% आइकन</string>
     <string name="more_buttons_tap_again_delete">हटाने के लिए फिर टैप करें</string>
@@ -1043,8 +961,6 @@
     <string name="more_buttons_save_failed">यह बटन सहेजा नहीं जा सका।</string>
     <string name="more_buttons_no_svg_selected">कोई SVG चयनित नहीं</string>
     <string name="more_buttons_default_name">बटन</string>
-
-
     <!-- Hotbar Slot -->
     <string name="inbuilt_mod_hotbar_slot">हॉटबार स्लॉट</string>
     <string name="inbuilt_mod_hotbar_slot_desc">हॉटबार स्लॉट चुनने के लिए अलग-अलग 1–9 बटन जोड़ता है</string>
@@ -1056,10 +972,10 @@
     <string name="mod_config_hotbar_slot_opacity">हॉटबार स्लॉट %1$d की अपारदर्शिता</string>
     <!-- Changelog & News -->
     <string name="changelog_title">नया क्या है</string>
-    <string name="changelog_version">LeviLauncher %1$s</string>
+    <string name="changelog_version">LeviLauncher Modder %1$s</string>
     <string name="changelog_continue">जारी रखें</string>
     <string name="news_title">लॉन्चर समाचार</string>
-    <string name="news_subtitle">LeviLauncher टीम के अपडेट, घोषणाएँ और महत्वपूर्ण सूचनाएँ।</string>
+    <string name="news_subtitle">LeviLauncher Modder टीम के अपडेट, घोषणाएँ और महत्वपूर्ण सूचनाएँ।</string>
     <string name="news_enable_notifications">नोटिफिकेशन चालू करें</string>
     <string name="news_refresh">समाचार रीफ़्रेश करें</string>
     <string name="news_empty">अभी तक कोई समाचार प्रकाशित नहीं हुआ है।</string>
@@ -1069,7 +985,7 @@
     <string name="news_refresh_failed">रीफ़्रेश नहीं हो सका। सेव किया गया समाचार दिखाया जा रहा है।</string>
     <string name="news_unread_description">लॉन्चर समाचार, %1$d अपठित</string>
     <string name="news_notification_channel">लॉन्चर समाचार</string>
-    <string name="news_notification_channel_description">LeviLauncher की नई घोषणाएँ और महत्वपूर्ण सूचनाएँ</string>
+    <string name="news_notification_channel_description">LeviLauncher Modder की नई घोषणाएँ और महत्वपूर्ण सूचनाएँ</string>
     <string name="mod_config_category_slots">स्लॉट</string>
     <string name="mod_config_category_appearance">दिखावट</string>
     <string name="mod_config_category_behavior">व्यवहार</string>

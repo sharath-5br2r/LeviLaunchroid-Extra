@@ -97,4 +97,7 @@ MinecraftAuth
 commit_msg.txt
 *.patch
 !/app/src/main/cpp/worldtools/vendor/zstd/build/
+# ci
+RELEASE_NOTES.md
+__pycache__/
 /.vs

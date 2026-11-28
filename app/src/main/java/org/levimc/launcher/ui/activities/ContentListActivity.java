@@ -32,6 +32,7 @@ import org.levimc.launcher.ui.dialogs.LauncherDialogBuilder;
 import org.levimc.launcher.R;
 import org.levimc.launcher.core.content.ContentManager;
 import org.levimc.launcher.core.content.ResourcePackItem;
+import org.levimc.launcher.core.discord.DiscordRpcManager;
 import org.levimc.launcher.core.content.ResourcePackManager;
 import org.levimc.launcher.core.content.ServerItem;
 import org.levimc.launcher.core.content.StructureExtractor;
@@ -45,6 +46,7 @@ import org.levimc.launcher.ui.adapter.StructuresAdapter;
 import org.levimc.launcher.ui.adapter.WorldsAdapter;
 import org.levimc.launcher.ui.animation.DynamicAnim;
 import org.levimc.launcher.ui.dialogs.CustomAlertDialog;
+import org.levimc.launcher.ui.dialogs.DialogStyler;
 import org.levimc.launcher.util.LauncherStorage;
 import org.levimc.launcher.ui.widget.ContentStorageSelector;
 import org.levimc.launcher.ui.widget.LauncherPopup;
@@ -97,7 +99,7 @@ public class ContentListActivity extends BaseActivity {
     private String pendingScreenshotPath;
     private ActivityResultLauncher<Intent> exportLauncher;
     private ActivityResultLauncher<Intent> exportPackLauncher;
-    private ActivityResultLauncher<Intent> customFlatWorldLauncher;
+    private ActivityResultLauncher<Intent> createWorldLauncher;
     private ActivityResultLauncher<Intent> structureExportLauncher;
     private ActivityResultLauncher<Intent> batchExportFolderLauncher;
     private WorldItem pendingExportWorld;
@@ -201,7 +203,7 @@ public class ContentListActivity extends BaseActivity {
             }
         );
 
-        customFlatWorldLauncher = registerForActivityResult(
+        createWorldLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {
             }
@@ -300,7 +302,7 @@ public class ContentListActivity extends BaseActivity {
 
         binding.customFlatButton.setOnClickListener(v -> {
             if (contentType == TYPE_SERVERS) showAddServerDialog();
-            else openCustomFlatWorld();
+            else openCreateWorld();
         });
         binding.selectButton.setOnClickListener(v -> enterSelectionMode());
         binding.selectionCancelButton.setOnClickListener(v -> exitSelectionMode());
@@ -970,15 +972,15 @@ public class ContentListActivity extends BaseActivity {
         });
     }
 
-    private void openCustomFlatWorld() {
-        if (worldsDirectory == null || (!worldsDirectory.isDirectory() && !worldsDirectory.mkdirs())) {
+    private void openCreateWorld() {
+        if (worldsDirectory == null || !worldsDirectory.exists()) {
             Toast.makeText(this, R.string.worlds_directory_unavailable, Toast.LENGTH_SHORT).show();
             return;
         }
-        
-        Intent intent = new Intent(this, CustomFlatWorldActivity.class);
-        intent.putExtra(CustomFlatWorldActivity.EXTRA_WORLDS_DIRECTORY, worldsDirectory.getAbsolutePath());
-        customFlatWorldLauncher.launch(intent, ActivityOptionsCompat.makeCustomAnimation(
+
+        Intent intent = new Intent(this, CreateWorldActivity.class);
+        intent.putExtra(CreateWorldActivity.EXTRA_WORLDS_DIRECTORY, worldsDirectory.getAbsolutePath());
+        createWorldLauncher.launch(intent, ActivityOptionsCompat.makeCustomAnimation(
                 this, R.anim.fade_in, R.anim.fade_out));
     }
 
@@ -1049,11 +1051,7 @@ public class ContentListActivity extends BaseActivity {
         
         dialog.show();
 
-        org.levimc.launcher.util.PersonalizationManager structPm = new org.levimc.launcher.util.PersonalizationManager(this);
-        int structAccent = structPm.getAccentColor();
-        if (structAccent != 0) {
-            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(structAccent);
-        }
+        DialogStyler.applyAccent(dialog);
     }
 
     private void startStructureExport(WorldItem world, StructureExtractor.StructureInfo structure) {
@@ -1132,16 +1130,8 @@ public class ContentListActivity extends BaseActivity {
             })
             .setNegativeButton(R.string.cancel, null)
             .show();
-        
-        org.levimc.launcher.util.PersonalizationManager twPm = new org.levimc.launcher.util.PersonalizationManager(this);
-        int twAccent = twPm.getAccentColor();
-        if (twAccent != 0) {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(twAccent);
-            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(twAccent);
-        } else {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(getResources().getColor(R.color.accent_text, getTheme()));
-            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(getResources().getColor(R.color.accent_text, getTheme()));
-        }
+
+        DialogStyler.applyAccent(dialog);
     }
 
     private void showTransferPackDialog(ResourcePackItem pack) {
@@ -1184,16 +1174,8 @@ public class ContentListActivity extends BaseActivity {
             })
             .setNegativeButton(R.string.cancel, null)
             .show();
-        
-        org.levimc.launcher.util.PersonalizationManager tpPm = new org.levimc.launcher.util.PersonalizationManager(this);
-        int tpAccent = tpPm.getAccentColor();
-        if (tpAccent != 0) {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(tpAccent);
-            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(tpAccent);
-        } else {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(getResources().getColor(R.color.accent_text, getTheme()));
-            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(getResources().getColor(R.color.accent_text, getTheme()));
-        }
+
+        DialogStyler.applyAccent(dialog);
     }
 
     private void transferWorld(WorldItem world, FeatureSettings.StorageType targetType) {
@@ -1572,7 +1554,7 @@ public class ContentListActivity extends BaseActivity {
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
-        applyDialogAccent(dialog);
+        DialogStyler.applyAccent(dialog);
     }
 
     private void disableCurrentStorageOption(RadioButton internal, RadioButton external, RadioButton isolationInternal, RadioButton isolationExternal) {
@@ -1590,14 +1572,6 @@ public class ContentListActivity extends BaseActivity {
         if (selectedId == R.id.radio_version_isolation_internal) return FeatureSettings.StorageType.VERSION_ISOLATION_INTERNAL;
         if (selectedId == R.id.radio_version_isolation) return FeatureSettings.StorageType.VERSION_ISOLATION_EXTERNAL;
         return null;
-    }
-
-    private void applyDialogAccent(AlertDialog dialog) {
-        org.levimc.launcher.util.PersonalizationManager pm = new org.levimc.launcher.util.PersonalizationManager(this);
-        int accent = pm.getAccentColor();
-        int color = accent != 0 ? accent : getResources().getColor(R.color.accent_text, getTheme());
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(color);
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(color);
     }
 
     private void transferWorldBatch(List<WorldItem> items, FeatureSettings.StorageType targetType, int index, int success, int failed) {
@@ -1702,6 +1676,13 @@ public class ContentListActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        GameVersion selected = versionManager.getSelectedVersion();
+        String versionLabel = null;
+        if (selected != null) {
+            versionLabel = selected.displayName != null && !selected.displayName.isEmpty()
+                    ? selected.displayName : selected.directoryName;
+        }
+        DiscordRpcManager.getInstance().reportScreen(DiscordRpcManager.SCREEN_CONTENT, R.string.rpc_content, versionLabel);
         if (skipInitialResumeRefresh) {
             skipInitialResumeRefresh = false;
         } else {
@@ -1709,6 +1690,12 @@ public class ContentListActivity extends BaseActivity {
             updateInfoStrip();
             loadContent();
         }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        DiscordRpcManager.getInstance().clearScreen(DiscordRpcManager.SCREEN_CONTENT);
     }
 
     @Override

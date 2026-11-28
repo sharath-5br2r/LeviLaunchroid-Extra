@@ -5,27 +5,31 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
+import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.text.TextUtils;
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.google.gson.Gson;
 
 import org.levimc.launcher.BuildConfig;
 import org.levimc.launcher.R;
 import org.levimc.launcher.ui.dialogs.CustomAlertDialog;
+import org.levimc.launcher.util.TextTranslator;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public final class ChangelogManager {
     private static final String PREFS = "launcher_changelog";
@@ -43,8 +47,8 @@ public final class ChangelogManager {
         }
 
         Changelog changelog = load(activity);
-        markSeen(activity, currentVersionCode);
         if (changelog == null || changelog.sections == null || changelog.sections.isEmpty()) {
+            markSeen(activity, currentVersionCode);
             run(onComplete);
             return;
         }
@@ -54,120 +58,106 @@ public final class ChangelogManager {
         TextView headline = content.findViewById(R.id.changelog_headline);
         TextView summary = content.findViewById(R.id.changelog_summary);
         LinearLayout sections = content.findViewById(R.id.changelog_sections);
+        List<TextView> translatable = new ArrayList<>();
 
         version.setText(activity.getString(R.string.changelog_version, BuildConfig.VERSION_NAME));
         headline.setText(changelog.headline);
         headline.setVisibility(TextUtils.isEmpty(changelog.headline) ? View.GONE : View.VISIBLE);
         summary.setText(changelog.summary);
         summary.setVisibility(TextUtils.isEmpty(changelog.summary) ? View.GONE : View.VISIBLE);
+        translatable.add(headline);
+        translatable.add(summary);
 
         for (Section section : changelog.sections) {
             if (section == null || section.items == null || section.items.isEmpty()) continue;
-            addSection(activity, sections, section);
+            addSection(activity, sections, section, translatable);
         }
 
         CustomAlertDialog dialog = new CustomAlertDialog(activity)
                 .setTitleText(activity.getString(R.string.changelog_title))
                 .setCustomView(content)
                 .setBlurBackground(true)
-                .setPositiveButton(activity.getString(R.string.changelog_continue), null)
-                .setOnDismissAnimationEndListener(onComplete);
-        dialog.setCancelable(false);
+                .setShowCloseButton(true)
+                .setOnDismissAnimationEndListener(() -> {
+                    markSeen(activity, currentVersionCode);
+                    run(onComplete);
+                });
+        dialog.setCanceledOnTouchOutside(false);
         dialog.show();
-        prepareContinueButton(activity, dialog);
-        fitDialogToScreen(activity, dialog, content);
+        setupTranslateButton(activity, content, translatable);
     }
 
-    private static void prepareContinueButton(Context context, CustomAlertDialog dialog) {
-        Button button = dialog.getPositiveButton();
-        if (button == null) return;
-        int horizontalPadding = dp(context, 12);
-        int verticalPadding = dp(context, 6);
-        button.setGravity(Gravity.CENTER);
-        button.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
-        button.setIncludeFontPadding(true);
-        button.setPadding(horizontalPadding, verticalPadding, horizontalPadding, verticalPadding);
-        button.setMinHeight(dp(context, 48));
-        button.setMinimumHeight(dp(context, 48));
-        ViewGroup.LayoutParams params = button.getLayoutParams();
-        params.height = ViewGroup.LayoutParams.WRAP_CONTENT;
-        button.setLayoutParams(params);
-        View parent = (View) button.getParent();
-        if (parent != null) {
-            parent.setMinimumHeight(dp(context, 48));
-            ViewGroup.LayoutParams parentParams = parent.getLayoutParams();
-            parentParams.height = ViewGroup.LayoutParams.WRAP_CONTENT;
-            parent.setLayoutParams(parentParams);
-            parent.requestLayout();
-        }
-        button.requestLayout();
-    }
+    private static void setupTranslateButton(Activity activity, View content, List<TextView> translatable) {
+        Button button = content.findViewById(R.id.changelog_translate);
+        if ("en".equals(Locale.getDefault().getLanguage())) return;
+        button.setVisibility(View.VISIBLE);
+        List<String> originalTexts = new ArrayList<>(translatable.size());
+        for (TextView view : translatable) originalTexts.add(view.getText().toString());
+        AtomicBoolean translated = new AtomicBoolean(false);
+        AtomicBoolean inFlight = new AtomicBoolean(false);
+        button.setOnClickListener(v -> {
+            if (!inFlight.compareAndSet(false, true)) return;
+            if (!translated.get()) {
+                button.setEnabled(false);
+                button.setText(R.string.changelog_translating);
+                List<String> texts = new ArrayList<>(translatable.size());
+                for (TextView view : translatable) texts.add(view.getText().toString());
+                TextTranslator.translate(texts, new TextTranslator.Callback() {
+                    @Override
+                    public void onDone(List<String> translatedLines) {
+                        if (activity.isFinishing() || activity.isDestroyed()) return;
+                        inFlight.set(false);
+                        if (translatedLines.size() != translatable.size()) {
+                            fail();
+                            return;
+                        }
+                        for (int i = 0; i < translatedLines.size(); i++) {
+                            translatable.get(i).setText(translatedLines.get(i));
+                        }
+                        translated.set(true);
+                        button.setEnabled(true);
+                        button.setText(R.string.changelog_show_original);
+                    }
 
-    private static void fitDialogToScreen(Activity activity, CustomAlertDialog dialog, View content) {
-        View dialogContent = dialog.findViewById(android.R.id.content);
-        if (!(dialogContent instanceof ViewGroup)) return;
-        ViewGroup contentGroup = (ViewGroup) dialogContent;
-        if (contentGroup.getChildCount() == 0) return;
-        View dialogRoot = contentGroup.getChildAt(0);
-        dialogRoot.post(() -> dialogRoot.post(() -> {
-            if (!dialog.isShowing()) return;
-            View customContainerView = dialog.findViewById(R.id.custom_view_container);
-            View buttonContainer = dialog.findViewById(R.id.btn_container);
-            if (!(dialogRoot instanceof LinearLayout) || !(customContainerView instanceof LinearLayout)) return;
+                    @Override
+                    public void onError() {
+                        if (activity.isFinishing() || activity.isDestroyed()) return;
+                        fail();
+                    }
 
-            int availableHeight = getAvailableHeight(activity);
-            int maxDialogHeight = Math.min(dp(activity, 500), Math.max(dp(activity, 240), (int) (availableHeight * 0.92f)));
-            int measuredHeight = dialogRoot.getMeasuredHeight();
-            if (measuredHeight <= 0 || measuredHeight <= maxDialogHeight) return;
-
-            ViewGroup.LayoutParams rootParams = dialogRoot.getLayoutParams();
-            rootParams.height = maxDialogHeight;
-            dialogRoot.setLayoutParams(rootParams);
-
-            LinearLayout.LayoutParams customParams = (LinearLayout.LayoutParams) customContainerView.getLayoutParams();
-            customParams.height = 0;
-            customParams.weight = 1f;
-            customContainerView.setLayoutParams(customParams);
-
-            ViewGroup.LayoutParams contentParams = content.getLayoutParams();
-            contentParams.height = ViewGroup.LayoutParams.MATCH_PARENT;
-            content.setLayoutParams(contentParams);
-
-            if (buttonContainer != null) {
-                buttonContainer.setMinimumHeight(dp(activity, 48));
-                buttonContainer.requestLayout();
+                    private void fail() {
+                        inFlight.set(false);
+                        button.setEnabled(true);
+                        button.setText(R.string.changelog_translate);
+                        Toast.makeText(activity, R.string.changelog_translate_failed, Toast.LENGTH_SHORT).show();
+                    }
+                });
+            } else {
+                for (int i = 0; i < translatable.size(); i++) {
+                    translatable.get(i).setText(originalTexts.get(i));
+                }
+                translated.set(false);
+                inFlight.set(false);
+                button.setEnabled(true);
+                button.setText(R.string.changelog_translate);
             }
-            customContainerView.requestLayout();
-            dialogRoot.requestLayout();
-        }));
+        });
     }
 
-    private static int getAvailableHeight(Activity activity) {
-        int height = activity.getResources().getDisplayMetrics().heightPixels;
-        View decor = activity.getWindow().getDecorView();
-        if (decor != null && decor.getHeight() > 0) {
-            height = Math.min(height, decor.getHeight());
-        }
-        return height;
-    }
-
-    private static int dp(Context context, int value) {
-        return Math.round(value * context.getResources().getDisplayMetrics().density);
-    }
-
-    private static void addSection(Context context, LinearLayout parent, Section section) {
+    private static void addSection(Context context, LinearLayout parent, Section section, List<TextView> translatable) {
         float density = context.getResources().getDisplayMetrics().density;
         TextView title = new TextView(context);
         title.setText(section.title);
         title.setTextColor(context.getColor(R.color.on_surface));
         title.setTextSize(14);
         LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
         );
         titleParams.topMargin = (int) (14 * density);
         title.setLayoutParams(titleParams);
         parent.addView(title);
+        translatable.add(title);
 
         for (Item item : section.items) {
             if (item == null || TextUtils.isEmpty(item.text)) continue;
@@ -177,7 +167,8 @@ public final class ChangelogManager {
 
             TextView bullet = new TextView(context);
             bullet.setText("•");
-            bullet.setTextColor(context.getColor(R.color.primary));
+            bullet.setTextColor(context.getColor(normalized.startsWith("important")
+                    ? R.color.changelog_important : R.color.primary));
             bullet.setTextSize(16);
             LinearLayout.LayoutParams bulletParams = new LinearLayout.LayoutParams(
                     (int) (18 * density), LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -195,6 +186,7 @@ public final class ChangelogManager {
                 text.setPaintFlags(text.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
                 text.setOnClickListener(view -> openUrl(context, item.url));
             }
+            translatable.add(text);
 
             row.addView(bullet);
             row.addView(text);

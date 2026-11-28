@@ -9,6 +9,7 @@ import org.levimc.launcher.core.packages.PackageService
 import org.levimc.launcher.core.news.NewsNotificationHelper
 import org.levimc.launcher.settings.FeatureSettings
 import org.levimc.launcher.ui.dialogs.LogcatOverlayManager
+import org.levimc.launcher.util.PersonalizationManager
 
 class LauncherApplication : Application() {
 
@@ -23,6 +24,7 @@ class LauncherApplication : Application() {
         PackageService.init(this)
         NewsNotificationHelper.initialize(this)
         LogcatOverlayManager.init(this)
+        PersonalizationManager.startWallpaperAccentTracking(this)
 
         preferences = PreferenceManager.getDefaultSharedPreferences(this)
     }

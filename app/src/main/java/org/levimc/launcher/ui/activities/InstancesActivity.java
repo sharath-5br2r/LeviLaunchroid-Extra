@@ -1,6 +1,5 @@
 package org.levimc.launcher.ui.activities;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -32,7 +31,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.button.MaterialButton;
 
 import org.levimc.launcher.R;
+import org.levimc.launcher.core.discord.DiscordRpcManager;
 import org.levimc.launcher.core.versions.GameVersion;
+import org.levimc.launcher.settings.FeatureSettings;
 import org.levimc.launcher.util.PersonalizationManager;
 import org.levimc.launcher.core.versions.VersionManager;
 import org.levimc.launcher.ui.animation.DynamicAnim;
@@ -42,11 +43,19 @@ import org.levimc.launcher.ui.widget.SegmentedControl;
 import org.levimc.launcher.ui.widget.UiKit;
 import org.levimc.launcher.util.InstanceBackupManager;
 import org.levimc.launcher.util.InstanceIcons;
-import org.levimc.launcher.util.StorageAccess;
+import org.levimc.launcher.util.InstanceShortcutManager;
+import org.levimc.launcher.util.LauncherStorage;
+import org.levimc.launcher.util.ProfileTransfer;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Consumer;
 
 public class InstancesActivity extends BaseActivity {
     public static final String EXTRA_RESTORE_BACKUP_ON_OPEN = "restore_backup_on_open";
@@ -60,6 +69,13 @@ public class InstancesActivity extends BaseActivity {
     private static final int CARD_TEXT_PRIMARY_LIGHT = Color.rgb(27, 31, 35);
     private static final int CARD_TEXT_SECONDARY_LIGHT = Color.rgb(68, 75, 82);
     private static final int CARD_TEXT_SECONDARY_DARK = Color.rgb(224, 228, 232);
+    private static final String KIND_MODS = "mods";
+    private static final String KIND_WORLDS = "worlds";
+    private static final String KIND_RESOURCE_PACKS = "resource_packs";
+    private static final String KIND_BEHAVIOR_PACKS = "behavior_packs";
+    private static final String KIND_SKIN_PACKS = "skin_packs";
+    private static final String KIND_SCREENSHOTS = "screenshots";
+    private static final String KIND_SETTINGS = "settings";
 
     private VersionManager versionManager;
     private RecyclerView recyclerView;
@@ -76,6 +92,7 @@ public class InstancesActivity extends BaseActivity {
     private InstallProgressDialog restoreProgressDialog;
     private InstallProgressDialog batchBackupProgressDialog;
     private TextView batchBackupButton;
+    private TextView transferContentButton;
     private List<GameVersion> pendingBatchBackupVersions = new ArrayList<>();
     private List<String> batchBackupPaths = new ArrayList<>();
     private List<String> batchBackupFailures = new ArrayList<>();
@@ -174,6 +191,7 @@ public class InstancesActivity extends BaseActivity {
         setupSortButton();
         setupBackupImportButton();
         setupBatchBackupButton();
+        setupTransferContentButton();
         handleBackupOpenIntent(getIntent());
 
         DynamicAnim.applyPressScaleRecursively(findViewById(android.R.id.content));
@@ -260,6 +278,216 @@ public class InstancesActivity extends BaseActivity {
         batchBackupButton.setOnClickListener(v -> showBatchBackupSelection());
     }
 
+    private void setupTransferContentButton() {
+        transferContentButton = findViewById(R.id.btn_transfer_content);
+        if (transferContentButton == null) return;
+        transferContentButton.setSelected(true);
+        applyAccentButtonStyle(transferContentButton);
+        transferContentButton.setOnClickListener(v -> {
+            if (allVersions.isEmpty()) return;
+            showVersionPicker(getString(R.string.transfer_pick_source), allVersions, this::showTransferTargetPicker);
+        });
+    }
+
+    private void showTransferTargetPicker(GameVersion source) {
+        List<GameVersion> targets = new ArrayList<>();
+        for (GameVersion version : allVersions) {
+            if (!version.getStorageProfileId().equals(source.getStorageProfileId())) {
+                targets.add(version);
+            }
+        }
+        if (targets.isEmpty()) return;
+        showVersionPicker(getString(R.string.transfer_pick_target), targets,
+                target -> showTransferOptionsDialog(source, target));
+    }
+
+    private void showVersionPicker(String title, List<GameVersion> versions, Consumer<GameVersion> onPick) {
+        String[] labels = new String[versions.size()];
+        for (int i = 0; i < versions.size(); i++) {
+            GameVersion version = versions.get(i);
+            labels[i] = version.displayName + " (" + version.versionCode + ")";
+        }
+        new CustomAlertDialog(this)
+                .setTitleText(title)
+                .setItems(labels, (dialog, which) -> onPick.accept(versions.get(which)))
+                .setNegativeButton(getString(R.string.cancel), null)
+                .setBlurBackground(true)
+                .show();
+    }
+
+    private void showTransferOptionsDialog(GameVersion source, GameVersion target) {
+        View dialogView = getLayoutInflater().inflate(R.layout.dialog_transfer_profile, null);
+        CustomAlertDialog dialog = new CustomAlertDialog(this)
+                .setTitleText(getString(R.string.transfer_profile_title) + "\n"
+                        + source.displayName + " → " + target.displayName)
+                .setCustomView(dialogView)
+                .setBlurBackground(true);
+        TextView copyButton = dialogView.findViewById(R.id.btn_transfer_copy);
+        TextView moveButton = dialogView.findViewById(R.id.btn_transfer_move);
+        applyAccentButtonStyle(copyButton);
+        applyAccentButtonStyle(moveButton);
+        copyButton.setOnClickListener(v -> startProfileTransfer(dialog, dialogView, source, target, false));
+        moveButton.setOnClickListener(v -> startProfileTransfer(dialog, dialogView, source, target, true));
+        dialog.show();
+    }
+
+    private void startProfileTransfer(CustomAlertDialog dialog, View dialogView,
+            GameVersion source, GameVersion target, boolean move) {
+        Set<String> kinds = new LinkedHashSet<>();
+        if (((CheckBox) dialogView.findViewById(R.id.check_mods)).isChecked()) kinds.add(KIND_MODS);
+        if (((CheckBox) dialogView.findViewById(R.id.check_worlds)).isChecked()) kinds.add(KIND_WORLDS);
+        if (((CheckBox) dialogView.findViewById(R.id.check_resource_packs)).isChecked()) kinds.add(KIND_RESOURCE_PACKS);
+        if (((CheckBox) dialogView.findViewById(R.id.check_behavior_packs)).isChecked()) kinds.add(KIND_BEHAVIOR_PACKS);
+        if (((CheckBox) dialogView.findViewById(R.id.check_skin_packs)).isChecked()) kinds.add(KIND_SKIN_PACKS);
+        if (((CheckBox) dialogView.findViewById(R.id.check_screenshots)).isChecked()) kinds.add(KIND_SCREENSHOTS);
+        if (((CheckBox) dialogView.findViewById(R.id.check_settings)).isChecked()) kinds.add(KIND_SETTINGS);
+        if (kinds.isEmpty()) return;
+        dialog.dismiss();
+        runProfileTransfer(source, target, kinds, move);
+    }
+
+    private void runProfileTransfer(GameVersion source, GameVersion target, Set<String> kinds, boolean move) {
+        InstallProgressDialog progressDialog = new InstallProgressDialog(this);
+        progressDialog.setTitleText(getString(R.string.transfer_profile_title));
+        progressDialog.setStatusText(getString(R.string.transfer_progress_preparing));
+        progressDialog.setProgress(0);
+        progressDialog.show();
+
+        new Thread(() -> {
+            File sourceBase = contentBaseDir(source);
+            File targetBase = contentBaseDir(target);
+            List<File[]> pairs = new ArrayList<>();
+            List<String> labels = new ArrayList<>();
+            int grandTotal = 0;
+            for (String kind : kinds) {
+                File srcDir;
+                File dstDir;
+                if (KIND_MODS.equals(kind)) {
+                    srcDir = LauncherStorage.getProfileModsDir(this, source.getStorageProfileId());
+                    dstDir = LauncherStorage.getProfileModsDir(this, target.getStorageProfileId());
+                } else {
+                    srcDir = new File(sourceBase, contentDirName(kind));
+                    dstDir = new File(targetBase, contentDirName(kind));
+                }
+                if (KIND_SETTINGS.equals(kind)) continue;
+                if (srcDir.equals(dstDir) || !srcDir.isDirectory()) continue;
+                pairs.add(new File[]{srcDir, dstDir});
+                labels.add(getString(kindLabelRes(kind)));
+                grandTotal += ProfileTransfer.countFiles(srcDir);
+            }
+
+            int[] overall = {0, -1}; // processed files, last shown percent
+            int copied = 0;
+            int skipped = 0;
+            for (int i = 0; i < pairs.size(); i++) {
+                File[] pair = pairs.get(i);
+                String kindLabel = labels.get(i);
+                int totalForKind = grandTotal;
+                int[] kindTotal = {0};
+                ProfileTransfer.Result result = ProfileTransfer.transferDir(pair[0], pair[1], move,
+                        (done, total) -> {
+                            kindTotal[0] = total;
+                            int percent = totalForKind == 0 ? 100 : (overall[0] + done) * 100 / totalForKind;
+                            if (percent == overall[1]) return;
+                            overall[1] = percent;
+                            String status = kindLabel + " · " + done + "/" + total;
+                            runOnUiThread(() -> {
+                                progressDialog.setStatusText(status);
+                                progressDialog.setProgress(percent);
+                            });
+                        });
+                overall[0] += kindTotal[0];
+                copied += result.copied;
+                skipped += result.skipped;
+            }
+
+            // Settings is a single overwrite-able file, unlike the merge-by-skip dirs.
+            if (kinds.contains(KIND_SETTINGS)) {
+                File src = settingsOptionsFile(source);
+                File dst = settingsOptionsFile(target);
+                if (src.isFile() && !src.equals(dst)) {
+                    try {
+                        dst.getParentFile().mkdirs();
+                        java.nio.file.Files.copy(src.toPath(), dst.toPath(),
+                                java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                        copied++;
+                        if (move) src.delete();
+                    } catch (Exception e) {
+                        android.util.Log.w("InstancesActivity", "Settings transfer failed: " + e.getMessage());
+                    }
+                }
+            }
+
+            int finalCopied = copied;
+            int finalSkipped = skipped;
+            runOnUiThread(() -> {
+                progressDialog.setProgress(100);
+                progressDialog.setStatusText(getString(R.string.transfer_summary,
+                        finalCopied, finalSkipped));
+                View decor = progressDialog.getWindow() != null
+                        ? progressDialog.getWindow().getDecorView() : null;
+                if (decor != null) {
+                    decor.postDelayed(progressDialog::dismiss, 1000);
+                } else {
+                    progressDialog.dismiss();
+                }
+            });
+        }, "profile-transfer").start();
+    }
+
+    private int kindLabelRes(String kind) {
+        return switch (kind) {
+            case KIND_MODS -> R.string.mods_section_title;
+            case KIND_WORLDS -> R.string.worlds_category;
+            case KIND_RESOURCE_PACKS -> R.string.resource_packs_category;
+            case KIND_BEHAVIOR_PACKS -> R.string.behavior_packs_category;
+            case KIND_SKIN_PACKS -> R.string.skin_packs_category;
+            case KIND_SETTINGS -> R.string.transfer_settings;
+            default -> R.string.screenshots_category;
+        };
+    }
+
+    private File settingsOptionsFile(GameVersion version) {
+        File filesRoot = LauncherStorage.getStorageFilesRoot(this,
+                version.getStorageProfileId(), version.versionIsolation, false);
+        return new File(filesRoot, "games/com.mojang/minecraftpe/options.txt");
+    }
+
+    private File contentBaseDir(GameVersion version) {
+        String savedType = getSharedPreferences("content_management", MODE_PRIVATE)
+                .getString("storage_type", "INTERNAL");
+        FeatureSettings.StorageType storageType;
+        try {
+            storageType = FeatureSettings.StorageType.valueOf(savedType);
+        } catch (IllegalArgumentException e) {
+            storageType = FeatureSettings.StorageType.INTERNAL;
+        }
+        return LauncherStorage.getContentGameDataDir(this, version.getStorageProfileId(),
+                LauncherStorage.normalizeContentStorageType(storageType, version.versionIsolation));
+    }
+
+    private static String contentDirName(String kind) {
+        return switch (kind) {
+            case KIND_WORLDS -> "minecraftWorlds";
+            case KIND_RESOURCE_PACKS -> "resource_packs";
+            case KIND_BEHAVIOR_PACKS -> "behavior_packs";
+            case KIND_SKIN_PACKS -> "skin_packs";
+            default -> "Screenshots";
+        };
+    }
+
+    private void applyAccentButtonStyle(TextView button) {
+        PersonalizationManager pm = new PersonalizationManager(this);
+        int accent = pm.getAccentColor();
+        if (accent != 0) {
+            android.graphics.drawable.GradientDrawable gd = new android.graphics.drawable.GradientDrawable();
+            gd.setShape(GradientDrawable.RECTANGLE);
+            gd.setColor(accent);
+            gd.setCornerRadius(20 * getResources().getDisplayMetrics().density);
+            button.setBackground(gd);
+            button.setTextColor(android.graphics.Color.WHITE);
+        }
+    }
 
     private void startBackupImportPicker() {
         Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
@@ -734,6 +962,7 @@ public class InstancesActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        DiscordRpcManager.getInstance().reportScreen(DiscordRpcManager.SCREEN_INSTANCES, R.string.rpc_instances);
         if (firstResume) {
             firstResume = false;
         } else {
@@ -742,7 +971,14 @@ public class InstancesActivity extends BaseActivity {
         }
         setupBackupImportButton();
         setupBatchBackupButton();
+        setupTransferContentButton();
         applyFilters();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        DiscordRpcManager.getInstance().clearScreen(DiscordRpcManager.SCREEN_INSTANCES);
     }
 
     private static class GridSpacingDecoration extends RecyclerView.ItemDecoration {
@@ -861,12 +1097,16 @@ public class InstancesActivity extends BaseActivity {
                 holder.typeTag.setText(R.string.tag_installed);
                 UiKit.tintSoftAccent(holder.typeTag, 7);
             } else {
-                holder.typeTag.setText(R.string.tag_custom);
-                GradientDrawable tagBg = new GradientDrawable();
-                tagBg.setCornerRadius(UiKit.dp(ctx, 7));
-                tagBg.setColor(UiKit.alpha(UiKit.INDIGO, isDark ? 46 : 28));
-                holder.typeTag.setBackground(tagBg);
-                holder.typeTag.setTextColor(isDark ? 0xFFA5B4FC : 0xFF4F46E5);
+                holder.typeTag.setText(v.isMinecraftPatch() ? R.string.tag_patch : R.string.tag_custom);
+                int tagColor = hasBackgroundImage
+                        ? secondaryTextColor
+                        : holder.itemView.getContext().getResources().getColor(R.color.text_secondary, holder.itemView.getContext().getTheme());
+                holder.typeTag.setTextColor(tagColor);
+                if (hasBackgroundImage) {
+                    holder.typeTag.setBackground(makeTagBackground(holder.itemView.getContext(), tagColor));
+                } else {
+                    holder.typeTag.setBackgroundResource(R.drawable.bg_preview_tag);
+                }
             }
             holder.typeTag.setVisibility(View.VISIBLE);
 
@@ -890,7 +1130,6 @@ public class InstancesActivity extends BaseActivity {
             DynamicAnim.applyPressScale(holder.itemView);
         }
 
-        /** Shows the custom instance icon (set in instance settings) or the default cube. */
         private void bindIcon(ImageView icon, GameVersion v) {
             icon.setClipToOutline(true);
             InstanceIcons.bind(icon, v);
@@ -900,6 +1139,14 @@ public class InstancesActivity extends BaseActivity {
             int nightModeFlags = context.getResources().getConfiguration().uiMode
                     & Configuration.UI_MODE_NIGHT_MASK;
             return nightModeFlags == Configuration.UI_MODE_NIGHT_YES;
+        }
+
+        private static GradientDrawable makeTagBackground(Context context, int color) {
+            GradientDrawable tagBg = new GradientDrawable();
+            tagBg.setShape(GradientDrawable.RECTANGLE);
+            tagBg.setColor(Color.argb(28, Color.red(color), Color.green(color), Color.blue(color)));
+            tagBg.setCornerRadius(4 * context.getResources().getDisplayMetrics().density);
+            return tagBg;
         }
 
         @Override

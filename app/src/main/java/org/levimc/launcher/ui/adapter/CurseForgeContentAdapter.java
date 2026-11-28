@@ -14,6 +14,8 @@ import com.bumptech.glide.Glide;
 
 import org.levimc.launcher.R;
 import org.levimc.launcher.core.curseforge.models.Content;
+import org.levimc.launcher.core.curseforge.models.ContentCategory;
+import org.levimc.launcher.util.MinecraftTextFormatter;
 import org.levimc.launcher.util.PersonalizationManager;
 
 import java.util.ArrayList;
@@ -93,6 +95,7 @@ public class CurseForgeContentAdapter extends RecyclerView.Adapter<RecyclerView.
         final TextView title;
         final TextView description;
         final TextView author;
+        final TextView categories;
         final TextView categoryTag;
         final TextView downloadsTag;
         final TextView metadata;
@@ -105,6 +108,7 @@ public class CurseForgeContentAdapter extends RecyclerView.Adapter<RecyclerView.
             title = itemView.findViewById(R.id.mod_title);
             description = itemView.findViewById(R.id.mod_description);
             author = itemView.findViewById(R.id.mod_author);
+            categories = itemView.findViewById(R.id.mod_categories);
             categoryTag = itemView.findViewById(R.id.mod_tag_category);
             downloadsTag = itemView.findViewById(R.id.mod_tag_downloads);
             metadata = itemView.findViewById(R.id.mod_metadata);
@@ -115,8 +119,8 @@ public class CurseForgeContentAdapter extends RecyclerView.Adapter<RecyclerView.
 
         void bind(Content content, boolean last, OnContentClickListener listener) {
             Context context = itemView.getContext();
-            title.setText(content.name != null ? content.name : "");
-            description.setText(content.summary != null ? content.summary : "");
+            title.setText(MinecraftTextFormatter.format(content.name != null ? content.name : ""));
+            description.setText(MinecraftTextFormatter.format(content.summary != null ? content.summary : ""));
             description.setVisibility(content.summary == null || content.summary.isEmpty() ? View.GONE : View.VISIBLE);
 
             if (content.authors != null && !content.authors.isEmpty() && content.authors.get(0) != null) {
@@ -140,6 +144,24 @@ public class CurseForgeContentAdapter extends RecyclerView.Adapter<RecyclerView.
                 metadata.setVisibility(View.VISIBLE);
             } else {
                 metadata.setVisibility(View.GONE);
+            }
+
+            if (content.categories != null && !content.categories.isEmpty()) {
+                StringBuilder names = new StringBuilder();
+                for (int i = 0; i < content.categories.size(); i++) {
+                    ContentCategory category = content.categories.get(i);
+                    if (category == null || category.name == null) continue;
+                    if (names.length() > 0) names.append(" · ");
+                    names.append(category.name);
+                }
+                if (names.length() > 0) {
+                    categories.setText(names.toString());
+                    categories.setVisibility(View.VISIBLE);
+                } else {
+                    categories.setVisibility(View.GONE);
+                }
+            } else {
+                categories.setVisibility(View.GONE);
             }
 
             String url = content.logo != null ? content.logo.thumbnailUrl : null;

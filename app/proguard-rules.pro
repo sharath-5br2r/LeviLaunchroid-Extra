@@ -1,8 +1,5 @@
 -keepattributes Signature,InnerClasses,EnclosingMethod,*Annotation*,SourceFile,LineNumberTable
 
--keep class com.discord.** { *; }
--keep class org.levimc.launcher.core.discord.DiscordPresenceNative { *; }
-
 -keep,includedescriptorclasses class org.levimc.** { *; }
 
 -keepclasseswithmembers,includedescriptorclasses class * {
@@ -32,6 +29,11 @@
 }
 
 -keep class org.levimc.launcher.core.auth.MsftAccountStore$MsftAccount {
+    !static !transient <fields>;
+    <init>();
+}
+
+-keep class org.levimc.launcher.core.discord.DiscordTokens {
     !static !transient <fields>;
     <init>();
 }

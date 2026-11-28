@@ -10,12 +10,15 @@ import android.content.res.Resources;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.GestureDetector;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -36,15 +39,13 @@ import org.levimc.launcher.core.news.NewsRepository;
 import org.levimc.launcher.core.news.NewsState;
 import org.levimc.launcher.ui.animation.DynamicAnim;
 import org.levimc.launcher.util.AccountTextUtils;
+import org.levimc.launcher.util.AmoledContext;
 import org.levimc.launcher.util.LanguageManager;
 import org.levimc.launcher.util.PersonalizationManager;
 import org.levimc.launcher.util.LauncherBackgroundController;
 import org.levimc.launcher.util.ThemeManager;
-import org.levimc.launcher.util.WallpaperFolder;
 
 import android.graphics.Typeface;
-import android.os.Handler;
-import android.os.Looper;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
@@ -61,19 +62,6 @@ public class BaseActivity extends AppCompatActivity {
     private int appliedPersonalizationGeneration = -1;
     private int appliedBackgroundEffectGeneration = -1;
     private boolean navBarInjected = false;
-    private final Handler scheduleHandler = new Handler(Looper.getMainLooper());
-    private final Runnable scheduleCheck = new Runnable() {
-        @Override
-        public void run() {
-            if (new ThemeManager(BaseActivity.this).refreshScheduledMode()) {
-                recreate();
-                return;
-            }
-            scheduleHandler.postDelayed(this, 60_000L);
-        }
-    };
-
-    /** Page classes alive in the task, so breadcrumbs only jump to pages that can be restored. */
     private static final Set<Class<?>> sLivePages = new HashSet<>();
     private boolean navAccountSwitching;
     private RequestManager navAvatarRequests;
@@ -96,6 +84,9 @@ public class BaseActivity extends AppCompatActivity {
         Configuration config = new Configuration(res.getConfiguration());
         config.setLocale(locale);
         Context localizedContext = newBase.createConfigurationContext(config);
+        if (ThemeManager.isAmoledMode(newBase)) {
+            localizedContext = new AmoledContext(localizedContext);
+        }
         super.attachBaseContext(localizedContext);
     }
 
@@ -137,13 +128,24 @@ public class BaseActivity extends AppCompatActivity {
             return;
         }
 
-        View shell = LayoutInflater.from(this).inflate(R.layout.shell_navbar, null, false);
+        String navPos = new PersonalizationManager(this).getNavBarPosition();
+        boolean sideNav = "left".equals(navPos) || "right".equals(navPos);
+        View shell = LayoutInflater.from(this).inflate(
+                sideNav ? R.layout.shell_navbar_side : R.layout.shell_navbar, null, false);
+        if ("bottom".equals(navPos) || "right".equals(navPos)) {
+            ViewGroup shellRoot = (ViewGroup) shell;
+            View navBar = shellRoot.findViewById(R.id.nav_bar_root);
+            View navDivider = shellRoot.findViewById(R.id.nav_divider);
+            View navContent = shellRoot.findViewById(R.id.shell_content);
+            shellRoot.removeAllViews();
+            shellRoot.addView(navContent);
+            shellRoot.addView(navDivider);
+            shellRoot.addView(navBar);
+        }
         FrameLayout holder = shell.findViewById(R.id.shell_content);
         holder.addView(contentView, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        // The page fades in inside the static shell. Starting from partly visible avoids a blank
-        // page area for the first frames, which reads as a flash when switching pages.
         contentView.setAlpha(0.4f);
         contentView.setTranslationY(6f * getResources().getDisplayMetrics().density);
 
@@ -153,7 +155,6 @@ public class BaseActivity extends AppCompatActivity {
         setupBaseNavBar();
 
         applyPersonalization();
-        WallpaperFolder.rotateOnLaunch(this);
 
         contentView.post(() -> {
             DynamicAnim.springAlphaTo(contentView, 1f).start();
@@ -170,20 +171,18 @@ public class BaseActivity extends AppCompatActivity {
         return false;
     }
 
-    /** Full-screen pages without the shell (splash, game loading) draw edge to edge on purpose. */
     protected boolean avoidsCutoutWithoutShell() {
         return !(this instanceof SplashActivity);
     }
 
     private static final int[] NAV_TAB_IDS = {
             R.id.nav_tab_launch, R.id.nav_tab_download, R.id.nav_tab_instances,
-            R.id.nav_tab_about, R.id.nav_tab_settings
+            R.id.nav_tab_explorer, R.id.nav_tab_about, R.id.nav_tab_settings
     };
 
     private void setupBaseNavBar() {
         PersonalizationManager pm = new PersonalizationManager(this);
 
-        // Over a wallpaper the chrome becomes translucent (Windows NAVBAR_BG) and the page area clear.
         if (pm.hasBackgroundImage()) {
             int chrome = pm.getChromeGlassColor(this);
             View root = findViewById(R.id.shell_root);
@@ -208,12 +207,13 @@ public class BaseActivity extends AppCompatActivity {
         View themeToggle = findViewById(R.id.nav_theme_toggle);
         if (themeToggle instanceof ImageView) {
             ThemeManager tm = new ThemeManager(this);
-            if (tm.canQuickToggle()) {
-                boolean dark = tm.getCurrentMode() == ThemeManager.MODE_DARK;
-                ((ImageView) themeToggle).setImageResource(dark ? R.drawable.ic_moon : R.drawable.ic_sun);
+            int mode = tm.getCurrentMode();
+            if (mode == ThemeManager.MODE_LIGHT || mode == ThemeManager.MODE_AMOLED) {
+                boolean amoled = mode == ThemeManager.MODE_AMOLED;
+                ((ImageView) themeToggle).setImageResource(amoled ? R.drawable.ic_moon : R.drawable.ic_sun);
                 themeToggle.setVisibility(View.VISIBLE);
                 themeToggle.setOnClickListener(v -> new ThemeManager(this).setThemeMode(
-                        dark ? ThemeManager.MODE_LIGHT : ThemeManager.MODE_DARK));
+                        amoled ? ThemeManager.MODE_LIGHT : ThemeManager.MODE_AMOLED));
             } else {
                 themeToggle.setVisibility(View.GONE);
             }
@@ -244,6 +244,7 @@ public class BaseActivity extends AppCompatActivity {
         bindNavTab(R.id.nav_tab_launch, MainActivity.class);
         bindNavTab(R.id.nav_tab_download, GameDownloadActivity.class);
         bindNavTab(R.id.nav_tab_instances, InstancesActivity.class);
+        bindNavTab(R.id.nav_tab_explorer, ExplorerActivity.class);
         bindNavTab(R.id.nav_tab_about, AboutActivity.class);
         bindNavTab(R.id.nav_tab_settings, SettingsActivity.class);
 
@@ -251,7 +252,6 @@ public class BaseActivity extends AppCompatActivity {
         refreshNewsBadge();
     }
 
-    /** Top-level pages are switched like tabs: reuse the page if it is open instead of stacking copies. */
     private void bindNavTab(int id, Class<? extends android.app.Activity> page) {
         View tab = findViewById(id);
         if (tab == null) return;
@@ -283,8 +283,6 @@ public class BaseActivity extends AppCompatActivity {
             if (icon != null) icon.setBounds(0, 0, iconSize, iconSize);
         }
         tab.setCompoundDrawablesRelative(icons[0], icons[1], icons[2], icons[3]);
-        // As in v1.6.1: no pill behind the active tab; it is bold in the primary text color and
-        // the other tabs use the secondary text color.
         int text = ContextCompat.getColor(this, active ? R.color.text_primary : R.color.text_secondary);
         tab.setTextColor(text);
         tab.setTypeface(Typeface.create(tab.getTypeface(), active ? Typeface.BOLD : Typeface.NORMAL));
@@ -313,7 +311,6 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
-    /** The wallpaper was replaced in place on this page; do not recreate it for that change on resume. */
     public void markPersonalizationApplied() {
         appliedPersonalizationGeneration = PersonalizationManager.getChangeGeneration();
     }
@@ -438,7 +435,6 @@ public class BaseActivity extends AppCompatActivity {
         super.onResume();
         int currentGen = ThemeManager.getThemeChangeGeneration();
         int currentPGen = PersonalizationManager.getChangeGeneration();
-        if (new ThemeManager(this).refreshScheduledMode()) currentGen = ThemeManager.getThemeChangeGeneration();
         if (appliedThemeGeneration != currentGen || appliedPersonalizationGeneration != currentPGen) {
             appliedThemeGeneration = currentGen;
             appliedPersonalizationGeneration = currentPGen;
@@ -446,8 +442,6 @@ public class BaseActivity extends AppCompatActivity {
             return;
         }
         refreshHistoryButtons();
-        scheduleHandler.removeCallbacks(scheduleCheck);
-        scheduleHandler.postDelayed(scheduleCheck, 60_000L);
         getDelegate().applyDayNight();
         hideSystemUI();
         int currentEffects = PersonalizationManager.getBackgroundEffectGeneration();
@@ -472,7 +466,6 @@ public class BaseActivity extends AppCompatActivity {
 
     @Override
     protected void onPause() {
-        scheduleHandler.removeCallbacks(scheduleCheck);
         hideSystemUI();
         super.onPause();
     }
@@ -614,6 +607,140 @@ public class BaseActivity extends AppCompatActivity {
     public void recreate() {
         LauncherBackgroundController.navigating(this);
         super.recreate();
+    }
+
+    private static final Class<?>[] TAB_PAGES = {
+            MainActivity.class, GameDownloadActivity.class, InstancesActivity.class,
+            ExplorerActivity.class, AboutActivity.class, SettingsActivity.class
+    };
+
+    private GestureDetector tabSwipeDetector;
+    private boolean tabSwipeGestureValid;
+    private boolean tabSwipeVertical;
+    private View tabSwipeTouchedView;
+
+    private static final float TAB_SWIPE_MIN_DISTANCE_DP = 90f;
+    private static final float TAB_SWIPE_MIN_VELOCITY_DP = 700f;
+    private static final float TAB_SWIPE_AXIS_DOMINANCE = 1.4f;
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent event) {
+        int action = event.getActionMasked();
+        if (action == MotionEvent.ACTION_DOWN) {
+            armTabSwipe(event);
+        } else if (tabSwipeGestureValid && tabSwipeDetector != null) {
+            if (action == MotionEvent.ACTION_POINTER_DOWN) {
+                tabSwipeGestureValid = false;
+            } else {
+                tabSwipeDetector.onTouchEvent(event);
+            }
+        }
+        return super.dispatchTouchEvent(event);
+    }
+
+    private void armTabSwipe(MotionEvent event) {
+        tabSwipeGestureValid = false;
+        if (!navBarInjected || LauncherBackgroundController.isMinecraftBlocked()) return;
+        if (currentTabIndex() < 0) return;
+        PersonalizationManager pm = new PersonalizationManager(this);
+        if (!pm.isTabSwipeNavigationEnabled()) return;
+        String position = pm.getNavBarPosition();
+        tabSwipeVertical = "left".equals(position) || "right".equals(position);
+        ViewGroup content = findViewById(android.R.id.content);
+        if (content == null) return;
+        int[] origin = new int[2];
+        content.getLocationOnScreen(origin);
+        View touched = findTouchedView(content, event.getRawX() - origin[0], event.getRawY() - origin[1]);
+        tabSwipeTouchedView = touched == null ? content : touched;
+        if (tabSwipeDetector == null) {
+            tabSwipeDetector = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
+                @Override
+                public boolean onFling(MotionEvent e1, MotionEvent e2, float velocityX, float velocityY) {
+                    return handleTabSwipeFling(e1, e2, velocityX, velocityY);
+                }
+            });
+        }
+        tabSwipeGestureValid = true;
+        tabSwipeDetector.onTouchEvent(event);
+    }
+
+    private boolean handleTabSwipeFling(MotionEvent start, MotionEvent end, float velocityX, float velocityY) {
+        if (start == null || end == null) return false;
+        int index = currentTabIndex();
+        if (index < 0) return false;
+        float dx = end.getX() - start.getX();
+        float dy = end.getY() - start.getY();
+        float density = getResources().getDisplayMetrics().density;
+        float minDistance = TAB_SWIPE_MIN_DISTANCE_DP * density;
+        float minVelocity = TAB_SWIPE_MIN_VELOCITY_DP * density;
+        boolean forward;
+        float velocity;
+        if (tabSwipeVertical) {
+            if (Math.abs(dy) < minDistance || Math.abs(dy) < Math.abs(dx) * TAB_SWIPE_AXIS_DOMINANCE) return false;
+            forward = dy < 0;
+            velocity = Math.abs(velocityY);
+        } else {
+            if (Math.abs(dx) < minDistance || Math.abs(dx) < Math.abs(dy) * TAB_SWIPE_AXIS_DOMINANCE) return false;
+            forward = dx < 0;
+            velocity = Math.abs(velocityX);
+        }
+        if (velocity < minVelocity) return false;
+        int target = index + (forward ? 1 : -1);
+        if (target < 0 || target >= TAB_PAGES.length) return false;
+        if (gestureBlockedByView(tabSwipeTouchedView, forward)) return false;
+        navigateToTab(target, forward);
+        return true;
+    }
+
+    private boolean gestureBlockedByView(View view, boolean forward) {
+        for (View current = view; current != null;
+             current = current.getParent() instanceof View ? (View) current.getParent() : null) {
+            if (current instanceof EditText) return true;
+            boolean scrollsTowardGesture = tabSwipeVertical
+                    ? (forward ? current.canScrollVertically(1) : current.canScrollVertically(-1))
+                    : (forward ? current.canScrollHorizontally(1) : current.canScrollHorizontally(-1));
+            if (scrollsTowardGesture) return true;
+        }
+        return false;
+    }
+
+    private View findTouchedView(ViewGroup parent, float x, float y) {
+        for (int i = parent.getChildCount() - 1; i >= 0; i--) {
+            View child = parent.getChildAt(i);
+            if (child.getVisibility() != View.VISIBLE) continue;
+            if (x < child.getLeft() || x >= child.getRight() || y < child.getTop() || y >= child.getBottom()) continue;
+            if (child instanceof ViewGroup) {
+                View deeper = findTouchedView((ViewGroup) child, x - child.getLeft(), y - child.getTop());
+                if (deeper != null) return deeper;
+            }
+            return child;
+        }
+        return parent;
+    }
+
+    private int currentTabIndex() {
+        for (int i = 0; i < TAB_PAGES.length; i++) {
+            if (TAB_PAGES[i] == getClass()) return i;
+        }
+        return -1;
+    }
+
+    private void navigateToTab(int targetIndex, boolean forward) {
+        int enterAnim;
+        int exitAnim;
+        if (tabSwipeVertical) {
+            enterAnim = forward ? R.anim.tab_slide_in_bottom : R.anim.tab_slide_in_top;
+            exitAnim = forward ? R.anim.tab_slide_out_top : R.anim.tab_slide_out_bottom;
+        } else {
+            enterAnim = forward ? R.anim.tab_slide_in_right : R.anim.tab_slide_in_left;
+            exitAnim = forward ? R.anim.tab_slide_out_left : R.anim.tab_slide_out_right;
+        }
+        Intent intent = new Intent(this, TAB_PAGES[targetIndex]);
+        if (sLivePages.contains(TAB_PAGES[targetIndex])) {
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        }
+        startActivity(intent);
+        overridePendingTransition(enterAnim, exitAnim);
     }
 
     private void prepareBackgroundNavigation(Intent intent) {

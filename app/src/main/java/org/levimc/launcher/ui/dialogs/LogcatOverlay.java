@@ -33,6 +33,8 @@ import androidx.appcompat.widget.ListPopupWindow;
 import androidx.core.content.ContextCompat;
 
 import org.levimc.launcher.R;
+import org.levimc.launcher.core.logging.AppLevelLogSink;
+import org.levimc.launcher.settings.FeatureSettings;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -65,7 +67,7 @@ public class LogcatOverlay extends FrameLayout {
     private ListPopupWindow levelPopup;
     private View filterBar;
     private ImageButton pauseButton, clearButton, autoScrollButton, closeButton, minimizeBubble;
-    private ImageButton filterButton, filterClearButton;
+    private ImageButton filterButton, filterClearButton, exportButton;
     private View overlayHeader, bottomResizeBar, cornerBottomLeft, cornerBottomRight;
 
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
@@ -98,6 +100,12 @@ public class LogcatOverlay extends FrameLayout {
     private final Object readerLock = new Object();
     private Process logcatProc;
     private Thread readerThread;
+    private boolean appLevelSource = false;
+    private boolean sinkActive = false;
+
+    private final AppLevelLogSink.Listener appLevelListener = line -> {
+        if (!paused) pendingLines.offer(line);
+    };
 
     public LogcatOverlay(Context context) { super(context); prefs = init(context); }
     public LogcatOverlay(Context context, AttributeSet attrs) { super(context, attrs); prefs = init(context); }
@@ -115,6 +123,7 @@ public class LogcatOverlay extends FrameLayout {
         levelFilterView = findViewById(R.id.level_filter);
         filterBar = findViewById(R.id.filter_bar);
         clearButton = findViewById(R.id.btn_clear);
+        exportButton = findViewById(R.id.btn_export);
         pauseButton = findViewById(R.id.btn_pause);
         autoScrollButton = findViewById(R.id.btn_autoscroll);
         closeButton = findViewById(R.id.btn_close);
@@ -159,6 +168,8 @@ public class LogcatOverlay extends FrameLayout {
             paused = !paused;
             pauseButton.setImageResource(paused ? android.R.drawable.ic_media_play : android.R.drawable.ic_media_pause);
         });
+
+        exportButton.setOnClickListener(v -> exportLogs());
 
         autoScrollButton.setOnClickListener(v -> {
             autoScrollLocked = !autoScrollLocked;
@@ -403,7 +414,14 @@ public class LogcatOverlay extends FrameLayout {
     }
 
     public void start() {
-        if (running) return;
+        // Never install from here: shadowhook's do_dlopen hook persists once
+        // initialized and has deadlocked NMDK mod loading. The launch flow
+        // installs the hook only after all mods are loaded (resumeCapture).
+        boolean wantAppLevel = FeatureSettings.getInstance().isAppLevelLoggingEnabled()
+                && AppLevelLogSink.isReady();
+        boolean readerRunning = wantAppLevel ? sinkActive : (readerThread != null && readerThread.isAlive());
+        if (readerRunning && appLevelSource == wantAppLevel) return;
+        stopReader();
         running = true;
         streamGeneration++;
         paused = false;
@@ -412,7 +430,21 @@ public class LogcatOverlay extends FrameLayout {
         int generation = streamGeneration;
         if (!historyRestored) ioExecutor.submit(() -> restorePersistedHistory(generation));
         startBackgroundRenderLoop();
-        startReader();
+        if (wantAppLevel) {
+            appLevelSource = true;
+            sinkActive = true;
+            // Replay a capped slice for the on-screen history: pushing the full
+            // 10000-line ring through the RecyclerView on the main thread
+            // freezes game startup on low-RAM devices. The full ring stays
+            // available to exportLogs().
+            java.util.List<String> replay = AppLevelLogSink.snapshotRing();
+            int from = Math.max(0, replay.size() - 300);
+            for (String line : replay.subList(from, replay.size())) pendingLines.offer(line);
+            AppLevelLogSink.addListener(appLevelListener);
+        } else {
+            appLevelSource = false;
+            startReader();
+        }
     }
 
     public void stop() {
@@ -466,6 +498,8 @@ public class LogcatOverlay extends FrameLayout {
     }
 
     private void stopReader() {
+        AppLevelLogSink.removeListener(appLevelListener);
+        sinkActive = false;
         Process process;
         Thread reader;
         synchronized (readerLock) {
@@ -522,6 +556,21 @@ public class LogcatOverlay extends FrameLayout {
                 }
             }
         });
+    }
+
+    private void exportLogs() {
+        List<String> snapshot;
+        if (appLevelSource) {
+            snapshot = AppLevelLogSink.snapshotRing();
+        } else {
+            synchronized (logBuffer) { snapshot = new ArrayList<>(logBuffer); }
+        }
+        if (snapshot.isEmpty()) {
+            Toast.makeText(getContext(), R.string.logcat_export_empty, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        LogcatOverlayManager mgr = LogcatOverlayManager.getInstance();
+        if (mgr != null) mgr.requestExport(snapshot);
     }
 
     private void appendChunk(String chunk) {

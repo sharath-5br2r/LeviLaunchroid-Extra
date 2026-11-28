@@ -1,6 +1,7 @@
 package org.levimc.launcher.util;
 
 import android.app.Activity;
+import android.app.WallpaperManager;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
@@ -12,6 +13,7 @@ import android.graphics.ColorMatrixColorFilter;
 import android.graphics.ImageDecoder;
 import android.graphics.RenderEffect;
 import android.graphics.Shader;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -20,6 +22,8 @@ import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -45,41 +49,22 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class PersonalizationManager {
     private static final String PREFS_NAME = "personalization_prefs";
     private static final String KEY_ACCENT_COLOR = "accent_color";
+    private static final String KEY_WALLPAPER_ACCENT_COLOR = "wallpaper_accent_color";
     private static final String KEY_BG_IMAGE_PATH = "bg_image_path";
     private static final String KEY_BG_MEDIA_TYPE = "bg_media_type";
     private static final String KEY_BG_POSTER_PATH = "bg_poster_path";
     private static final String KEY_BG_IMAGE_BLUR = "bg_image_blur";
     private static final String KEY_BG_IMAGE_BRIGHTNESS = "bg_image_brightness";
-    private static final String KEY_ACCENT_LIGHT = "accent_color_light";
-    private static final String KEY_ACCENT_DARK = "accent_color_dark";
-    private static final String KEY_BG_FIT_MODE = "bg_fit_mode";
+    private static final String KEY_NAV_BAR_POSITION = "nav_bar_position";
+    private static final String KEY_TAB_SWIPE_NAV = "tab_swipe_nav";
+    private static final String KEY_BG_ANIMATION = "bg_animation";
     private static final String KEY_BG_OPACITY = "bg_opacity";
-    private static final String KEY_BG_FOLDER = "bg_folder_uri";
-    private static final String KEY_BG_PLAY_ORDER = "bg_play_order";
-    private static final String KEY_BG_FOLDER_CURRENT = "bg_folder_current";
 
-    // Ranges shown by LeviLauncher for Windows (Settings > Personalization > Wallpaper).
     public static final int BG_BLUR_MIN = 0;
-    public static final int BG_BLUR_MAX = 50;
-    public static final int BG_BRIGHTNESS_MIN = 20;
-    public static final int BG_BRIGHTNESS_MAX = 100;
+    public static final int BG_BLUR_MAX = 25;
+    public static final int BG_BRIGHTNESS_MIN = 1;
+    public static final int BG_BRIGHTNESS_MAX = 150;
     public static final int BG_BRIGHTNESS_DEFAULT = 100;
-    public static final int BG_OPACITY_DEFAULT = 100;
-
-    public static final String FIT_SMART = "smart";
-    public static final String FIT_CENTER = "center";
-    public static final String FIT_FIT = "fit";
-    public static final String FIT_STRETCH = "stretch";
-    public static final String FIT_TILE = "tile";
-    public static final String FIT_TOP_LEFT = "top_left";
-    public static final String FIT_TOP_RIGHT = "top_right";
-    public static final String[] FIT_MODES = {FIT_SMART, FIT_CENTER, FIT_FIT, FIT_STRETCH, FIT_TILE,
-            FIT_TOP_LEFT, FIT_TOP_RIGHT};
-    public static final String ORDER_RANDOM = "random";
-    public static final String ORDER_SEQUENTIAL = "sequential";
-
-    /** View tag that keeps a view's own background when the wallpaper turns surfaces into glass. */
-    public static final String TAG_KEEP_BACKGROUND = "levi_keep_background";
 
     private static final AtomicInteger sChangeGeneration = new AtomicInteger();
     private static final AtomicInteger sBackgroundEffectGeneration = new AtomicInteger();
@@ -87,7 +72,15 @@ public class PersonalizationManager {
     private final SharedPreferences prefs;
     private final Context context;
 
+    private static final int GLASS_ALPHA_DARK = 50;
+    private static final int GLASS_R_DARK = 25;
+    private static final int GLASS_G_DARK = 25;
+    private static final int GLASS_B_DARK = 25;
 
+    private static final int GLASS_ALPHA_LIGHT = 50;
+    private static final int GLASS_R_LIGHT = 255;
+    private static final int GLASS_G_LIGHT = 255;
+    private static final int GLASS_B_LIGHT = 255;
 
     public PersonalizationManager(Context context) {
         this.context = context.getApplicationContext();
@@ -108,48 +101,21 @@ public class PersonalizationManager {
         }
     }
 
-    /** Theme color of the mode in use. Light and dark modes keep their own color, as on Windows. */
     public int getAccentColor() {
-        return getAccentColor(isDarkActive(context));
+        if (prefs.contains(KEY_ACCENT_COLOR)) {
+            return prefs.getInt(KEY_ACCENT_COLOR, PRESET_COLORS[0]);
+        }
+        // Material You style default: until the user picks a color, derive the
+        // accent from the wallpaper. Cached because extraction is not free;
+        // picking any color (or the wallpaper button) stores an explicit value.
+        int cachedWallpaperAccent = prefs.getInt(KEY_WALLPAPER_ACCENT_COLOR, 0);
+        return cachedWallpaperAccent != 0 ? cachedWallpaperAccent : updateWallpaperAccent();
     }
 
     public int getAccentColor(boolean dark) {
-        String key = dark ? KEY_ACCENT_DARK : KEY_ACCENT_LIGHT;
-        if (prefs.contains(key)) return prefs.getInt(key, ThemePalette.DEFAULT_ACCENT);
-        // Before per-mode colors there was one color for both modes.
-        if (prefs.contains(KEY_ACCENT_COLOR)) return prefs.getInt(KEY_ACCENT_COLOR, ThemePalette.DEFAULT_ACCENT);
-        return ThemePalette.DEFAULT_ACCENT;
+        return getAccentColor();
     }
 
-    public void setAccentColor(int color) {
-        setAccentColor(isDarkActive(context), color);
-    }
-
-    public void setAccentColor(boolean dark, int color) {
-        prefs.edit().putInt(dark ? KEY_ACCENT_DARK : KEY_ACCENT_LIGHT, color | 0xFF000000).apply();
-        sChangeGeneration.incrementAndGet();
-    }
-
-    public boolean hasCustomAccent() {
-        return prefs.contains(KEY_ACCENT_LIGHT) || prefs.contains(KEY_ACCENT_DARK)
-                || (prefs.contains(KEY_ACCENT_COLOR) && prefs.getInt(KEY_ACCENT_COLOR, 0) != 0);
-    }
-
-    public void clearAccentColor() {
-        prefs.edit().remove(KEY_ACCENT_COLOR).remove(KEY_ACCENT_LIGHT).remove(KEY_ACCENT_DARK).apply();
-        sChangeGeneration.incrementAndGet();
-    }
-
-    /** Page title color for the current theme color (Windows brand-heading). */
-    public int getHeadingColor(Context ctx) {
-        boolean dark = isDarkMode(ctx);
-        return ThemePalette.heading(getAccentColor(dark), dark);
-    }
-
-    /**
-     * Dark mode as the launcher applies it: AppCompat's night mode, or the system setting when
-     * following the system. The application context does not carry AppCompat's night mode.
-     */
     public static boolean isDarkActive(Context context) {
         int mode = androidx.appcompat.app.AppCompatDelegate.getDefaultNightMode();
         if (mode == androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES) return true;
@@ -167,20 +133,36 @@ public class PersonalizationManager {
         sBackgroundEffectGeneration.incrementAndGet();
     }
 
-    public String getBackgroundFitMode() {
-        String mode = prefs.getString(KEY_BG_FIT_MODE, FIT_SMART);
-        for (String m : FIT_MODES) if (m.equals(mode)) return m;
-        return FIT_SMART;
+    private int updateWallpaperAccent() {
+        int derived = WallpaperColorExtractor.extract(context);
+        if (derived != 0) {
+            prefs.edit().putInt(KEY_WALLPAPER_ACCENT_COLOR, derived).apply();
+        }
+        return derived != 0 ? derived : PRESET_COLORS[0];
     }
 
-    public void setBackgroundFitMode(String mode) {
-        if (mode.equals(getBackgroundFitMode())) return;
-        prefs.edit().putString(KEY_BG_FIT_MODE, mode).apply();
-        sBackgroundEffectGeneration.incrementAndGet();
+    // Keeps the wallpaper-derived accent fresh without polling: BaseActivity
+    // recreates itself when the change generation bumps, so resumed screens
+    // pick the new color up on their own.
+    public static void startWallpaperAccentTracking(Context context) {
+        Context appContext = context.getApplicationContext();
+        WallpaperManager wallpaperManager = WallpaperManager.getInstance(appContext);
+        wallpaperManager.addOnColorsChangedListener((colors, which) -> {
+            if ((which & WallpaperManager.FLAG_SYSTEM) == 0) return;
+            PersonalizationManager pm = new PersonalizationManager(appContext);
+            if (pm.hasCustomAccent()) return;
+            pm.updateWallpaperAccent();
+            sChangeGeneration.incrementAndGet();
+        }, new Handler(Looper.getMainLooper()));
     }
 
-    public int getBackgroundOpacity() {
-        return clamp(prefs.getInt(KEY_BG_OPACITY, BG_OPACITY_DEFAULT), 0, 100);
+    public void setAccentColor(int color) {
+        prefs.edit().putInt(KEY_ACCENT_COLOR, color).apply();
+        sChangeGeneration.incrementAndGet();
+    }
+
+    public boolean hasCustomAccent() {
+        return prefs.contains(KEY_ACCENT_COLOR) && prefs.getInt(KEY_ACCENT_COLOR, 0) != 0;
     }
 
     public void setBackgroundOpacity(int opacity) {
@@ -192,39 +174,60 @@ public class PersonalizationManager {
         if ((previous == 0) != (clamped == 0)) sChangeGeneration.incrementAndGet();
     }
 
-    /** Folder the wallpaper is picked from (a document tree URI), or null for a single image. */
-    public String getBackgroundFolder() {
-        return prefs.getString(KEY_BG_FOLDER, null);
+    public void clearAccentColor() {
+        prefs.edit().remove(KEY_ACCENT_COLOR).apply();
+        sChangeGeneration.incrementAndGet();
     }
 
-    public void setBackgroundFolder(String treeUri) {
-        SharedPreferences.Editor editor = prefs.edit();
-        if (treeUri == null) editor.remove(KEY_BG_FOLDER).remove(KEY_BG_FOLDER_CURRENT);
-        else editor.putString(KEY_BG_FOLDER, treeUri);
-        editor.apply();
+    // "top" (default), "bottom", "left", "right" — BaseActivity rebuilds the
+    // wrapper orientation per activity recreate, so bump the generation too.
+    public String getNavBarPosition() {
+        return prefs.getString(KEY_NAV_BAR_POSITION, "top");
     }
 
-    public String getBackgroundPlayOrder() {
-        return ORDER_SEQUENTIAL.equals(prefs.getString(KEY_BG_PLAY_ORDER, ORDER_RANDOM))
-                ? ORDER_SEQUENTIAL : ORDER_RANDOM;
+    public void setNavBarPosition(String position) {
+        prefs.edit().putString(KEY_NAV_BAR_POSITION, position).apply();
+        sChangeGeneration.incrementAndGet();
     }
 
-    public void setBackgroundPlayOrder(String order) {
-        prefs.edit().putString(KEY_BG_PLAY_ORDER,
-                ORDER_SEQUENTIAL.equals(order) ? ORDER_SEQUENTIAL : ORDER_RANDOM).apply();
+    public boolean isTabSwipeNavigationEnabled() {
+        return prefs.getBoolean(KEY_TAB_SWIPE_NAV, true);
     }
 
-    /** Document id of the folder image shown now, used to pick the next one. */
-    public String getBackgroundFolderCurrent() {
-        return prefs.getString(KEY_BG_FOLDER_CURRENT, null);
+    public void setTabSwipeNavigationEnabled(boolean enabled) {
+        prefs.edit().putBoolean(KEY_TAB_SWIPE_NAV, enabled).apply();
     }
 
-    public void setBackgroundFolderCurrent(String documentId) {
-        prefs.edit().putString(KEY_BG_FOLDER_CURRENT, documentId).apply();
+    public String getBackgroundAnimation() {
+        return prefs.getString(KEY_BG_ANIMATION, "none");
+    }
+
+    public void setBackgroundAnimation(String type) {
+        prefs.edit().putString(KEY_BG_ANIMATION, type).apply();
+        sChangeGeneration.incrementAndGet();
+    }
+
+    public int getAnimOption(String effect, String param, int def) {
+        return prefs.getInt("bgopt_" + effect + "_" + param, def);
+    }
+
+    public void setAnimOption(String effect, String param, int value) {
+        prefs.edit().putInt("bgopt_" + effect + "_" + param, value).apply();
+        sChangeGeneration.incrementAndGet();
     }
 
     public String getBackgroundImagePath() {
         return prefs.getString(KEY_BG_IMAGE_PATH, null);
+    }
+
+    public void applyGlassToTree(View root, Activity activity) {
+        if (!hasBackgroundImage()) return;
+        if (root instanceof ViewGroup) makeChildBackgroundsTranslucent((ViewGroup) root, activity);
+    }
+
+    public int getBackgroundOpacity() {
+        if (!hasBackgroundImage()) return 0;
+        return prefs.getInt(KEY_BG_OPACITY, 100);
     }
 
     public boolean hasBackgroundImage() {
@@ -380,11 +383,15 @@ public class PersonalizationManager {
 
         int accent = getAccentColor();
         boolean hasBg = hasBackgroundImage();
-
-        if (hasBg && !LauncherBackgroundController.isMinecraftBlocked()
+        boolean effectsAllowed = !LauncherBackgroundController.isMinecraftBlocked()
                 && !(activity instanceof org.levimc.launcher.core.minecraft.MinecraftLoadingActivity)
                 && !(activity instanceof org.levimc.launcher.core.minecraft.LauncherRestartActivity)
-                && !(activity instanceof org.levimc.launcher.core.minecraft.MinecraftActivity)) {
+                && !(activity instanceof org.levimc.launcher.core.minecraft.MinecraftActivity);
+
+        String animation = getBackgroundAnimation();
+        if (effectsAllowed && !"none".equals(animation)) {
+            applyAnimatedBackground(activity, rootView, animation);
+        } else if (hasBg && effectsAllowed) {
             applyBackgroundImage(activity, rootView);
         }
 
@@ -412,6 +419,43 @@ public class PersonalizationManager {
         textView.getPaint().setShader(null);
         textView.setTextColor(accentColor);
         textView.invalidate();
+    }
+
+    private void applyAnimatedBackground(Activity activity, ViewGroup rootView, String type) {
+        View background = rootView.findViewWithTag("personalization_bg");
+        if (background != null && (!(background instanceof org.levimc.launcher.ui.animation.AnimatedBackgroundView)
+                || !type.equals(((org.levimc.launcher.ui.animation.AnimatedBackgroundView) background).getType()))) {
+            rootView.removeView(background);
+            background = null;
+        }
+        if (background == null) {
+            org.levimc.launcher.ui.animation.AnimatedBackgroundView animatedView =
+                    new org.levimc.launcher.ui.animation.AnimatedBackgroundView(activity, type);
+            animatedView.setTag("personalization_bg");
+            rootView.addView(animatedView, 0, new ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            background = animatedView;
+        }
+        applyBackgroundChrome(activity, rootView, background);
+    }
+
+    private void applyBackgroundChrome(Activity activity, ViewGroup rootView, View background) {
+        View overlayView = rootView.findViewWithTag("personalization_overlay");
+        if (overlayView == null) {
+            overlayView = new View(activity);
+            overlayView.setTag("personalization_overlay");
+            overlayView.setLayoutParams(new ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT));
+            int bgIndex = rootView.indexOfChild(background);
+            rootView.addView(overlayView, bgIndex + 1);
+        }
+
+        boolean isDark = isDarkMode(activity);
+        overlayView.setBackgroundColor(isDark ? Color.argb(100, 0, 0, 0) : Color.argb(80, 255, 255, 255));
+        overlayView.setVisibility(View.VISIBLE);
+
+        makeChildBackgroundsTranslucent(rootView, activity);
     }
 
     private void applyBackgroundImage(Activity activity, ViewGroup rootView) {
@@ -457,64 +501,12 @@ public class PersonalizationManager {
         }
         if (!applyBackgroundImageToView(bgView)) return;
 
-        boolean isDark = isDarkMode(activity);
-        View baseView = rootView.findViewWithTag("personalization_base");
-        if (baseView == null) {
-            baseView = new View(activity);
-            baseView.setTag("personalization_base");
-            rootView.addView(baseView, 0, new ViewGroup.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        } else if (rootView.indexOfChild(baseView) > rootView.indexOfChild(background)) {
-            // The wallpaper view was re-created (image <-> animation); keep the base under it.
-            rootView.removeView(baseView);
-            rootView.addView(baseView, 0);
-        }
-        applyBaseLayer(baseView, isDark);
-
-        View overlayView = rootView.findViewWithTag("personalization_overlay");
-        if (overlayView == null) {
-            overlayView = new View(activity);
-            overlayView.setTag("personalization_overlay");
-            overlayView.setLayoutParams(new ViewGroup.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.MATCH_PARENT));
-            int bgIndex = rootView.indexOfChild(background);
-            rootView.addView(overlayView, bgIndex + 1);
-        }
-
-        applyOverlay(overlayView, isDark);
-
-        makeChildBackgroundsTranslucent(rootView, getWallpaperSurfaceColor());
-    }
-
-    /** Solid layer under the wallpaper (Windows "Base mode"): none, the theme color, or a custom color. */
-    private void applyBaseLayer(View baseView, boolean isDark) {
-        int page = ContextCompat.getColor(baseView.getContext(), R.color.background);
-        String mode = UiSettings.getBaseMode(context, isDark);
-        if (UiSettings.BASE_NONE.equals(mode)) {
-            baseView.setBackgroundColor(page);
-            return;
-        }
-        int color = UiSettings.BASE_THEME.equals(mode)
-                ? ThemePalette.shade(getAccentColor(isDark), isDark ? 900 : 50)
-                : UiSettings.getBaseColor(context, isDark);
-        baseView.setBackgroundColor(ThemePalette.mix(page, color, UiSettings.getBaseOpacity(context, isDark) / 100f));
-    }
-
-    private void applyOverlay(View overlayView, boolean isDark) {
-        int alpha = isDark ? 100 : 80;
-        overlayView.setBackgroundColor(isDark ? Color.argb(alpha, 0, 0, 0) : Color.argb(alpha, 255, 255, 255));
-        overlayView.setVisibility(View.VISIBLE);
+        applyBackgroundChrome(activity, rootView, background);
     }
 
     public void refreshBackgroundEffects(Activity activity) {
         ViewGroup rootView = activity.findViewById(android.R.id.content);
         if (rootView == null) return;
-        boolean isDark = isDarkMode(activity);
-        View baseView = rootView.findViewWithTag("personalization_base");
-        if (baseView != null) applyBaseLayer(baseView, isDark);
-        View overlayView = rootView.findViewWithTag("personalization_overlay");
-        if (overlayView != null) applyOverlay(overlayView, isDark);
         ImageView bgView = findBackgroundPoster(rootView);
         if (bgView != null) refreshBackgroundImageView(bgView);
         LauncherBackgroundController.refreshEffects();
@@ -577,8 +569,6 @@ public class PersonalizationManager {
     }
 
     public void applyBackgroundImageEffects(ImageView bgView) {
-        applyFitMode(bgView);
-        bgView.setAlpha(getBackgroundOpacity() / 100f);
         int blurRadius = getBackgroundImageBlur();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             if (blurRadius > 0) {
@@ -602,48 +592,6 @@ public class PersonalizationManager {
                 0, 0, 0, 1, 0
         });
         bgView.setColorFilter(new ColorMatrixColorFilter(matrix));
-    }
-
-    /** Windows fit modes: smart (cover), center, fit (contain), stretch, tile, top left, top right. */
-    private void applyFitMode(ImageView bgView) {
-        String fit = getBackgroundFitMode();
-        Drawable d = bgView.getDrawable();
-        if (FIT_TILE.equals(fit) && d instanceof android.graphics.drawable.BitmapDrawable) {
-            android.graphics.drawable.BitmapDrawable tile = new android.graphics.drawable.BitmapDrawable(
-                    bgView.getResources(), ((android.graphics.drawable.BitmapDrawable) d).getBitmap());
-            tile.setTileModeXY(Shader.TileMode.REPEAT, Shader.TileMode.REPEAT);
-            bgView.setBackground(tile);
-            bgView.setImageAlpha(0);
-            return;
-        }
-        if (bgView.getBackground() instanceof android.graphics.drawable.BitmapDrawable) bgView.setBackground(null);
-        bgView.setImageAlpha(255);
-        switch (fit) {
-            case FIT_CENTER:
-                bgView.setScaleType(ImageView.ScaleType.CENTER);
-                break;
-            case FIT_FIT:
-                bgView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-                break;
-            case FIT_STRETCH:
-                bgView.setScaleType(ImageView.ScaleType.FIT_XY);
-                break;
-            case FIT_TOP_LEFT:
-            case FIT_TOP_RIGHT:
-                bgView.setScaleType(ImageView.ScaleType.MATRIX);
-                bgView.post(() -> {
-                    Drawable drawable = bgView.getDrawable();
-                    if (drawable == null) return;
-                    android.graphics.Matrix m = new android.graphics.Matrix();
-                    if (FIT_TOP_RIGHT.equals(getBackgroundFitMode())) {
-                        m.setTranslate(bgView.getWidth() - drawable.getIntrinsicWidth(), 0);
-                    }
-                    bgView.setImageMatrix(m);
-                });
-                break;
-            default:
-                bgView.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        }
     }
 
     private Bitmap createBlurredBitmap(Bitmap source, int radius) {
@@ -727,14 +675,87 @@ public class PersonalizationManager {
     }
 
     private int getGlassColor(boolean isDark) {
-        // A fully transparent wallpaper counts as no wallpaper (Windows): solid surfaces.
-        if (getBackgroundOpacity() == 0) return isDark ? 0xFF151518 : 0xFFF1F8E9;
-        int alpha = 50;
-        return isDark ? Color.argb(alpha, 25, 25, 25) : Color.argb(alpha, 255, 255, 255);
+        if (isDark) {
+            return Color.argb(GLASS_ALPHA_DARK, GLASS_R_DARK, GLASS_G_DARK, GLASS_B_DARK);
+        } else {
+            return Color.argb(GLASS_ALPHA_LIGHT, GLASS_R_LIGHT, GLASS_G_LIGHT, GLASS_B_LIGHT);
+        }
     }
 
-    private int getWallpaperSurfaceColor() {
-        return getGlassColor(isDarkActive(context));
+    private void makeChildBackgroundsTranslucent(ViewGroup parent, Activity activity) {
+        int bgColor = ContextCompat.getColor(activity, R.color.background);
+        int surfColor = ContextCompat.getColor(activity, R.color.surface);
+        int surfVariantColor = ContextCompat.getColor(activity, R.color.surface_variant);
+        boolean isDark = isDarkMode(activity);
+        int glassColor = getGlassColor(isDark);
+
+        for (int i = 0; i < parent.getChildCount(); i++) {
+            View child = parent.getChildAt(i);
+            if ("personalization_bg".equals(child.getTag()) || "personalization_overlay".equals(child.getTag())) {
+                continue;
+            }
+
+            if (child instanceof CardView) {
+                CardView cv = (CardView) child;
+                int cardColor = cv.getCardBackgroundColor().getDefaultColor();
+                if (cardColor == surfColor || cardColor == bgColor || cardColor == surfVariantColor
+                        || isNearBlack(cardColor) || isNearWhite(cardColor)) {
+                    cv.setCardBackgroundColor(glassColor);
+                }
+                makeChildBackgroundsTranslucent((ViewGroup) child, activity);
+                continue;
+            }
+
+            Drawable bg = child.getBackground();
+            if (bg instanceof ColorDrawable) {
+                int color = ((ColorDrawable) bg).getColor();
+                if (color == bgColor || isNearBlack(color)) {
+                    child.setBackgroundColor(Color.TRANSPARENT);
+                } else if (color == surfColor || color == surfVariantColor || isNearWhite(color)) {
+                    child.setBackgroundColor(glassColor);
+                }
+            } else if (bg instanceof GradientDrawable) {
+                GradientDrawable gd = (GradientDrawable) bg;
+                try {
+                    if (gd.getColor() != null) {
+                        int gdColor = gd.getColor().getDefaultColor();
+                        if (gdColor == surfColor || gdColor == bgColor || gdColor == surfVariantColor
+                                || isNearBlack(gdColor) || isNearWhite(gdColor)) {
+                            GradientDrawable newGd = new GradientDrawable();
+                            newGd.setCornerRadius(dpToPx(activity, 12));
+                            newGd.setColor(glassColor);
+                            child.setBackground(newGd);
+                        }
+                    }
+                } catch (Exception ignored) {}
+            } else if (bg instanceof StateListDrawable) {
+                StateListDrawable sld = (StateListDrawable) bg;
+                boolean modified = false;
+                for (int si = 0; si < sld.getStateCount(); si++) {
+                    Drawable stateDrawable = sld.getStateDrawable(si);
+                    if (stateDrawable instanceof GradientDrawable) {
+                        GradientDrawable sgd = (GradientDrawable) stateDrawable;
+                        try {
+                            if (sgd.getColor() != null) {
+                                int sgdColor = sgd.getColor().getDefaultColor();
+                                if (sgdColor == surfColor || sgdColor == bgColor || sgdColor == surfVariantColor
+                                        || isNearBlack(sgdColor) || isNearWhite(sgdColor)) {
+                                    sgd.setColor(glassColor);
+                                    modified = true;
+                                }
+                            }
+                        } catch (Exception ignored) {}
+                    }
+                }
+                if (modified) {
+                    sld.invalidateSelf();
+                }
+            }
+
+            if (child instanceof ViewGroup) {
+                makeChildBackgroundsTranslucent((ViewGroup) child, activity);
+            }
+        }
     }
 
     public int getChromeGlassColor(Context ctx) {
@@ -742,18 +763,6 @@ public class PersonalizationManager {
         if (getBackgroundOpacity() == 0) return ContextCompat.getColor(ctx, R.color.ui_chrome);
         int alpha = isDark ? 90 : 110;
         return isDark ? Color.argb(alpha, 25, 25, 25) : Color.argb(alpha, 255, 255, 255);
-    }
-
-    private void makeChildBackgroundsTranslucent(ViewGroup parent, int glassColor) {
-        for (int i = 0; i < parent.getChildCount(); i++) {
-            View child = parent.getChildAt(i);
-            if ("personalization_bg".equals(child.getTag()) || "personalization_overlay".equals(child.getTag())
-                    || "personalization_base".equals(child.getTag())) continue;
-            applyGlassToView(child, glassColor);
-            if (child instanceof ViewGroup) {
-                makeChildBackgroundsTranslucent((ViewGroup) child, glassColor);
-            }
-        }
     }
 
     private boolean isNearBlack(int color) {
@@ -769,6 +778,10 @@ public class PersonalizationManager {
     }
 
     public void applyAccentColorRecursive(View view, int accentColor, Context ctx) {
+        if (view instanceof org.levimc.launcher.ui.animation.AnimatedBackgroundView) {
+            ((org.levimc.launcher.ui.animation.AnimatedBackgroundView) view).setAccentColor(accentColor);
+        }
+
         int defaultPrimary = ContextCompat.getColor(ctx, R.color.primary);
         int defaultSecondary = ContextCompat.getColor(ctx, R.color.secondary);
         int defaultTertiary = ContextCompat.getColor(ctx, R.color.tertiary);
@@ -778,21 +791,30 @@ public class PersonalizationManager {
             com.google.android.material.switchmaterial.SwitchMaterial sw =
                     (com.google.android.material.switchmaterial.SwitchMaterial) view;
             try {
-                applySwitchColors(sw, accentColor, ctx);
+                int[][] states = {{android.R.attr.state_checked}, {}};
+                sw.setThumbTintList(new ColorStateList(states, new int[]{accentColor, 0xFFAAAAAA}));
+                int trackChecked = Color.argb(100, Color.red(accentColor), Color.green(accentColor), Color.blue(accentColor));
+                sw.setTrackTintList(new ColorStateList(states, new int[]{trackChecked, 0xFF555555}));
             } catch (Exception ignored) {}
         }
 
         if (view instanceof Switch && !(view instanceof com.google.android.material.switchmaterial.SwitchMaterial)) {
             Switch sw = (Switch) view;
             try {
-                applySwitchColors(sw, accentColor, ctx);
+                int[][] states = {{android.R.attr.state_checked}, {}};
+                sw.setThumbTintList(new ColorStateList(states, new int[]{accentColor, 0xFFAAAAAA}));
+                int trackChecked = Color.argb(100, Color.red(accentColor), Color.green(accentColor), Color.blue(accentColor));
+                sw.setTrackTintList(new ColorStateList(states, new int[]{trackChecked, 0xFF555555}));
             } catch (Exception ignored) {}
         }
 
         if (view instanceof androidx.appcompat.widget.SwitchCompat && !(view instanceof com.google.android.material.switchmaterial.SwitchMaterial)) {
             androidx.appcompat.widget.SwitchCompat sw = (androidx.appcompat.widget.SwitchCompat) view;
             try {
-                applySwitchColors(sw, accentColor, ctx);
+                int[][] states = {{android.R.attr.state_checked}, {}};
+                sw.setThumbTintList(new ColorStateList(states, new int[]{accentColor, 0xFFAAAAAA}));
+                int trackChecked = Color.argb(100, Color.red(accentColor), Color.green(accentColor), Color.blue(accentColor));
+                sw.setTrackTintList(new ColorStateList(states, new int[]{trackChecked, 0xFF555555}));
             } catch (Exception ignored) {}
         }
 
@@ -819,28 +841,14 @@ public class PersonalizationManager {
                 if (btn.getBackgroundTintList() != null) {
                     int currentTint = btn.getBackgroundTintList().getDefaultColor();
                     if (currentTint == defaultPrimary || currentTint == defaultSecondary || currentTint == defaultTertiary) {
-                        int label = ThemePalette.onAccent(accentColor);
                         btn.setBackgroundTintList(ColorStateList.valueOf(accentColor));
-                        btn.setTextColor(label);
-                        if (btn instanceof com.google.android.material.button.MaterialButton) {
-                            ((com.google.android.material.button.MaterialButton) btn)
-                                    .setIconTint(ColorStateList.valueOf(label));
-                        }
+                        btn.setTextColor(Color.WHITE);
                     }
                 }
             } catch (Exception ignored) {}
 
             if (btn.getCurrentTextColor() == defaultPrimary || btn.getCurrentTextColor() == defaultAccentText) {
-                int fg = ThemePalette.foreground(accentColor, isDarkMode(ctx));
-                btn.setTextColor(fg);
-                if (btn instanceof com.google.android.material.button.MaterialButton) {
-                    com.google.android.material.button.MaterialButton mb =
-                            (com.google.android.material.button.MaterialButton) btn;
-                    mb.setIconTint(ColorStateList.valueOf(fg));
-                    if (mb.getStrokeColor() != null && mb.getStrokeColor().getDefaultColor() == defaultPrimary) {
-                        mb.setStrokeColor(ColorStateList.valueOf(accentColor));
-                    }
-                }
+                btn.setTextColor(accentColor);
             }
 
             Drawable bg = btn.getBackground();
@@ -862,14 +870,8 @@ public class PersonalizationManager {
             TextView tv = (TextView) view;
             int textColor = tv.getCurrentTextColor();
 
-            if (textColor == defaultPrimary) {
+            if (textColor == defaultPrimary || textColor == defaultAccentText) {
                 tv.setTextColor(accentColor);
-            } else if (textColor == defaultAccentText) {
-                // Accent text and page titles use the readable variant (Windows brand-foreground/heading).
-                boolean dark = isDarkMode(ctx);
-                float sp = tv.getTextSize() / ctx.getResources().getDisplayMetrics().scaledDensity;
-                tv.setTextColor(sp >= 20 ? ThemePalette.heading(accentColor, dark)
-                        : ThemePalette.foreground(accentColor, dark));
             }
 
             try {
@@ -900,33 +902,6 @@ public class PersonalizationManager {
         }
     }
 
-    /** Windows (HeroUI) switch: white thumb, theme-color track when on, grey track when off. */
-    private void applySwitchColors(android.widget.CompoundButton sw, int accentColor, Context ctx) {
-        int[][] states = {{android.R.attr.state_checked}, {}};
-        int off = isDarkMode(ctx) ? 0xFF52525B : 0xFFD4D4D8;
-        ColorStateList thumb = new ColorStateList(states, new int[]{0xFFFFFFFF, 0xFFFFFFFF});
-        ColorStateList track = new ColorStateList(states, new int[]{accentColor, off});
-        if (sw instanceof androidx.appcompat.widget.SwitchCompat) {
-            androidx.appcompat.widget.SwitchCompat c = (androidx.appcompat.widget.SwitchCompat) sw;
-            c.setThumbTintList(thumb);
-            c.setTrackTintList(track);
-            c.setTrackTintMode(android.graphics.PorterDuff.Mode.SRC_IN);
-        } else if (sw instanceof Switch) {
-            Switch c = (Switch) sw;
-            c.setThumbTintList(thumb);
-            c.setTrackTintList(track);
-            c.setTrackTintMode(android.graphics.PorterDuff.Mode.SRC_IN);
-        }
-    }
-
-    /** Glass pass for views inflated after the page was set up (fragments, late content). */
-    public void applyGlassToTree(View root, Activity activity) {
-        if (!hasBackgroundImage() || LauncherBackgroundController.isMinecraftBlocked()) return;
-        int glassColor = getWallpaperSurfaceColor();
-        applyGlassToView(root, glassColor);
-        if (root instanceof ViewGroup) makeChildBackgroundsTranslucent((ViewGroup) root, glassColor);
-    }
-
     public void applyAccentToView(View view, Context context) {
         int accent = getAccentColor();
         if (accent == 0) return;
@@ -938,98 +913,66 @@ public class PersonalizationManager {
     }
 
     public boolean isDarkMode(Context ctx) {
-        if (!(ctx instanceof Activity)) return isDarkActive(ctx);
         int nightModeFlags = ctx.getResources().getConfiguration().uiMode
                 & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
         return nightModeFlags == android.content.res.Configuration.UI_MODE_NIGHT_YES;
     }
 
+    public boolean hasBackgroundEffect() {
+        return hasBackgroundImage() || !"none".equals(getBackgroundAnimation());
+    }
+
     public int getEffectiveSurfaceColor() {
-        if (hasBackgroundImage()) {
-            return getWallpaperSurfaceColor();
+        if (hasBackgroundEffect()) {
+            return getGlassColor(isDarkMode(context));
         }
         return ContextCompat.getColor(context, R.color.surface);
     }
 
     public void applyGlassToView(View view) {
-        if (!hasBackgroundImage()) return;
-        applyGlassToView(view, getWallpaperSurfaceColor());
-    }
+        if (!hasBackgroundEffect()) return;
+        boolean isDark = isDarkMode(context);
+        int glassColor = getGlassColor(isDark);
+        int surfColor = ContextCompat.getColor(context, R.color.surface);
+        int bgColor = ContextCompat.getColor(context, R.color.background);
+        int surfVariantColor = ContextCompat.getColor(context, R.color.surface_variant);
 
-    private void applyGlassToView(View view, int glassColor) {
-        if (TAG_KEEP_BACKGROUND.equals(view.getTag())) return;
-        Context ctx = view.getContext();
-        if (view instanceof CardView) {
-            CardView card = (CardView) view;
-            int color = card.getCardBackgroundColor().getDefaultColor();
-            if (isSurfaceColor(color, ctx)) {
-                card.setCardBackgroundColor(glassColor);
-            }
-            return;
-        }
-
-        ColorStateList tint = view.getBackgroundTintList();
-        if (tint != null) {
-            if (isSurfaceColor(tint.getDefaultColor(), ctx)) {
-                view.setBackgroundTintList(ColorStateList.valueOf(glassColor));
-            }
-            return;
-        }
-        Drawable background = view.getBackground();
-        if (background != null) applyGlassToDrawable(background.mutate(), ctx, glassColor);
-    }
-
-    private boolean isSurfaceColor(int color, Context ctx) {
-        if (Color.alpha(color) <= 200) {
-            return color == ContextCompat.getColor(ctx, R.color.ui_card_surface);
-        }
-        return color == ContextCompat.getColor(ctx, R.color.background)
-                || color == ContextCompat.getColor(ctx, R.color.surface)
-                || color == ContextCompat.getColor(ctx, R.color.surface_variant)
-                || color == ContextCompat.getColor(ctx, R.color.ui_chrome)
-                || color == ContextCompat.getColor(ctx, R.color.ui_default)
-                || color == ContextCompat.getColor(ctx, R.color.ui_input)
-                || color == ContextCompat.getColor(ctx, R.color.ui_strip)
-                || isNearBlack(color) || isNearWhite(color);
-    }
-
-    private void applyGlassToDrawable(Drawable drawable, Context ctx, int glassColor) {
-        if (drawable instanceof ColorDrawable) {
-            ColorDrawable colorDrawable = (ColorDrawable) drawable;
-            int color = colorDrawable.getColor();
-            if (isSurfaceColor(color, ctx)) {
-                colorDrawable.setColor(color == ContextCompat.getColor(ctx, R.color.background) || isNearBlack(color)
-                        ? Color.TRANSPARENT : glassColor);
-            }
-        } else if (drawable instanceof GradientDrawable) {
-            GradientDrawable gradient = (GradientDrawable) drawable;
-            ColorStateList colors = gradient.getColor();
-            if (colors != null && isSurfaceColor(colors.getDefaultColor(), ctx)) {
-                gradient.setColor(glassColor);
-            }
-        } else if (drawable instanceof StateListDrawable) {
-            StateListDrawable states = (StateListDrawable) drawable;
-            for (int i = 0; i < states.getStateCount(); i++) {
-                Drawable state = states.getStateDrawable(i);
-                if (state != null) applyGlassToDrawable(state, ctx, glassColor);
-            }
-            states.invalidateSelf();
-        } else if (drawable instanceof InsetDrawable) {
-            Drawable inset = ((InsetDrawable) drawable).getDrawable();
-            if (inset != null) applyGlassToDrawable(inset, ctx, glassColor);
-        } else if (drawable instanceof LayerDrawable) {
-            LayerDrawable layers = (LayerDrawable) drawable;
-            for (int i = 0; i < layers.getNumberOfLayers(); i++) {
-                if (layers.getId(i) != android.R.id.mask) {
-                    applyGlassToDrawable(layers.getDrawable(i), ctx, glassColor);
+        Drawable bg = view.getBackground();
+        if (bg instanceof GradientDrawable) {
+            GradientDrawable gd = (GradientDrawable) bg;
+            try {
+                if (gd.getColor() != null) {
+                    int gdColor = gd.getColor().getDefaultColor();
+                    if (gdColor == surfColor || gdColor == bgColor || gdColor == surfVariantColor
+                            || isNearBlack(gdColor) || isNearWhite(gdColor)) {
+                        gd.setColor(glassColor);
+                    }
+                }
+            } catch (Exception ignored) {}
+        } else if (bg instanceof StateListDrawable) {
+            StateListDrawable sld = (StateListDrawable) bg;
+            for (int si = 0; si < sld.getStateCount(); si++) {
+                Drawable stateDrawable = sld.getStateDrawable(si);
+                if (stateDrawable instanceof GradientDrawable) {
+                    GradientDrawable sgd = (GradientDrawable) stateDrawable;
+                    try {
+                        if (sgd.getColor() != null) {
+                            int sgdColor = sgd.getColor().getDefaultColor();
+                            if (sgdColor == surfColor || sgdColor == bgColor || sgdColor == surfVariantColor
+                                    || isNearBlack(sgdColor) || isNearWhite(sgdColor)) {
+                                sgd.setColor(glassColor);
+                            }
+                        }
+                    } catch (Exception ignored) {}
                 }
             }
-        } else if (drawable instanceof com.google.android.material.shape.MaterialShapeDrawable) {
-            com.google.android.material.shape.MaterialShapeDrawable shape =
-                    (com.google.android.material.shape.MaterialShapeDrawable) drawable;
-            ColorStateList fill = shape.getFillColor();
-            if (fill != null && isSurfaceColor(fill.getDefaultColor(), ctx)) {
-                shape.setFillColor(ColorStateList.valueOf(glassColor));
+            sld.invalidateSelf();
+        } else if (view instanceof CardView) {
+            CardView cv = (CardView) view;
+            int cardColor = cv.getCardBackgroundColor().getDefaultColor();
+            if (cardColor == surfColor || cardColor == bgColor || cardColor == surfVariantColor
+                    || isNearBlack(cardColor) || isNearWhite(cardColor)) {
+                cv.setCardBackgroundColor(glassColor);
             }
         }
     }
@@ -1038,7 +981,61 @@ public class PersonalizationManager {
         return dp * context.getResources().getDisplayMetrics().density;
     }
 
-    public static final int[] PRESET_COLORS = ThemePalette.PRESETS;
+    public static final int[] PRESET_COLORS = {
+            0xFF26A69A, 0xFF42A5F5, 0xFF5C6BC0,
+            0xFFAB47BC, 0xFFEC407A, 0xFFEF5350,
+            0xFFFF7043, 0xFFFFA726, 0xFFFFCA28,
+            0xFF66BB6A, 0xFF26C6DA, 0xFF29B6F6,
+            0xFF7E57C2, 0xFFE91E63, 0xFFF44336
+    };
 
-    public static final int[] MORE_COLORS = ThemePalette.MORE;
+    public static final int[] MORE_COLORS = {
+            0xFFFF9800, 0xFFF57C00, 0xFFE65100,
+            0xFFFF5722, 0xFFBF360C, 0xFFD32F2F,
+            0xFFC62828, 0xFFAD1457, 0xFF880E4F,
+            0xFFE91E63, 0xFFF06292, 0xFFCE93D8,
+            0xFF9C27B0, 0xFF7B1FA2, 0xFF4A148C,
+            0xFF5C6BC0, 0xFF3F51B5, 0xFF283593,
+            0xFF1A237E, 0xFF1565C0, 0xFF0D47A1,
+            0xFF0277BD, 0xFF00838F, 0xFF006064,
+            0xFF00796B, 0xFF00695C, 0xFF004D40,
+            0xFF2E7D32, 0xFF1B5E20, 0xFF33691E,
+            0xFF827717, 0xFF9E9E9E, 0xFF757575,
+            0xFF616161, 0xFF455A64, 0xFF37474F,
+            0xFF4AE0A0, 0xFFCDDC39, 0xFF8BC34A
+    };
+
+    public static void applyAccentToLogo(ImageView view, int accent) {
+        if (view == null || accent == 0) return;
+        Drawable drawable = ContextCompat.getDrawable(view.getContext(), R.drawable.ic_leaf_logo_mono);
+        if (!(drawable instanceof BitmapDrawable)) return;
+        view.setImageBitmap(tintWithAccent(((BitmapDrawable) drawable).getBitmap(), accent));
+    }
+
+    // Maps each pixel's luminance onto the accent color so the logo keeps its
+    // shading while following the theme.
+    public static Bitmap tintWithAccent(Bitmap source, int accent) {
+        int width = source.getWidth();
+        int height = source.getHeight();
+        int[] pixels = new int[width * height];
+        source.getPixels(pixels, 0, width, 0, 0, width, height);
+        int ar = Color.red(accent);
+        int ag = Color.green(accent);
+        int ab = Color.blue(accent);
+        for (int i = 0; i < pixels.length; i++) {
+            int pixel = pixels[i];
+            int alpha = Color.alpha(pixel);
+            if (alpha == 0) continue;
+            float luminance = (0.299f * Color.red(pixel)
+                    + 0.587f * Color.green(pixel)
+                    + 0.114f * Color.blue(pixel)) / 255f;
+            pixels[i] = Color.argb(alpha,
+                    (int) (ar * luminance),
+                    (int) (ag * luminance),
+                    (int) (ab * luminance));
+        }
+        Bitmap tinted = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        tinted.setPixels(pixels, 0, width, 0, 0, width, height);
+        return tinted;
+    }
 }

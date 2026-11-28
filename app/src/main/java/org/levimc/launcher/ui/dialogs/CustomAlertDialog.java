@@ -10,8 +10,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -30,6 +32,8 @@ public class CustomAlertDialog extends Dialog {
     private int mTitleColor;
     private int mIconResource;
     private boolean mDismissing;
+    private boolean mShowCloseButton;
+    private boolean mOuterScrollbarEnabled = true;
     private Runnable mDismissAnimationEndListener;
 
     public CustomAlertDialog(Context context) { super(context); }
@@ -41,8 +45,10 @@ public class CustomAlertDialog extends Dialog {
     public CustomAlertDialog setItems(String[] items, DialogInterface.OnClickListener listener) { mItems = items; mItemClickListener = listener; return this; }
     public CustomAlertDialog setCustomView(View view) { mCustomView = view; return this; }
     public CustomAlertDialog setBlurBackground(boolean blur) { mBlurBackground = blur; return this; }
+    public CustomAlertDialog setOuterScrollbarEnabled(boolean enabled) { mOuterScrollbarEnabled = enabled; return this; }
     public CustomAlertDialog setTitleColor(int color) { mTitleColor = color; return this; }
     public CustomAlertDialog setIconResource(int icon) { mIconResource = icon; return this; }
+    public CustomAlertDialog setShowCloseButton(boolean show) { mShowCloseButton = show; return this; }
     public CustomAlertDialog setUseBorderedBackground(boolean bordered) { return this; }
     public CustomAlertDialog setOnDismissAnimationEndListener(Runnable listener) { mDismissAnimationEndListener = listener; return this; }
 
@@ -53,7 +59,11 @@ public class CustomAlertDialog extends Dialog {
         setCanceledOnTouchOutside(false);
         TextView title = findViewById(R.id.tv_title);
         title.setText(mTitle == null ? "" : mTitle);
-        findViewById(R.id.dialog_header).setVisibility(mTitle == null || mTitle.isEmpty() ? View.GONE : View.VISIBLE);
+        boolean hasTitle = mTitle != null && !mTitle.isEmpty();
+        findViewById(R.id.dialog_header).setVisibility(hasTitle || mShowCloseButton ? View.VISIBLE : View.GONE);
+        ImageButton close = findViewById(R.id.btn_close);
+        close.setVisibility(mShowCloseButton ? View.VISIBLE : View.GONE);
+        if (mShowCloseButton) close.setOnClickListener(view -> dismiss());
         ImageView icon = findViewById(R.id.dialog_header_icon);
         if (mIconResource != 0) {
             icon.setImageResource(mIconResource);
@@ -83,6 +93,8 @@ public class CustomAlertDialog extends Dialog {
                 dismiss();
             }));
         }
+        ScrollView outerScroll = findViewById(R.id.message_scroll_view);
+        outerScroll.setVerticalScrollBarEnabled(mOuterScrollbarEnabled);
         mPositiveButton = findViewById(R.id.btn_positive);
         Button negative = findViewById(R.id.btn_negative);
         Button neutral = findViewById(R.id.btn_neutral);

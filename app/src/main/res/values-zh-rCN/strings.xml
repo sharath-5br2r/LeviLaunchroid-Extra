@@ -1,22 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
 <!-- NOTE: Keep this file aligned with the English default (values/strings.xml):
      same resource keys and order, comments, sections, XML structure, and formatting
      (including indentation, spaces, and blank lines).
 
      Translations must remain grammatically and linguistically correct for the target
      language. Locale-specific plural forms may differ when required by the language.
-     Do not change placeholders or resource attributes. -->
-
-<resources>
+     Do not change placeholders or resource attributes. --><resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncher</string>
-    <string name="minecraft">Minecraft</string>
     <string name="launch">启动</string>
-    <string name="beta_badge">测试版</string>
-    <string name="debug_badge">调试</string>
+    <string name="beta_badge">Beta</string>
+    <string name="debug_badge">Debug</string>
     <string name="cursor">光标</string>
     <string name="bedrock_edition">基岩版</string>
     <string name="current_instance">当前实例</string>
-
     <!-- Mods -->
     <string name="mods_title">模组 (%d)</string>
     <string name="mods_section_title">模组</string>
@@ -27,12 +23,10 @@
     <string name="mod_load_order">加载顺序：%d</string>
     <string name="drag_to_reorder">拖动以重新排序</string>
     <string name="mod_reordered">模组顺序已更新</string>
-
     <!-- About -->
     <string name="about_title">☕ 关于</string>
     <string name="copyright">©2024–2026 LeviMC. 保留所有权利</string>
     <string name="font_license">本软件使用 Misans 字体</string>
-    <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLauncher-Android</string>
     <string name="quick_actions_title">快捷操作</string>
     <string name="content_mgmt_section_title">内容管理</string>
     <string name="misc_section_title">其他</string>
@@ -41,14 +35,12 @@
     <string name="import_apk_subtitle">从 APK 或 APKS 文件安装 Minecraft</string>
     <string name="ms_add_account">添加账号</string>
     <string name="ms_add_account_subtitle">使用 Microsoft 登录</string>
-
     <!-- Dialogs -->
     <string name="content_detected_title">检测到内容导入</string>
     <string name="content_detected_message">是否立即启动游戏？\n\n文件：%s</string>
     <string name="launch_now">立即启动</string>
     <string name="launch_later">稍后启动</string>
     <string name="loading">加载中…</string>
-
     <string name="import_confirmation_title">导入模组</string>
     <string name="import_confirmation_message">确定要导入所选的 %d 个模组文件吗？</string>
     <string name="import_so_plugin_title">导入 SO 插件</string>
@@ -62,42 +54,30 @@
     <string name="skip">跳过</string>
     <string name="confirm">确认</string>
     <string name="retry">重试</string>
-
     <string name="installed_packages">已安装包</string>
     <string name="local_custom">本地自定义</string>
-
     <!-- Permissions -->
     <string name="grant_permission">授予权限</string>
     <string name="cancel">取消</string>
-
     <!-- Feedback -->
     <string name="files_processed">成功处理 %d 个模组文件</string>
     <string name="user_cancelled">用户取消导入</string>
-
-
     <string name="exit">退出</string>
-
     <string name="overlay_permission_message">请授予悬浮窗权限</string>
     <string name="overlay_permission_denied_message">请授予悬浮窗权限，否则无法显示日志窗口。</string>
     <string name="overlay_permission_not_granted">未授予悬浮窗权限</string>
-
     <string name="import_apk">导入APK</string>
     <string name="install">安装</string>
     <string name="version_name">版本信息</string>
     <string name="name_invalid">不符合命名规则或已存在！</string>
     <string name="install_done">安装完成，版本：%1$s</string>
-
     <string name="illegal_apk_title">非法APK</string>
     <string name="not_mc_apk">不是Minecraft APK</string>
     <string name="not_apk_or_apks">请选择 APK 或 APKS 文件</string>
-
     <string name="not_found_version">未发现版本</string>
-
     <string name="installing_title">正在安装中…</string>
     <string name="installing_message">请稍候，正在安装MC中</string>
-
     <string name="enable_debug_log">启用Debug Log</string>
-
     <string name="settings_title">设置</string>
     <string name="settings_desc">您的启动器设置</string>
     <string name="settings_subtitle">配置常用启动器选项</string>
@@ -112,11 +92,8 @@
     <string name="settings_personalize_wallpaper">壁纸</string>
     <string name="settings_current_version">当前版本</string>
     <string name="settings_theme_desc">选择应用主题</string>
-
-
     <string name="unknown_sources_permission_title">安装权限</string>
     <string name="unknown_sources_permission_message">请授予安装未知来源应用的权限，否则无法完成应用更新/安装。点击“授权”前往系统设置开启后返回本应用继续操作。</string>
-
     <string name="check_update">检查更新</string>
     <string name="version_prefix">版本号：</string>
     <string name="unknown_error">未知错误</string>
@@ -128,7 +105,6 @@
     <string name="preloader_sigs_update_success">运行时数据已更新</string>
     <string name="preloader_sigs_update_failed">运行时数据更新失败：%1$s</string>
     <string name="preloader_sigs_no_remote_url">未配置运行时数据更新地址</string>
-
     <string name="dialog_title_no_version">未选择版本</string>
     <string name="dialog_message_no_version">请在启动前选择游戏版本。</string>
     <string name="dialog_title_version_isolation">需要版本隔离</string>
@@ -144,19 +120,10 @@
     <string name="dialog_positive_ok">确定</string>
     <string name="delete_account_title">删除账户</string>
     <string name="delete_account_confirm">确定要删除此账户吗？</string>
-
-
-    <string name="new_version_found">发现新版本：%1$s</string>
-    <string name="update_question">是否下载并安装最新版本？</string>
-    <string name="download_update">下载更新</string>
-    <string name="ignore_this_version">忽略此版本</string>
-    <string name="update_progress">下载进度: %1$d%%</string>
     <string name="update_failed">下载失败: %1$s</string>
     <string name="install_failed">无法安装更新: %1$s</string>
     <string name="already_latest_version">已是最新版本 (%1$s)</string>
-    <string name="version_ignored">此版本已被忽略</string>
     <string name="downloading_update">正在下载更新…</string>
-
     <string name="repair_libs_in_progress">修复游戏库文件中…</string>
     <string name="repair_completed">修复完成</string>
     <string name="repair_libs_success_message">游戏库文件已成功修复，现在可以启动游戏</string>
@@ -177,14 +144,12 @@
     <string name="theme_follow_system">跟随系统</string>
     <string name="theme_light">强制白天</string>
     <string name="theme_dark">强制夜间</string>
-
     <string name="error_no_browser">无法打开浏览器</string>
     <!-- License & Security -->
-    <string name="eula_title">LeviLauncher 用户协议</string>
-    <string name="eula_message"><b>欢迎使用 LeviLauncher</b>\n\n使用本软件即表示您同意：\n\n• 此为<b>非官方</b> Minecraft 启动器\n• 您需拥有<b>合法授权</b>的 Minecraft 副本\n• 禁止任何形式的盗版或作弊行为\n• 模组/资源包使用风险自负\n• 与 Mojang/Microsoft 无关联\n\n继续使用视为接受条款</string>
+    <string name="eula_title">LeviLauncher Modder 用户协议</string>
+    <string name="eula_message"><b>欢迎使用 LeviLauncher Modder</b>\n\n使用本软件即表示您同意：\n\n• 此为<b>非官方</b> Minecraft 启动器\n• 您需拥有<b>合法授权</b>的 Minecraft 副本\n• 禁止任何形式的盗版或作弊行为\n• 模组/资源包使用风险自负\n• 与 Mojang/Microsoft 无关联\n\n继续使用视为接受条款</string>
     <string name="eula_agree">接受</string>
     <string name="eula_exit">拒绝</string>
-
     <string name="allow_unknown_sources">请允许安装未知来源应用再操作</string>
     <!-- Version Management -->
     <string name="dialog_title_delete_version">删除版本</string>
@@ -202,10 +167,8 @@
     <string name="invalid_mcmod_package_message">.mcmod 的内容就是 mods/&lt;name&gt;/ 目录：根目录须有 manifest.json，其 \"name\" 即目录名，\"type\" 为 \"preload-native\"，\"entry\" 指向包内的 .so 文件。</string>
     <string name="mod_import_refused_by_packages">无法导入到 mods/%1$s：%2$s。请改用包管理器更新或移除它。</string>
     <string name="error_versions">错误版本</string>
-
     <string name="dialog_title_delete_mod">删除 Mod</string>
     <string name="dialog_message_delete_mod">确定要删除该 Mod 吗？</string>
-
     <string name="version_isolation">版本隔离</string>
     <string name="launch_vertically">竖屏启动</string>
     <string name="launch_vertically_desc">强制游戏以竖屏模式启动</string>
@@ -238,7 +201,7 @@
     <string name="instance_delete_confirm_title">删除实例</string>
     <string name="instance_delete_confirm_msg">确定要删除此实例吗？包括世界在内的所有数据都将被永久移除。</string>
     <string name="instance_backup_title">备份实例</string>
-    <string name="instance_backup_desc">将此实例完整备份到 Download/LeviLauncher/Backups。</string>
+    <string name="instance_backup_desc">将此实例完整备份到 Download/LeviLauncher Modder/Backups。</string>
     <string name="instance_backup_button">备份实例</string>
     <string name="instance_backup_confirm_message">现在创建此实例的完整备份吗？如果 Minecraft 正在运行，建议先退出游戏，避免备份过程中数据变化。</string>
     <string name="instance_backup_in_progress">正在备份实例…</string>
@@ -266,7 +229,6 @@
     <string name="instance_restore_success_message">已恢复：%1$s</string>
     <string name="instance_restore_failed_title">恢复失败</string>
     <string name="instance_restore_failed_message">无法恢复备份：\n%1$s</string>
-
     <!-- Language Setting -->
     <!-- Keep English at the top (default language). -->
     <!-- Sort all other languages alphabetically by their display name. -->
@@ -282,7 +244,6 @@
     <string name="spanish">Español (Spanish)</string>
     <string name="turkish">Türkçe (Turkish)</string>
     <string name="vietnamese">Tiếng Việt (Vietnamese)</string>
-
     <!-- Version Rename -->
     <string name="rename_version_title">重命名版本</string>
     <string name="rename_version_message">为此版本输入一个新名称：</string>
@@ -291,7 +252,6 @@
     <string name="rename_success">版本已成功重命名</string>
     <string name="rename_failed">重命名失败：%1$s</string>
     <string name="cannot_rename_installed">无法重命名已安装的版本</string>
-
     <!-- Content Management -->
     <string name="content_management">内容管理</string>
     <string name="worlds_title">世界</string>
@@ -323,7 +283,6 @@
     <string name="import_success">导入成功</string>
     <string name="import_failed">导入失败</string>
     <string name="import_addon_success">已导入附加包：%1$d 个资源包，%2$d 个行为包</string>
-
     <!-- World Management -->
     <string name="world_size">大小：%s</string>
     <string name="world_last_played">上次游玩：%s</string>
@@ -335,7 +294,6 @@
     <string name="backup">备份</string>
     <string name="delete">删除</string>
     <string name="delete_pack">删除</string>
-
     <!-- Resource Pack Management -->
     <string name="import_resource_pack">导入资源包</string>
     <string name="import_behavior_pack">导入行为包</string>
@@ -343,7 +301,6 @@
     <string name="delete_resource_pack">删除资源包</string>
     <string name="delete_skin_pack">删除皮肤包</string>
     <string name="delete_behavior_pack">删除行为包</string>
-
     <!-- Content Operations -->
     <string name="confirm_delete_world">您确定要删除这个世界吗？此操作无法撤销。</string>
     <string name="confirm_delete_resource_pack">您确定要删除这个资源包吗？此操作无法撤销。</string>
@@ -358,7 +315,6 @@
     <string name="adding_server">正在添加服务器…</string>
     <string name="deleting_screenshot">正在删除截图…</string>
     <string name="deleting_server">正在删除服务器…</string>
-
     <!-- World Editor -->
     <string name="edit_world">编辑世界</string>
     <string name="edit">编辑</string>
@@ -374,7 +330,6 @@
     <string name="unsaved_changes">未保存的更改</string>
     <string name="discard_changes_message">您有未保存的更改。要放弃这些更改吗？</string>
     <string name="discard">放弃</string>
-
     <!-- Custom Flat World -->
     <string name="custom_flat_world">自定义超平坦世界</string>
     <string name="world_name">世界名称</string>
@@ -402,17 +357,12 @@
         <item quantity="one">%1$d 层 • 底部 → 顶部</item>
         <item quantity="other">%1$d 层 • 底部 → 顶部</item>
     </plurals>
-
     <!-- Play Store Validation -->
-    <string name="minecraft_playstore_required_title">需要 Play 商店版本</string>
-    <string name="minecraft_playstore_required_message">此启动器仅适用于从 Google Play 商店下载的官方 Minecraft。请安装 Play 商店版本后再继续。</string>
-    <string name="buy_minecraft">获取 Minecraft</string>
     <string name="minecraft_not_installed_title">未安装 Minecraft</string>
-    <string name="minecraft_not_installed_message">您的设备上似乎没有安装 Minecraft。请先从 Google Play 商店安装以使用此启动器。</string>
+    <string name="minecraft_not_installed_message">您的设备上似乎没有安装 Minecraft。请从 Google Play 商店或其他您信任的来源安装以使用此启动器。</string>
     <string name="install_minecraft">安装 Minecraft</string>
     <string name="genuine_badge_label">未通过正版验证</string>
     <string name="invalid_license_detected_toast">非正版MC，请确保设备上MC来自于谷歌商店</string>
-
     <string name="full_mods_title">模组 </string>
     <string name="total_mods">模组总数：</string>
     <string name="enabled_mods">已启用：</string>
@@ -445,15 +395,14 @@
     <string name="external_mods_open_link">打开链接</string>
     <string name="external_mods_external_dialog_title">外部下载</string>
     <string name="external_mods_ad_dialog_title">广告支持的下载</string>
-    <string name="external_mods_external_dialog_message">%1$s 使用 LeviLauncher 之外的下载页面。\n\n1. 点击“打开链接”并下载 .levipack 或 .so 文件。\n2. 返回 LeviLauncher 并打开“模组”。\n3. 点击“扫描”。\n4. 点击要导入的模组旁边的“添加”。\n\n扫描仅检查主下载文件夹。如果浏览器将文件保存到了其他位置，请将文件移动到该文件夹。</string>
-    <string name="external_mods_ad_dialog_message">%1$s 使用由其开发者选择的广告支持下载页面。LeviLauncher 不控制该页面或其中的广告。\n\n1. 点击“打开链接”并下载 .levipack 或 .so 文件。\n2. 返回 LeviLauncher 并打开“模组”。\n3. 点击“扫描”。\n4. 点击要导入的模组旁边的“添加”。\n\n扫描仅检查主下载文件夹。只下载模组文件；不要安装无关应用，也不要允许通知。</string>
+    <string name="external_mods_external_dialog_message">%1$s 使用 LeviLauncher Modder 之外的下载页面。\n\n1. 点击“打开链接”并下载 .levipack 或 .so 文件。\n2. 返回 LeviLauncher Modder 并打开“模组”。\n3. 点击“扫描”。\n4. 点击要导入的模组旁边的“添加”。\n\n扫描仅检查主下载文件夹。如果浏览器将文件保存到了其他位置，请将文件移动到该文件夹。</string>
+    <string name="external_mods_ad_dialog_message">%1$s 使用由其开发者选择的广告支持下载页面。LeviLauncher Modder 不控制该页面或其中的广告。\n\n1. 点击“打开链接”并下载 .levipack 或 .so 文件。\n2. 返回 LeviLauncher Modder 并打开“模组”。\n3. 点击“扫描”。\n4. 点击要导入的模组旁边的“添加”。\n\n扫描仅检查主下载文件夹。只下载模组文件；不要安装无关应用，也不要允许通知。</string>
     <string name="external_mods_by_author">作者：%1$s</string>
     <string name="external_mods_version">模组 %1$s</string>
     <string name="external_mods_minecraft_versions">Minecraft %1$s</string>
     <string name="external_mods_update">更新</string>
     <string name="external_mods_installed_button">已安装</string>
     <string name="external_mods_incompatible">不兼容</string>
-
     <!-- Mod Detail -->
     <string name="mod_detail_title">模组详情</string>
     <string name="delete_mod">删除模组</string>
@@ -463,7 +412,7 @@
     <string name="mod_filename_format">文件：%s</string>
     <string name="mod_enable_status">启用状态</string>
     <string name="mod_icon_content_description">模组图标</string>
-    <string name="mod_author_byline">作者：%s</string>
+    <string name="mod_author_byline">by %s</string>
     <string name="mod_version_chip">版本 %s</string>
     <string name="mod_metadata_title">信息</string>
     <string name="mod_actions_title">操作</string>
@@ -513,11 +462,9 @@
         <item quantity="one">%d 项</item>
         <item quantity="other">%d 项</item>
     </plurals>
-
     <!-- Game Version Select Dialog -->
     <string name="game_version_select_title">选择游戏版本</string>
     <string name="back">返回</string>
-
     <!-- Splash -->
     <string name="splash_logo_desc">叶子标志</string>
     <string name="minecraft_loading_title">正在启动 Minecraft</string>
@@ -531,7 +478,6 @@
     <string name="launcher_restart_title">返回启动器</string>
     <string name="launcher_restart_subtitle">请稍等，马上回到主页面</string>
     <string name="launcher_restart_status">马上就好…</string>
-
     <!-- Accounts & Microsoft Login -->
     <string name="accounts_title">账号</string>
     <string name="microsoft_accounts">Microsoft 账号</string>
@@ -541,7 +487,6 @@
     <string name="sign_in">登录</string>
     <string name="sign_out">退出登录</string>
     <string name="accounts_active_privilege">已登录</string>
-
     <string name="ms_login_title">Microsoft 登录</string>
     <string name="ms_login_header_subtitle">安全登录 Minecraft</string>
     <string name="ms_login_starting">开始 Microsoft 登录…</string>
@@ -559,9 +504,9 @@
     <string name="ms_device_code_login_desc">打开一个已自动填入设备代码的私密浏览器会话。</string>
     <string name="ms_webview_login">打开内嵌登录</string>
     <string name="ms_webview_option_title">内嵌 WebView</string>
-    <string name="ms_webview_login_desc">无需离开 LeviLauncher 即可登录。当浏览器流程不可用时使用此方式。</string>
+    <string name="ms_webview_login_desc">无需离开 LeviLauncher Modder 即可登录。当浏览器流程不可用时使用此方式。</string>
     <string name="ms_device_code_title">使用设备代码登录</string>
-    <string name="ms_device_code_instructions">打开 Microsoft 设备登录页面，输入此代码，然后批准访问。LeviLauncher 会自动完成后续操作。</string>
+    <string name="ms_device_code_instructions">打开 Microsoft 设备登录页面，输入此代码，然后批准访问。LeviLauncher Modder 会自动完成后续操作。</string>
     <string name="ms_device_code_label">Microsoft 设备代码</string>
     <string name="ms_device_code_requesting">正在请求安全代码…</string>
     <string name="ms_device_code_waiting_code">--------</string>
@@ -575,29 +520,26 @@
     <string name="ms_device_code_copied">代码已复制</string>
     <string name="ms_device_code_open_browser">打开 Microsoft 登录</string>
     <string name="ms_device_code_step_title">在浏览器中完成登录</string>
-    <string name="ms_device_code_browser_note">LeviLauncher 会在私密会话中打开默认浏览器，自动填写代码，并请求一次新的 Microsoft 登录。</string>
+    <string name="ms_device_code_browser_note">LeviLauncher Modder 会在私密会话中打开默认浏览器，自动填写代码，并请求一次新的 Microsoft 登录。</string>
     <string name="ms_choose_other_method">其他方式</string>
     <string name="ms_no_browser">此设备上没有可用的浏览器。</string>
     <string name="ms_default_browser_no_private_mode">默认浏览器不支持私密登录。请更新浏览器或使用 WebView 登录。</string>
     <string name="ms_login_ssl_failed">无法验证安全的 Microsoft 登录页面。</string>
     <string name="ms_login_state_failed">无法验证 Microsoft 登录响应。请重新开始登录。</string>
     <string name="ms_login_missing_code">Microsoft 未返回登录代码。请重新开始登录或使用设备代码登录。</string>
-
     <string name="ms_set_active">设为当前</string>
     <string name="ms_delete">删除</string>
     <string name="ms_active_badge">当前</string>
     <string name="ms_account_subtitle_format">用户ID：%1$s • 更新：%2$s</string>
     <string name="xbox_avatar">Xbox头像</string>
-    <string name="launcher_managed_mc_login">使用 LeviLauncher 登录 Minecraft</string>
+    <string name="launcher_managed_mc_login">使用 LeviLauncher Modder 登录 Minecraft</string>
     <string name="dialog_title_login_required">需要登录</string>
     <string name="dialog_message_login_required">已开启使用启动器登录，但当前未登录。请前往账号管理登录后再启动。</string>
     <string name="go_to_accounts">账号管理</string>
     <string name="disable_launcher_login_and_continue">关闭</string>
-
     <string name="ms_feature_disabled_title">功能已禁用</string>
-    <string name="ms_feature_disabled_desc">请在设置中启用“使用 LeviLauncher 登录 Minecraft”，以管理 Microsoft 账户。</string>
+    <string name="ms_feature_disabled_desc">请在设置中启用“使用 LeviLauncher Modder 登录 Minecraft”，以管理 Microsoft 账户。</string>
     <string name="ms_activated">已激活</string>
-
     <!-- Popup labels -->
     <string name="label_current_account">当前账号</string>
     <string name="label_other_accounts">其他账号</string>
@@ -620,12 +562,12 @@
     <string name="dialog_message_exit_app">确定要退出应用吗？</string>
     <string name="dialog_positive_exit">退出</string>
     <string name="show_logcat_overlay">显示日志悬浮窗</string>
-
-
-
-
-
-
+    <string name="foreground_service">前台服务</string>
+    <string name="foreground_service_desc">切换应用时阻止 Bedrock 暂停当前会话，并保持进程、CPU 和 Wi-Fi 活跃，从而让 Minecraft 继续运行。</string>
+    <string name="foreground_service_warning">注意：可能会让手机更快发热并增加电池消耗。</string>
+    <string name="foreground_service_channel">Minecraft 后台保护</string>
+    <string name="foreground_service_notification_title">正在保持 Minecraft 活跃</string>
+    <string name="foreground_service_notification_text">Minecraft 后台模式已启用。当前会话会持续保持 CPU 和网络访问可用。</string>
     <string name="logcat_live">Logcat：<b>实时</b></string>
     <string name="logcat_paused">Logcat：已暂停</string>
     <!-- Logcat Overlay i18n -->
@@ -639,7 +581,6 @@
     <string name="logcat_close">关闭</string>
     <string name="logcat_corner_bottom_left">调整大小：左下角</string>
     <string name="logcat_corner_bottom_right">调整大小：右下角</string>
-
     <!-- Inbuilt Mods -->
     <string name="inbuilt_mods">内置模组</string>
     <string name="inbuilt_mods_title">🔧 内置模组</string>
@@ -649,7 +590,6 @@
     <string name="inbuilt_mod_removed">%s 已从模组移除</string>
     <string name="add">添加</string>
     <string name="remove">移除</string>
-    
     <!-- Inbuilt Mods -->
     <string name="inbuilt_mod_quick_drop">快速丢弃</string>
     <string name="inbuilt_mod_quick_drop_desc">快速丢弃物品</string>
@@ -696,7 +636,6 @@
     <string name="overlay_button_lock">锁定位置</string>
     <string name="overlay_button_lock_desc">防止拖动和误触</string>
     <string name="settings">设置</string>
-
     <!-- Extract Structures -->
     <string name="extract_structures">提取结构</string>
     <string name="no_structures_found">在此世界中未发现任何结构</string>
@@ -710,7 +649,6 @@
     <string name="extract">提取</string>
     <string name="structures_found_title">发现结构</string>
     <string name="structures_found_count">在此世界中发现 %d 个结构</string>
-
     <!-- Mod Menu -->
     <string name="mod_menu">模组菜单</string>
     <string name="mod_menu_modules">模块</string>
@@ -782,7 +720,6 @@
     <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">拖动以移动面板</string>
     <string name="hud_editor_drag_description">HUD 编辑器。拖动此区域可移动面板。</string>
-
     <!-- Options Editor -->
     <string name="edit_options">编辑选项</string>
     <string name="options_file_not_found">未找到选项文件</string>
@@ -791,7 +728,6 @@
     <string name="no_matching_options">未找到匹配的选项</string>
     <string name="error_loading_options">加载选项时出错</string>
     <string name="options_saved">选项保存成功</string>
-
     <!-- Quick Launch -->
     <string name="quick_launch_title">快速启动</string>
     <string name="quick_launch_subtitle">使用 URI 协议执行特定操作并启动 Minecraft</string>
@@ -819,7 +755,6 @@
     <string name="quick_launch_command_desc">在游戏内执行斜杠命令</string>
     <string name="quick_launch_custom_uri">自定义 URI</string>
     <string name="quick_launch_custom_uri_desc">输入自定义 minecraft:// URI</string>
-
     <!-- Quick Launch Dialogs -->
     <string name="server_ip_hint">服务器 IP 地址</string>
     <string name="server_port_hint">端口 (默认: 19132)</string>
@@ -831,7 +766,6 @@
     <string name="uri_hint">minecraft://…</string>
     <string name="custom_uri_hint">输入完整的 minecraft:// URI。例如：\nminecraft://openStore\nminecraft://?showStoreOffer=UUID</string>
     <string name="select_tab">选择选项卡：</string>
-
     <!-- Quick Launch Validation -->
     <string name="server_ip_required">必须填写服务器 IP</string>
     <string name="server_details_required">必须填写服务器名称和 IP</string>
@@ -840,17 +774,14 @@
     <string name="world_name_required">必须填写世界名称</string>
     <string name="command_required">必须填写命令</string>
     <string name="invalid_minecraft_uri">无效的 minecraft:// URI</string>
-
     <!-- Quick Launch Actions -->
     <string name="connect">连接</string>
     <string name="join">加入</string>
     <string name="load">加载</string>
     <string name="execute">执行</string>
-
     <!-- Quick Actions Menu -->
     <string name="quick_launch">快速启动</string>
     <string name="quick_launch_menu_subtitle">通过 URI 操作启动</string>
-
     <!-- CurseForge -->
     <string name="curseforge_title">CurseForge</string>
     <string name="curseforge_subtitle">浏览并下载内容</string>
@@ -860,7 +791,6 @@
     <string name="curseforge_importing">导入中…</string>
     <string name="curseforge_download_failed">下载失败</string>
     <string name="curseforge_available_files">可用文件</string>
-
     <!-- Navigation Bar -->
     <string name="nav_launch">启动</string>
     <string name="nav_download">下载</string>
@@ -868,7 +798,6 @@
     <string name="nav_instances">实例列表</string>
     <string name="nav_about">关于</string>
     <string name="nav_settings">设置</string>
-
     <string name="search_instances_hint">搜索…</string>
     <string name="instances_label">实例</string>
     <string name="select_instance_title">选择实例</string>
@@ -878,27 +807,25 @@
     <string name="tag_installed">已安装</string>
     <string name="tag_custom">自定义</string>
     <string name="vanilla_prefix">原版 %s</string>
-
     <string name="about_page_title">关于</string>
-    <string name="about_subtitle">LeviLauncher — 现代 Minecraft 基岩版启动器</string>
+    <string name="about_subtitle">LeviLauncher Modder — 现代 Minecraft 基岩版启动器</string>
     <string name="about_authors_title">👥 作者与维护者</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">作者</string>
-    <string name="about_author_role">LeviLauncher 作者</string>
+    <string name="about_author_role">LeviLauncher Modder 作者</string>
     <string name="about_afdian">爱发电</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">源代码与开源</string>
-    <string name="about_github_repo">GitHub · LeviLauncher</string>
-    <string name="about_github_org">LiteLDev</string>
+    <string name="about_github_repo">GitHub · LeviLauncher Modder</string>
+    <string name="about_github_org">sang765</string>
     <string name="about_license_note">许可证详情请参阅仓库中的 LICENSE。</string>
     <string name="about_contribute_title">参与贡献</string>
-    <string name="about_contribute_desc">欢迎通过 Issues 或 Pull Requests 改进 LeviLauncher。</string>
-    <string name="about_issues">反馈问题</string>
-    <string name="about_star_fork">加星 / 复刻</string>
-
+    <string name="about_contribute_desc">欢迎通过 Issues 或 Pull Requests 改进 LeviLauncher Modder。</string>
+    <string name="about_issues">Issue</string>
+    <string name="about_star_fork">Star / Fork</string>
     <string-array name="launcher_tips">
         <item>在设置中可以调整主题、颜色、背景和其他外观选项，让启动器更符合你的使用习惯。</item>
-        <item>LeviLauncher 是开源项目。你可以通过 GitHub Issues 反馈启动器问题或提出改进建议。</item>
+        <item>LeviLauncher Modder 是开源项目。你可以通过 GitHub Issues 反馈启动器问题或提出改进建议。</item>
         <item>使用版本下拉菜单可以快速切换当前实例。</item>
         <item>真的有人会读这些提示吗？</item>
         <item>你可以拖动模组来调整加载优先级。</item>
@@ -908,12 +835,6 @@
         <item>在启动器中管理多个 Xbox 账号，并在它们之间无缝切换。</item>
         <item>CurseForge 可以让你直接浏览并下载社区内容。</item>
         <item>导入模组以扩展或增强 Minecraft 功能和性能。</item>
-        <item>动态 GIF 也可以用作启动器壁纸。</item>
-        <item>可以在实例设置中更改实例图标。</item>
-        <item>在模组菜单中为模块加星，就能在收藏中快速找到它。</item>
-        <item>拖动模组菜单的标题可移动菜单，拖动右下角可调整大小。</item>
-        <item>在外部模组页面使用“仅显示兼容”，即可按当前 Minecraft 版本筛选。</item>
-        <item>编辑世界的 NBT 数据前，请先备份世界。</item>
     </string-array>
     <!-- Personalization -->
     <string name="theme_color_title">主题颜色</string>
@@ -930,10 +851,8 @@
     <string name="bg_image_brightness_value">%1$d%%</string>
     <string name="select_image">选择图片</string>
     <string name="clear">清除</string>
-
     <string name="unsupported_version_title">不支持的版本</string>
     <string name="unsupported_version_msg">此启动器不支持早于 1.21.80 的 Minecraft 版本。</string>
-
     <!-- Generic UI strings added during localization cleanup -->
     <string name="close">关闭</string>
     <string name="previous">上一步</string>
@@ -984,7 +903,6 @@
     <string name="custom_color_hint">#RRGGBB 或 R,G,B</string>
     <string name="screenshot_name_placeholder">截图名称</string>
     <string name="screenshot_date_placeholder">日期：2024-01-01 12:00:00</string>
-
     <!-- More Buttons editor -->
     <string name="more_buttons_intro">创建 Minecraft 风格的屏幕按钮，每个按钮仅映射到一个键盘按键。按钮不会执行宏、按键序列、自动重复或自动点击。</string>
     <string name="more_buttons_add_button">添加按钮</string>
@@ -1042,8 +960,6 @@
     <string name="more_buttons_save_failed">无法保存此按钮。</string>
     <string name="more_buttons_no_svg_selected">未选择 SVG</string>
     <string name="more_buttons_default_name">按钮</string>
-
-
     <!-- Hotbar Slot -->
     <string name="inbuilt_mod_hotbar_slot">快捷栏槽位</string>
     <string name="inbuilt_mod_hotbar_slot_desc">添加独立的 1–9 按钮，用于选择快捷栏槽位</string>
@@ -1086,10 +1002,10 @@
     <string name="mod_config_hotbar_slot_opacity">快捷栏槽位 %1$d 不透明度</string>
     <!-- Changelog & News -->
     <string name="changelog_title">新增内容</string>
-    <string name="changelog_version">LeviLauncher %1$s</string>
+    <string name="changelog_version">LeviLauncher Modder %1$s</string>
     <string name="changelog_continue">继续</string>
     <string name="news_title">启动器新闻</string>
-    <string name="news_subtitle">来自 LeviLauncher 团队的更新、公告和重要通知。</string>
+    <string name="news_subtitle">来自 LeviLauncher Modder 团队的更新、公告和重要通知。</string>
     <string name="news_enable_notifications">启用通知</string>
     <string name="news_refresh">刷新新闻</string>
     <string name="news_empty">暂时还没有发布新闻。</string>
@@ -1099,7 +1015,7 @@
     <string name="news_refresh_failed">无法刷新。正在显示已保存的新闻。</string>
     <string name="news_unread_description">启动器新闻，%1$d 条未读</string>
     <string name="news_notification_channel">启动器新闻</string>
-    <string name="news_notification_channel_description">LeviLauncher 的新公告和重要通知</string>
+    <string name="news_notification_channel_description">LeviLauncher Modder 的新公告和重要通知</string>
     <string name="mod_config_category_slots">槽位</string>
     <string name="mod_config_category_appearance">外观</string>
     <string name="mod_config_category_behavior">行为</string>

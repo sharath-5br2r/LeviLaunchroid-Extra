@@ -1,25 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
 <!-- NOTE: Keep this file aligned with the English default (values/strings.xml):
      same resource keys and order, comments, sections, XML structure, and formatting
      (including indentation, spaces, and blank lines).
 
      Translations must remain grammatically and linguistically correct for the target
      language. Locale-specific plural forms may differ when required by the language.
-     Do not change placeholders or resource attributes. -->
-
-<resources>
+     Do not change placeholders or resource attributes. --><resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncher</string>
-    <string name="minecraft">Minecraft</string>
     <string name="launch">Khởi Chạy</string>
     <string name="beta_badge">Thử Nghiệm</string>
     <string name="debug_badge">Gỡ lỗi</string>
     <string name="cursor">Con trỏ</string>
     <string name="bedrock_edition">Bedrock Edition</string>
+    <string name="bedrock_edition_bugrock">Bugrock Edition</string>
     <string name="current_instance">Phiên bản hiện tại</string>
-
     <!-- Mods -->
-    <string name="mods_title">Mod (%d)</string>
-    <string name="mods_section_title">Mod</string>
+    <string name="mods_title">(%d) Mod</string>
+    <string name="mods_section_title">Các Bản Mod</string>
     <string name="external_mods_label">Mods bên ngoài</string>
     <string name="inbuilt_mods_label">Mods có sẵn</string>
     <string name="manage_mods">Quản lý Mods</string>
@@ -27,30 +24,26 @@
     <string name="mod_load_order">Thứ tự tải: %d</string>
     <string name="drag_to_reorder">Kéo để sắp xếp</string>
     <string name="mod_reordered">Đã sắp xếp lại Mod</string>
-
     <!-- About -->
     <string name="about_title">☕ Về</string>
     <string name="copyright">©2024–2026 LeviMC. Mọi quyền được bảo lưu.</string>
     <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLaunchroid</string>
     <string name="copyright">©2024–2026 LeviMC. Bảo lưu mọi quyền.</string>
     <string name="font_license">Ứng dụng đang sử dụng phông chữ Misans.</string>
-    <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLauncher-Android</string>
     <string name="quick_actions_title">Thao tác nhanh</string>
     <string name="content_mgmt_section_title">Quản lý nội dung</string>
     <string name="misc_section_title">Khác</string>
     <string name="view_all">Xem tất cả →</string>
     <string name="content_management_subtitle">Quản lý các thế giới, gói tài nguyên và gói hành vi</string>
-    <string name="import_apk_subtitle">Cài đặt Minecraft từ file APK hoặc APKS.</string>
+    <string name="import_apk_subtitle">Cài đặt Minecraft từ file APK hoặc APKS</string>
     <string name="ms_add_account">Thêm tài khoản</string>
     <string name="ms_add_account_subtitle">Đăng nhập bằng Microsoft</string>
-
     <!-- Dialogs -->
     <string name="content_detected_title">Đã phát hiện nội dung</string>
     <string name="content_detected_message">Bạn muốn mở trò chơi ngay bây giờ không?\n\nFile: %s</string>
     <string name="launch_now">Mở ngay</string>
     <string name="launch_later">Để lần sau</string>
     <string name="loading">Đang tải…</string>
-
     <string name="import_confirmation_title">Nhập Mods</string>
     <string name="import_confirmation_message">Bạn có chắc chắn muốn nhập Mod %d đã chọn không?</string>
     <string name="import_so_plugin_title">Nhập Plugin SO</string>
@@ -64,42 +57,30 @@
     <string name="skip">Bỏ qua</string>
     <string name="confirm">Xác nhận</string>
     <string name="retry">Thử lại</string>
-
     <string name="installed_packages">Đã cài đặt các gói</string>
     <string name="local_custom">Chỉnh sửa cục bộ</string>
-
     <!-- Permissions -->
     <string name="grant_permission">Cấp quyền</string>
     <string name="cancel">Hủy</string>
-
     <!-- Feedback -->
     <string name="files_processed">Đã xử lý thành công file Mod %d</string>
     <string name="user_cancelled">Hành động đã bị hủy bởi người dùng</string>
-
-
     <string name="exit">Thoát</string>
-
-    <string name="overlay_permission_message">Vui lòng cấp quyền hiển thị lớp phủ.</string>
+    <string name="overlay_permission_message">Vui lòng cấp quyền hiển thị lớp phủ</string>
     <string name="overlay_permission_denied_message">Vui lòng cấp quyền hiển thị lớp phủ, nếu không cửa sổ nhật ký sẽ không thể hiển thị.</string>
     <string name="overlay_permission_not_granted">Quyền hiển thị lớp phủ đã bị từ chối</string>
-
     <string name="import_apk">Nhập file APK</string>
     <string name="install">Cài đặt</string>
     <string name="version_name">Tên phiên bản</string>
     <string name="name_invalid">Tên này không thể sử dụng hoặc đã được sử dụng rồi!</string>
     <string name="install_done">Cài đặt thành công, phiên bản: %1$s</string>
-
     <string name="illegal_apk_title">File APK không hợp pháp</string>
     <string name="not_mc_apk">Không phải file Minecraft APK</string>
-    <string name="not_apk_or_apks">Vui lòng chọn file APK hoặc APKS.</string>
-
+    <string name="not_apk_or_apks">Vui lòng chọn file APK hoặc APKS</string>
     <string name="not_found_version">Không tìm thấy phiên bản</string>
-
     <string name="installing_title">Đang cài đặt…</string>
     <string name="installing_message">Vui lòng chờ, Minecraft đang được cài đặt</string>
-
     <string name="enable_debug_log">Bật nhật ký gỡ lỗi</string>
-
     <string name="settings_title">Cài đặt</string>
     <string name="settings_desc">Cài đặt Launcher của bạn</string>
     <string name="settings_subtitle">Cấu hình các tùy chọn Launcher</string>
@@ -114,11 +95,8 @@
     <string name="settings_personalize_wallpaper">Hình nền</string>
     <string name="settings_current_version">Phiên bản hiện tại</string>
     <string name="settings_theme_desc">Chọn chủ đề cho ứng dụng</string>
-
-
     <string name="unknown_sources_permission_title">Quyền cài đặt</string>
     <string name="unknown_sources_permission_message">Để cài đặt hoặc cập nhật ứng dụng này, vui lòng cấp quyền cài đặt ứng dụng không rõ nguồn gốc. Nhấp vào "Cấp quyền" để mở cài đặt hệ thống, bật quyền cho ứng dụng này và quay lại để tiếp tục.</string>
-
     <string name="check_update">Kiểm tra cập nhật</string>
     <string name="version_prefix">Phiên bản: </string>
     <string name="unknown_error">Lỗi không xác định</string>
@@ -130,7 +108,6 @@
     <string name="preloader_sigs_update_success">Đã cập nhật dữ liệu thời gian chạy</string>
     <string name="preloader_sigs_update_failed">Không thể cập nhật dữ liệu thời gian chạy: %1$s</string>
     <string name="preloader_sigs_no_remote_url">Chưa cấu hình URL cập nhật dữ liệu thời gian chạy</string>
-
     <string name="dialog_title_no_version">Chưa chọn phiên bản</string>
     <string name="dialog_message_no_version">Vui lòng chọn phiên bản trò chơi trước khi khởi chạy.</string>
     <string name="dialog_title_version_isolation">Yêu cầu chia phiên bản</string>
@@ -146,21 +123,32 @@
     <string name="dialog_positive_ok">OK</string>
     <string name="delete_account_title">Xóa tài khoản</string>
     <string name="delete_account_confirm">Bạn có chắc muốn xóa tài khoản này không?</string>
-
-
-    <string name="new_version_found">Đã tìm thấy phiên bản mới: %1$s</string>
-    <string name="update_question">Bạn có muốn tải xuống và cài đặt phiên bản mới nhất không?</string>
-    <string name="download_update">Tải xuống bản cập nhật</string>
-    <string name="ignore_this_version">Bỏ qua phiên bản này</string>
-    <string name="update_progress">Tiến trình tải xuống: %1$d%%</string>
+    <string name="update_dialog_title">Phát hiện phiên bản mới của %1$s, bạn có muốn cập nhật không?</string>
+    <string name="update_now">Cập nhật</string>
+    <string name="update_detail_title">Đã có phiên bản mới của launcher!</string>
+    <string name="update_detail_version">Phiên bản: %1$s</string>
+    <string name="update_apk_size">Dung lượng APK: %1$s</string>
     <string name="update_failed">Tải xuống không thành công: %1$s</string>
+    <string name="update_check_failed">Kiểm tra cập nhật thất bại: %1$s</string>
     <string name="install_failed">Không thể cài đặt bản cập nhật: %1$s</string>
     <string name="already_latest_version">Đang ở phiên bản mới nhất (%1$s)</string>
-    <string name="version_ignored">Phiên bản này đã bị bỏ qua</string>
     <string name="downloading_update">Đang tải bản cập nhật…</string>
-
+    <string name="install_method_title">Phương pháp cài đặt</string>
+    <string name="install_method_button">Phương thức cài đặt cập nhật: %1$s</string>
+    <string name="install_method_system">Hệ thống</string>
+    <string name="install_method_shizuku">Shizuku</string>
+    <string name="install_method_root">Root</string>
+    <string name="update_installing_message">Đang cài đặt, ứng dụng sẽ bị tắt để hoàn tất cập nhật.</string>
+    <string name="shizuku_failed_title">Cài đặt qua Shizuku thất bại</string>
+    <string name="shizuku_not_running">Shizuku chưa chạy. Hãy khởi động Shizuku rồi thử lại.</string>
+    <string name="shizuku_failed">Hãy đảm bảo ứng dụng có quyền truy cập với Shizuku và bật tính năng cài đặt qua USB.</string>
+    <string name="enable_usb_install">Bật cài đặt qua USB</string>
+    <string name="root_failed_title">Cài đặt qua Root thất bại</string>
+    <string name="root_failed_message">Không thể cài đặt bằng quyền root. Hãy kiểm tra trình quản lý Superuser rồi thử lại.</string>
+    <string name="update_installed_restart">Đã cài bản cập nhật, mở lại ứng dụng để hoàn tất.</string>
+    <string name="update_download_progress">%1$d%% · %2$s / %3$s</string>
     <string name="repair_libs_in_progress">Sửa chữa các file thư viện trò chơi…</string>
-    <string name="repair_completed">Sửa chữa hoàn tất.</string>
+    <string name="repair_completed">Sửa chữa hoàn tất</string>
     <string name="repair_libs_success_message">Các file thư viện trò chơi đã được sửa chữa thành công. Giờ bạn có thể khởi động trò chơi.</string>
     <string name="repair_failed">Sửa chữa thất bại</string>
     <string name="repair_libs_failed_message">Không thể sửa chữa các file thư viện trò chơi. Vui lòng kiểm tra tính toàn vẹn của file.</string>
@@ -179,15 +167,15 @@
     <string name="theme_follow_system">Theo hệ thống</string>
     <string name="theme_light">Sáng</string>
     <string name="theme_dark">Tối</string>
-
+    <string name="theme_amoled">AMOLED</string>
+    <string name="theme_amoled_desc">Sử dụng background màu đen thuần giúp tiết kiệm pin trên các thiết bị sử dụng màn hình AMOLED.</string>
     <string name="error_no_browser">Không có trình duyệt nào khả dụng</string>
     <!-- License & Security -->
-    <string name="eula_title">Thỏa thuận cấp phép LeviLauncher</string>
-    <string name="eula_message"><b>Chào mừng bạn đến với LeviLauncher</b>\n\nBằng cách sử dụng phần mềm này, bạn đồng ý với các điều khoản sau:\n\n• Đây là trình khởi chạy Minecraft  <b>không chính thức</b>\n• Bạn phải sở hữu một bản sao Minecraft <b>được cấp phép</b> \n• Mọi hình thức vi phạm bản quyền hoặc gian lận đều bị nghiêm cấm\n• Việc sử dụng các bản Mods/gói tài nguyên là do bạn tự chịu rủi ro\n• Không liên kết với Mojang/Microsoft\n\nViệc tiếp tục sử dụng đồng nghĩa với việc bạn đồng ý</string>
+    <string name="eula_title">Thỏa thuận cấp phép LeviLauncher Modder</string>
+    <string name="eula_message"><b>Chào mừng bạn đến với LeviLauncher Modder</b>\n\nBằng cách sử dụng phần mềm này, bạn đồng ý với các điều khoản sau:\n\n• Đây là trình khởi chạy Minecraft  <b>không chính thức</b>\n• Bạn phải sở hữu một bản sao Minecraft <b>được cấp phép</b> \n• Mọi hình thức vi phạm bản quyền hoặc gian lận đều bị nghiêm cấm\n• Việc sử dụng các bản Mods/gói tài nguyên là do bạn tự chịu rủi ro\n• Không liên kết với Mojang/Microsoft\n\nViệc tiếp tục sử dụng đồng nghĩa với việc bạn đồng ý</string>
     <string name="eula_agree">Đồng ý</string>
     <string name="eula_exit">Từ chối</string>
-
-    <string name="allow_unknown_sources">Vui lòng cho phép cài đặt từ nguồn không xác định trước khi tiếp tục.</string>
+    <string name="allow_unknown_sources">Vui lòng cho phép cài đặt từ nguồn không xác định trước khi tiếp tục</string>
     <!-- Version Management -->
     <string name="dialog_title_delete_version">Xóa phiên bản</string>
     <string name="dialog_message_delete_version">Bạn có chắc chắn muốn xóa phiên bản tùy chỉnh này không? Thao tác này không thể hoàn tác.</string>
@@ -204,13 +192,11 @@
     <string name="invalid_mcmod_package_message">Một tệp .mcmod chứa đúng nội dung của mods/&lt;name&gt;/: manifest.json ở thư mục gốc, với \"name\" là tên thư mục, \"type\": \"preload-native\" và một tệp .so cho \"entry\".</string>
     <string name="mod_import_refused_by_packages">Không thể nhập vào mods/%1$s: %2$s. Hãy cập nhật hoặc gỡ bỏ nó bằng trình quản lý gói.</string>
     <string name="error_versions">Phiên bản lỗi</string>
-
     <string name="dialog_title_delete_mod">Xóa Mod</string>
     <string name="dialog_message_delete_mod">Bạn có chắc chắn muốn xóa bản mod này không?</string>
-
     <string name="version_isolation">Chia phiên bản</string>
     <string name="launch_vertically">Khởi chạy theo chiều dọc</string>
-    <string name="launch_vertically_desc">Buộc trò chơi khởi chạy ở chế độ dọc.</string>
+    <string name="launch_vertically_desc">Buộc game khởi chạy ở màn hình dọc</string>
     <!-- Instance Management -->
     <string name="instance_settings_title">Cài đặt cho phiên bản</string>
     <string name="instance_tab_general">Chung</string>
@@ -239,8 +225,14 @@
     <string name="instance_delete_warning">Hành động này không thể đảo ngược.</string>
     <string name="instance_delete_confirm_title">Xóa phiên bản</string>
     <string name="instance_delete_confirm_msg">Bạn có chắc chắn muốn xóa phiên bản này không? Tất cả dữ liệu, bao gồm cả thế giới, sẽ bị xóa vĩnh viễn.</string>
+    <string name="instance_clear_cache_title">Xóa cache phiên bản</string>
+    <string name="instance_clear_cache_desc">Xóa cache game của phiên bản này để sửa các lỗi liên quan đến cache, ví dụ như “Bạn cần xác thực với dịch vụ của Microsoft”. Cache sẽ được tạo lại ở lần chạy game tiếp theo.</string>
+    <string name="instance_clear_cache_button">Xóa cache</string>
+    <string name="instance_clear_cache_confirm_title">Xóa cache</string>
+    <string name="instance_clear_cache_confirm_msg">Xóa cache game của phiên bản này? Thế giới, cài đặt và nội dung đã cài sẽ không bị ảnh hưởng. Nếu Minecraft đang chạy thì thoát ra trước nha.</string>
+    <string name="toast_instance_cache_cleared">Đã xóa cache phiên bản</string>
     <string name="instance_backup_title">Sao lưu phiên bản</string>
-    <string name="instance_backup_desc">Tạo bản sao lưu đầy đủ của phiên bản này trong Download/LeviLauncher/Backups.</string>
+    <string name="instance_backup_desc">Tạo bản sao lưu đầy đủ của phiên bản này trong Download/LeviLauncher Modder/Backups.</string>
     <string name="instance_backup_button">Sao lưu phiên bản</string>
     <string name="instance_backup_confirm_message">Tạo bản sao lưu đầy đủ của phiên bản này ngay bây giờ? Nếu Minecraft đang chạy, hãy thoát trước để tránh làm thay đổi các file trong quá trình sao lưu.</string>
     <string name="instance_backup_in_progress">Đang sao lưu phiên bản…</string>
@@ -258,7 +250,7 @@
     <string name="instance_batch_backup_in_progress">Sao lưu %1$s (%2$d/%3$d)…</string>
     <string name="instance_batch_backup_success_title">Đã tạo bản sao lưu</string>
     <string name="instance_batch_backup_success_message">Đã tạo %1$d sao lưu:\n%2$s</string>
-    <string name="instance_batch_backup_partial_title">Quá trình sao lưu chưa hoàn tất.</string>
+    <string name="instance_batch_backup_partial_title">Quá trình sao lưu chưa hoàn tất</string>
     <string name="instance_batch_backup_partial_message">Đã tạo %1$d sao lưu, %2$d không thành công.\n\nSaved:\n%3$s\n\nFailed:\n%4$s</string>
     <string name="instance_batch_backup_failed_title">Sao lưu hàng loạt thất bại</string>
     <string name="instance_batch_backup_failed_message">Không thể tạo bất kỳ bản sao lưu nào:\n%1$s</string>
@@ -268,7 +260,6 @@
     <string name="instance_restore_success_message">Khôi phục: %1$s</string>
     <string name="instance_restore_failed_title">Khôi phục thất bại</string>
     <string name="instance_restore_failed_message">Không thể khôi phục bản sao lưu:\n%1$s</string>
-
     <!-- Language Setting -->
     <!-- Keep English at the top (default language). -->
     <!-- Sort all other languages alphabetically by their display name. -->
@@ -284,16 +275,14 @@
     <string name="spanish">Español (Spanish)</string>
     <string name="turkish">Türkçe (Turkish)</string>
     <string name="vietnamese">Tiếng Việt (Vietnamese)</string>
-
     <!-- Version Rename -->
     <string name="rename_version_title">Đổi tên phiên bản</string>
     <string name="rename_version_message">Nhập tên mới cho phiên bản này:</string>
     <string name="new_version_name">Tên phiên bản mới</string>
     <string name="rename">Đổi tên</string>
-    <string name="rename_success">Phiên bản đã được đổi tên thành công.</string>
+    <string name="rename_success">Phiên bản đã được đổi tên thành công</string>
     <string name="rename_failed">Đổi tên thất bại: %1$s</string>
-    <string name="cannot_rename_installed">Không thể đổi tên các phiên bản đã cài đặt.</string>
-
+    <string name="cannot_rename_installed">Không thể đổi tên các phiên bản đã cài đặt</string>
     <!-- Content Management -->
     <string name="content_management">Quản lý nội dung</string>
     <string name="worlds_title">Thế giới</string>
@@ -306,26 +295,33 @@
     <string name="skin_packs_category">Gói ngoại hình</string>
     <string name="screenshots_category">Ảnh chụp màn hình</string>
     <string name="servers_category">Máy chủ</string>
-    <string name="storage_internal">Nội bộ</string>
-    <string name="storage_external">Bên ngoài</string>
+    <string name="storage_internal">Bộ nhớ trong</string>
+    <string name="storage_external">Bộ nhớ ngoài</string>
     <string name="storage_version_isolation">Chia phiên bản</string>
     <string name="select_storage_label">Chọn kho lưu trữ:</string>
     <string name="search_hint">Tìm kiếm…</string>
     <string name="search_properties_hint">Tìm kiếm thuộc tính…</string>
-    <string name="no_matching_properties">Không tìm thấy kết quả phù hợp.</string>
-    <string name="transfer">Chuyển</string>
+    <string name="no_matching_properties">Không tìm thấy kết quả phù hợp</string>
+    <string name="transfer">Chuyển đổi</string>
     <string name="transfer_content">Chuyển đổi nội dung</string>
     <string name="transfer_to">Chuyển tới:</string>
     <string name="transfer_success">Chuyển đổi đã hoàn tất</string>
     <string name="transfer_failed">Chuyển đổi thất bại</string>
+    <string name="transfer_profile_button">Chuyển dữ liệu</string>
+    <string name="transfer_profile_title">Chuyển giữa các phiên bản</string>
+    <string name="transfer_pick_source">Phiên bản nguồn:</string>
+    <string name="transfer_pick_target">Phiên bản đích:</string>
+    <string name="transfer_copy">Sao chép</string>
+    <string name="transfer_move">Chuyển đi</string>
+    <string name="transfer_summary">%1$d mục đã chuyển, %2$d bỏ qua (đã tồn tại)</string>
     <string name="transfer_same_location">Nội dung đã có sẵn tại vị trí này</string>
+    <string name="transfer_progress_preparing">Đang chuẩn bị…</string>
     <string name="import_content">Nhập</string>
     <string name="import_content_title">Nhập nội dung</string>
     <string name="import_content_message">Chọn file .mcworld, .mcpack, hoặc .mcaddon để nhập</string>
     <string name="import_success">Nhập đã hoàn tất</string>
     <string name="import_failed">Nhập thất bại</string>
     <string name="import_addon_success">Addon đã được nhập: %1$d gói tài nguyên, %2$d gói hành vi</string>
-
     <!-- World Management -->
     <string name="world_size">Kích thước: %s</string>
     <string name="world_last_played">Lần chơi trước: %s</string>
@@ -337,7 +333,6 @@
     <string name="backup">Sao lưu</string>
     <string name="delete">Xóa</string>
     <string name="delete_pack">Xóa</string>
-
     <!-- Resource Pack Management -->
     <string name="import_resource_pack">Nhập Gói Tài Nguyên</string>
     <string name="import_behavior_pack">Nhập Gói Hành Vi</string>
@@ -345,7 +340,6 @@
     <string name="delete_resource_pack">Xóa Gói Tài Nguyên</string>
     <string name="delete_skin_pack">Xóa Gói Ngoại Hình</string>
     <string name="delete_behavior_pack">Xóa Gói Hành Vi</string>
-
     <!-- Content Operations -->
     <string name="confirm_delete_world">Bạn có chắc chắn muốn xóa thế giới này không? Hành động này không thể hoàn tác.</string>
     <string name="confirm_delete_resource_pack">Bạn có chắc chắn muốn xóa gói tài nguyên này không? Thao tác này không thể hoàn tác.</string>
@@ -360,15 +354,34 @@
     <string name="adding_server">Đang thêm máy chủ…</string>
     <string name="deleting_screenshot">Đang xóa ảnh chụp màn hình…</string>
     <string name="deleting_server">Đang xóa máy chủ…</string>
-
     <!-- World Editor -->
     <string name="edit_world">Chỉnh sửa thế giới</string>
     <string name="edit">Chỉnh sửa</string>
     <string name="save">Lưu</string>
+    <string name="ai_crash_title">Phân tích crash bằng AI</string>
+    <string name="settings_tab_ai">AI</string>
+    <string name="ai_crash_summary_empty">Chưa thiết lập — chạm để nhập provider, API key và model</string>
+    <string name="ai_crash_summary_configured">Model: %1$s</string>
+    <string name="ai_hint_base_url">Base URL (ví dụ https://api.openai.com/v1)</string>
+    <string name="ai_hint_api_key">API key (không bắt buộc)</string>
+    <string name="ai_tap_to_pick">Chạm để tải danh sách model</string>
+    <string name="ai_tap_provider">Chạm để chọn nhà cung cấp</string>
+    <string name="ai_select_provider">Chọn nhà cung cấp</string>
+    <string name="ai_loading_models">Đang tải danh sách model…</string>
+    <string name="ai_loading_providers">Đang đi cào đợi chút, lần đầu có vẻ sẽ hơi lâu đấy</string>
+    <string name="ai_search_providers">Tìm nhà cung cấp</string>
+    <string name="ai_search_models">Tìm model</string>
+    <string name="ai_select_model">Chọn model</string>
+    <string name="ai_no_models">Provider không trả về model nào</string>
+    <string name="ai_analyze">Phân tích bằng AI</string>
+    <string name="ai_analyzing">AI đang xem log của bạn nhè, chờ chút nha</string>
+    <string name="ai_result_title">Kết quả phân tích</string>
+    <string name="ai_not_configured">Cần thiết lập AI trong Cài đặt trước</string>
+    <string name="ai_failed">Phân tích AI thất bại: %1$s</string>
     <string name="reset">Đặt lại</string>
     <string name="saved_to_gallery">Đã lưu vào thư viện ảnh</string>
     <string name="level_dat_not_found">Không tìm thấy file level.dat</string>
-    <string name="no_editable_properties">Không tìm thấy thuộc tính nào có thể chỉnh sửa.</string>
+    <string name="no_editable_properties">Không tìm thấy thuộc tính nào có thể chỉnh sửa</string>
     <string name="no_data">Không có dữ liệu</string>
     <string name="error_loading_world">Lỗi khi tải thế giới</string>
     <string name="world_saved">Thế giới đã được lưu thành công</string>
@@ -376,15 +389,14 @@
     <string name="unsaved_changes">Thay đổi chưa được lưu</string>
     <string name="discard_changes_message">Bạn có những thay đổi chưa được lưu. Bạn có muốn hủy bỏ chúng không?</string>
     <string name="discard">Loại bỏ</string>
-
     <!-- Custom Flat World -->
     <string name="custom_flat_world">Tùy chỉnh thế giới phẳng</string>
     <string name="world_name">Tên thế giới</string>
     <string name="enter_world_name">Nhập tên thế giới</string>
-    <string name="biome">Quần xã</string>
+    <string name="biome">Biome</string>
     <string name="game_mode">Chế độ chơi</string>
     <string name="layers">Lớp (từ dưới lên trên)</string>
-    <string name="layers_hint">Kéo để sắp xếp lại, vuốt sang trái để xóa.</string>
+    <string name="layers_hint">Kéo để sắp xếp lại, vuốt sang trái để xóa</string>
     <string name="add_layer">+ Thêm Lớp</string>
     <string name="create_world">Tạo thế giới</string>
     <string name="add_at_least_one_layer">Thêm ít nhất một lớp</string>
@@ -404,21 +416,18 @@
         <item quantity="one">%1$d lớp • dưới → trên</item>
         <item quantity="other">%1$d lớp • dưới → trên</item>
     </plurals>
-
     <!-- Play Store Validation -->
-    <string name="minecraft_playstore_required_title">Cần có phiên bản Play Store</string>
-    <string name="minecraft_playstore_required_message">Trình khởi chạy này chỉ hoạt động với ứng dụng Minecraft chính thức từ Google Play Store. Vui lòng cài đặt phiên bản từ Play Store để tiếp tục.</string>
-    <string name="buy_minecraft">Lấy Minecraft</string>
     <string name="minecraft_not_installed_title">Minecraft chưa được cài đặt</string>
-    <string name="minecraft_not_installed_message">Minecraft chưa được cài đặt trên thiết bị của bạn. Vui lòng cài đặt trò chơi từ Google Play Store để sử dụng launcher này.</string>
+    <string name="minecraft_not_installed_message">Minecraft chưa được cài đặt trên thiết bị của bạn. Hãy cài Minecraft từ Google Play hoặc nguồn khác bạn tin tưởng để dùng launcher này.</string>
     <string name="install_minecraft">Cài đặt Minecraft</string>
     <string name="genuine_badge_label">Giấy phép chưa được xác minh</string>
-    <string name="invalid_license_detected_toast">Đã phát hiện Minecraft không phải bản chính hãng. Hãy đảm bảo Minecraft của bạn được tải từ Google Play Store.</string>
-
-    <string name="full_mods_title">Mod </string>
-    <string name="total_mods">Tổng số mod:</string>
+    <string name="invalid_license_detected_toast">Đã phát hiện Minecraft không phải bản chính hãng. Hãy đảm bảo Minecraft của bạn được tải từ Google Play Store</string>
+    <string name="full_mods_title">Mod</string>
+    <string name="total_mods">Tổng các Mods:</string>
     <string name="enabled_mods">Đã bật:</string>
     <string name="add_mod">Thêm Mod</string>
+    <string name="add_mod_from_device">Nhập từ máy</string>
+    <string name="add_mod_from_device_desc">Chọn tệp .so hoặc .levipack có sẵn trên máy</string>
     <string name="external_mods">Mod bên ngoài</string>
     <string name="external_mods_subtitle">Mod cộng đồng cho Minecraft %1$s</string>
     <string name="external_mods_no_version">Chọn phiên bản Minecraft trước khi cài mod</string>
@@ -447,22 +456,111 @@
     <string name="external_mods_open_link">Mở liên kết</string>
     <string name="external_mods_external_dialog_title">Tải xuống bên ngoài</string>
     <string name="external_mods_ad_dialog_title">Tải xuống có quảng cáo</string>
-    <string name="external_mods_external_dialog_message">%1$s sử dụng trang tải xuống bên ngoài LeviLauncher.\n\n1. Nhấn Mở liên kết và tải tệp .levipack hoặc .so.\n2. Quay lại LeviLauncher và mở Mod.\n3. Nhấn Quét.\n4. Nhấn Thêm bên cạnh mod bạn muốn nhập.\n\nQuét chỉ kiểm tra thư mục Tải xuống chính. Hãy chuyển tệp vào đó nếu trình duyệt đã lưu ở nơi khác.</string>
-    <string name="external_mods_ad_dialog_message">%1$s sử dụng trang tải xuống có quảng cáo do nhà phát triển chọn. LeviLauncher không kiểm soát trang đó hoặc quảng cáo trên đó.\n\n1. Nhấn Mở liên kết và tải tệp .levipack hoặc .so.\n2. Quay lại LeviLauncher và mở Mod.\n3. Nhấn Quét.\n4. Nhấn Thêm bên cạnh mod bạn muốn nhập.\n\nQuét chỉ kiểm tra thư mục Tải xuống chính. Chỉ tải tệp mod; không cài ứng dụng không liên quan hoặc cho phép thông báo.</string>
+    <string name="external_mods_external_dialog_message">%1$s sử dụng trang tải xuống bên ngoài LeviLauncher Modder.\n\n1. Nhấn Mở liên kết và tải tệp .levipack hoặc .so.\n2. Quay lại LeviLauncher Modder và mở Mod.\n3. Nhấn Quét.\n4. Nhấn Thêm bên cạnh mod bạn muốn nhập.\n\nQuét chỉ kiểm tra thư mục Tải xuống chính. Hãy chuyển tệp vào đó nếu trình duyệt đã lưu ở nơi khác.</string>
+    <string name="external_mods_ad_dialog_message">%1$s sử dụng trang tải xuống có quảng cáo do nhà phát triển chọn. LeviLauncher Modder không kiểm soát trang đó hoặc quảng cáo trên đó.\n\n1. Nhấn Mở liên kết và tải tệp .levipack hoặc .so.\n2. Quay lại LeviLauncher Modder và mở Mod.\n3. Nhấn Quét.\n4. Nhấn Thêm bên cạnh mod bạn muốn nhập.\n\nQuét chỉ kiểm tra thư mục Tải xuống chính. Chỉ tải tệp mod; không cài ứng dụng không liên quan hoặc cho phép thông báo.</string>
     <string name="external_mods_by_author">bởi %1$s</string>
     <string name="external_mods_version">Mod %1$s</string>
     <string name="external_mods_minecraft_versions">Minecraft %1$s</string>
     <string name="external_mods_update">Cập nhật</string>
     <string name="external_mods_installed_button">Đã cài</string>
     <string name="external_mods_incompatible">Không tương thích</string>
-
+    <string name="github_import_dialog_title">Nhập từ GitHub</string>
+    <string name="github_import_desc">Tải bản phát hành mới nhất từ một repository GitHub</string>
+    <string name="mediafire_import_dialog_title">Nhập từ MediaFire</string>
+    <string name="mediafire_import_desc">Tải một mod từ một link MediaFire</string>
+    <string name="mediafire_import_invalid_link">Đây không phải link MediaFire</string>
+    <string name="mediafire_import_file_unavailable">Tệp không khả dụng. Có thể nó đã bị xóa hoặc bị chặn.</string>
+    <string name="mediafire_import_failed">Yêu cầu MediaFire thất bại. Kiểm tra lại link và thử lại.</string>
+    <string name="mediafire_import_download_failed">Tải xuống thất bại</string>
+    <string name="mediafire_import_success">Đã nhập từ MediaFire</string>
+    <string name="xbox_friends">Bạn bè Xbox</string>
+    <string name="xbox_friends_tab_friends">Bạn bè</string>
+    <string name="xbox_friends_tab_requests">Lời mời</string>
+    <string name="xbox_friends_add">Thêm bạn</string>
+    <string name="xbox_friends_refresh">Làm mới</string>
+    <string name="xbox_friends_online">Trực tuyến</string>
+    <string name="xbox_friends_online_title">Trực tuyến • %1$s</string>
+    <string name="xbox_friends_offline">Ngoại tuyến</string>
+    <string name="xbox_friends_last_online">Online lần cuối %1$s trước</string>
+    <string name="xbox_friends_last_online_moments">vài giây</string>
+    <plurals name="xbox_friends_last_online_minutes">
+        <item quantity="other">%d phút</item>
+    </plurals>
+    <plurals name="xbox_friends_last_online_hours">
+        <item quantity="other">%d giờ</item>
+    </plurals>
+    <plurals name="xbox_friends_last_online_days">
+        <item quantity="other">%d ngày</item>
+    </plurals>
+    <plurals name="xbox_friends_last_online_months">
+        <item quantity="other">%d tháng</item>
+    </plurals>
+    <plurals name="xbox_friends_last_online_years">
+        <item quantity="other">%d năm</item>
+    </plurals>
+    <string name="xbox_friends_incoming">Đến</string>
+    <string name="xbox_friends_outgoing">Đang gửi</string>
+    <string name="xbox_friends_outgoing_section">Lời mời đang được gửi đi</string>
+    <string name="xbox_friends_cancel_request">Hủy yêu cầu kết bạn</string>
+    <string name="xbox_friends_request_cancelled">Đã hủy yêu cầu kết bạn với %1$s</string>
+    <string name="xbox_friends_accept">Chấp nhận</string>
+    <string name="xbox_friends_decline">Từ chối</string>
+    <string name="xbox_friends_empty_friends">Chưa có bạn bè</string>
+    <string name="xbox_friends_empty_requests">Không có lời mời nào</string>
+    <string name="xbox_friends_empty_online">Chả ai trực tuyến cả, rủ rê thử xem?</string>
+    <string name="xbox_friends_empty_offline">Ai cũng đang trực tuyến hết rồi</string>
+    <string name="xbox_friends_search">Tìm kiếm</string>
+    <string name="xbox_friends_search_hint">Gamertag</string>
+    <string name="xbox_friends_search_prompt">Muốn kiếm bạn mới hả? Nhập vào đây nhé</string>
+    <string name="xbox_friends_search_local_hint">Tìm trong bạn bè</string>
+    <string name="xbox_friends_search_results">Kết quả tìm kiếm</string>
+    <string name="xbox_friends_search_empty">Không tìm thấy gamertag phù hợp</string>
+    <string name="xbox_friends_add_confirm">Gửi lời mời kết bạn tới %1$s?</string>
+    <string name="xbox_friends_added">Đã gửi lời mời kết bạn tới %1$s</string>
+    <string name="xbox_friends_remove_title">Xoá bạn</string>
+    <string name="xbox_friends_view_profile">Xem hồ sơ</string>
+    <string name="xbox_friends_remove">Xoá</string>
+    <string name="xbox_friends_remove_confirm">Xoá %1$s khỏi danh sách bạn bè?</string>
+    <string name="xbox_friends_removed">Đã xoá %1$s khỏi danh sách bạn bè</string>
+    <string name="xbox_friends_request_accepted">Bạn đã kết bạn với %1$s</string>
+    <string name="xbox_friends_request_declined">Đã từ chối lời mời</string>
+    <string name="xbox_friends_sign_in_first">Hãy đăng nhập tài khoản Microsoft trước</string>
+    <string name="xbox_friends_auth_error">Phiên Xbox Live đã hết hạn. Thử lại hoặc đăng nhập lại từ mục Tài khoản.</string>
+    <string name="xbox_friends_rate_limited">Xbox Live đang bận. Thử lại sau ít phút.</string>
+    <string name="xbox_friends_failed">Không kết nối được Xbox Live. Thử lại sau.</string>
+    <string name="xbox_profile_bio">Tiểu sử</string>
+    <string name="xbox_profile_no_bio">Chưa có tiểu sử</string>
+    <string name="xbox_profile_location">Vị trí: %1$s</string>
+    <string name="xbox_profile_following">Đang theo dõi</string>
+    <string name="xbox_profile_followers">Người theo dõi</string>
+    <string name="xbox_profile_follows_you">Đang theo dõi bạn</string>
+    <string name="xbox_profile_unfollow">Bỏ theo dõi</string>
+    <string name="xbox_profile_error">Không tải được profile này.</string>
+    <string name="xbox_profile_empty_list">Không có gì để hiển thị</string>
+    <string name="xbox_profile_filter_hint">Lọc danh sách</string>
+    <string name="transfer_settings">Cài đặt (options.txt)</string>
+    <string name="github_import_action">Nhập</string>
+    <string name="github_import_choose_asset">Chọn tệp</string>
+    <string name="github_import_invalid_repo">Không nhận diện được repository</string>
+    <string name="github_import_no_releases">Repository chưa có bản phát hành nào</string>
+    <string name="github_import_no_assets">Bản phát hành mới nhất không có tệp .so hoặc .levipack</string>
+    <string name="github_import_rate_limited">Đạt giới hạn yêu cầu GitHub. Thử lại sau.</string>
+    <string name="github_import_failed">Yêu cầu GitHub thất bại. Kiểm tra kết nối và thử lại.</string>
+    <string name="github_import_download_failed">Tải xuống thất bại</string>
+    <string name="github_import_success">Đã nhập từ GitHub</string>
+    <string name="github_import_compat_warning">Mod này được thiết kế cho Minecraft %1$s nhưng bạn đang chọn %2$s. Vẫn cài đặt?</string>
+    <string name="github_updates_title">Có cập nhật mod</string>
+    <string name="github_updates_message">Có phiên bản mới trên GitHub:\n%1$s</string>
+    <string name="github_updates_install_all">Cập nhật tất cả</string>
+    <string name="github_updates_later">Để sau</string>
+    <string name="mod_version_update_chip">Phiên bản %1$s ⬆ %2$s</string>
     <!-- Mod Detail -->
     <string name="mod_detail_title">Chi tiết bản Mod</string>
     <string name="delete_mod">Xóa Mod</string>
     <string name="error_loading_mod">Lỗi khi tải chi tiết Mod</string>
     <string name="mod_enabled">Mod đã bật</string>
     <string name="mod_disabled">Mod chưa bật</string>
-    <string name="mod_filename_format">Tệp: %s</string>
+    <string name="mod_filename_format">File: %s</string>
     <string name="mod_enable_status">Trạng thái kích hoạt</string>
     <string name="mod_icon_content_description">Biểu tượng Mod</string>
     <string name="mod_author_byline">bởi %s</string>
@@ -473,16 +571,21 @@
     <string name="mod_version_label">Phiên bản</string>
     <string name="mod_minecraft_versions_label">Các phiên bản Minecraft</string>
     <string name="mod_entry_label">Tệp chính</string>
-    <string name="mod_id_label">ID mod</string>
+    <string name="mod_id_label">Mod ID</string>
     <string name="mod_config_files_label">Cấu hình Files</string>
+    <string name="mod_file_label">Tệp</string>
+    <string name="mod_compat_warning">⚠ Dành cho %1$s</string>
+    <string name="total_mods_size">Dung lượng:</string>
     <string name="mod_unknown_author">Không rõ Tác giả</string>
     <string name="mod_unknown_version">Không rõ phiên bản</string>
     <string name="mod_all_versions">Tất cả các phiên bản được hỗ trợ</string>
     <string name="mod_no_config_files">Không có cấu hình có thể chỉnh sửa</string>
     <string name="mod_config_badge">CẤU HÌNH</string>
     <string name="mod_config_badge_with_count">CẤU HÌNH · %d</string>
+    <string name="mod_source_local">TỪ MÁY</string>
+    <string name="mod_source_github">GITHUB</string>
     <string name="mod_config_title_format">%s Cấu hình</string>
-    <string name="mod_config_not_found">Không tìm thấy cấu hình có thể chỉnh sửa.</string>
+    <string name="mod_config_not_found">Không tìm thấy cấu hình có thể chỉnh sửa</string>
     <string name="mod_config_load_failed">Không thể tải cấu hình: %s</string>
     <string name="mod_config_save_failed">Không thể lưu cấu hình</string>
     <string name="mod_config_saved">Cấu hình đã được lưu</string>
@@ -493,7 +596,7 @@
     <string name="mod_config_collapse">Thu gọn</string>
     <string name="mod_config_raw_json">Chỉnh sửa JSON thô</string>
     <string name="mod_config_raw_json_short">JSON</string>
-    <string name="mod_config_item_label">Mục %1$s</string>
+    <string name="mod_config_item_label">Item %1$s</string>
     <string name="mod_config_object_desc">Nhóm các thiết lập liên quan</string>
     <string name="mod_config_array_desc">Danh sách các giá trị</string>
     <string name="mod_config_range_prefix">Phạm vi</string>
@@ -512,13 +615,12 @@
         <item quantity="other">%d các lựa chọn</item>
     </plurals>
     <plurals name="mod_config_items_count">
-        <item quantity="other">%1$d mục</item>
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
     </plurals>
-
     <!-- Game Version Select Dialog -->
     <string name="game_version_select_title">Chọn phiên bản trò chơi</string>
     <string name="back">Quay về</string>
-
     <!-- Splash -->
     <string name="splash_logo_desc">Logo chiếc lá</string>
     <string name="minecraft_loading_title">Đang mở Minecraft</string>
@@ -529,10 +631,11 @@
     <string name="minecraft_loading_entering_game">Đang vào Minecraft</string>
     <string name="minecraft_loading_failed">Khởi chạy thất bại</string>
     <string name="minecraft_loading_return">Quay về Launcher</string>
+    <string name="minecraft_loading_copy_log">Sao chép log</string>
+    <string name="minecraft_loading_log_copied">Đã sao chép log khởi chạy</string>
     <string name="launcher_restart_title">Quay về Launcher</string>
     <string name="launcher_restart_subtitle">Chờ một chút trong khi chúng tôi đưa bạn trở lại</string>
     <string name="launcher_restart_status">Gần đến rồi…</string>
-
     <!-- Accounts & Microsoft Login -->
     <string name="accounts_title">Các tài khoản</string>
     <string name="microsoft_accounts">Các tài khoản Microsoft</string>
@@ -542,7 +645,6 @@
     <string name="sign_in">Đăng nhập</string>
     <string name="sign_out">Đăng xuất</string>
     <string name="accounts_active_privilege">Đã đăng nhập</string>
-
     <string name="ms_login_title">Đăng nhập Microsoft</string>
     <string name="ms_login_header_subtitle">Đăng nhập Minecraft an toàn</string>
     <string name="ms_login_starting">Đang bắt đầu đăng nhập Microsoft…</string>
@@ -560,9 +662,9 @@
     <string name="ms_device_code_login_desc">Mở phiên trình duyệt riêng tư với mã thiết bị đã được điền sẵn.</string>
     <string name="ms_webview_login">Mở đăng nhập nhúng</string>
     <string name="ms_webview_option_title">WebView nhúng</string>
-    <string name="ms_webview_login_desc">Đăng nhập mà không rời LeviLauncher. Dùng tùy chọn này khi luồng trình duyệt không khả dụng.</string>
+    <string name="ms_webview_login_desc">Đăng nhập mà không rời LeviLauncher Modder. Dùng tùy chọn này khi luồng trình duyệt không khả dụng.</string>
     <string name="ms_device_code_title">Đăng nhập bằng Mã thiết bị</string>
-    <string name="ms_device_code_instructions">Mở trang đăng nhập thiết bị của Microsoft, nhập mã này rồi chấp thuận quyền truy cập. LeviLauncher sẽ tự động hoàn tất.</string>
+    <string name="ms_device_code_instructions">Mở trang đăng nhập thiết bị của Microsoft, nhập mã này rồi chấp thuận quyền truy cập. LeviLauncher Modder sẽ tự động hoàn tất.</string>
     <string name="ms_device_code_label">Mã thiết bị Microsoft</string>
     <string name="ms_device_code_requesting">Đang yêu cầu mã bảo mật…</string>
     <string name="ms_device_code_waiting_code">--------</string>
@@ -576,29 +678,52 @@
     <string name="ms_device_code_copied">Đã sao chép mã</string>
     <string name="ms_device_code_open_browser">Mở đăng nhập Microsoft</string>
     <string name="ms_device_code_step_title">Hoàn tất đăng nhập trong trình duyệt</string>
-    <string name="ms_device_code_browser_note">LeviLauncher mở trình duyệt mặc định trong phiên riêng tư, tự động điền mã và yêu cầu đăng nhập Microsoft mới.</string>
+    <string name="ms_device_code_browser_note">LeviLauncher Modder mở trình duyệt mặc định trong phiên riêng tư, tự động điền mã và yêu cầu đăng nhập Microsoft mới.</string>
     <string name="ms_choose_other_method">Phương thức khác</string>
     <string name="ms_no_browser">Không có trình duyệt nào trên thiết bị này.</string>
     <string name="ms_default_browser_no_private_mode">Trình duyệt mặc định của bạn không hỗ trợ đăng nhập riêng tư. Hãy cập nhật hoặc dùng đăng nhập WebView.</string>
     <string name="ms_login_ssl_failed">Không thể xác minh trang đăng nhập Microsoft bảo mật.</string>
     <string name="ms_login_state_failed">Không thể xác minh phản hồi đăng nhập Microsoft. Hãy bắt đầu đăng nhập lại.</string>
     <string name="ms_login_missing_code">Microsoft không trả về mã đăng nhập. Hãy bắt đầu đăng nhập lại hoặc dùng Mã thiết bị.</string>
-
     <string name="ms_set_active">Đặt trạng thái hoạt động</string>
     <string name="ms_delete">Xóa</string>
     <string name="ms_active_badge">Bật</string>
     <string name="ms_account_subtitle_format">ID người dùng: %1$s • Đã cập nhật: %2$s</string>
     <string name="xbox_avatar">Ảnh đại diện Xbox</string>
-    <string name="launcher_managed_mc_login">Đăng nhập vào Minecraft bằng LeviLauncher</string>
+    <string name="launcher_managed_mc_login">Đăng nhập vào Minecraft bằng LeviLauncher Modder</string>
+    <string name="storage_root">Vị trí lưu trữ</string>
+    <string name="storage_root_dialog_message">Android/media bị trình quét media của hệ thống soi liên tục nên game dễ giật. Android/data và bộ nhớ trong thì không bị quét. Lưu ý: dữ liệu ở bộ nhớ trong sẽ mất khi gỡ ứng dụng.</string>
+    <string name="storage_root_mode_media">Thư mục Media (mặc định)</string>
+    <string name="storage_root_mode_app_external">Thư mục ứng dụng (Android/data)</string>
+    <string name="storage_root_mode_internal">Bộ nhớ trong (/data/data)</string>
+    <string name="storage_root_migrate_title">Chuyển dữ liệu sẵn có?</string>
+    <string name="storage_root_migrate_message">Có thể mang toàn bộ dữ liệu game sang vị trí mới. Cài đặt nặng thì mất vài phút, cứ để yên launcher cho tới khi xong nhé.</string>
+    <string name="storage_root_move_and_switch">Chuyển dữ liệu rồi đổi</string>
+    <string name="storage_root_switch_only">Đổi luôn, không chuyển dữ liệu</string>
+    <string name="storage_root_switch_anyway">Vẫn đổi</string>
+    <string name="storage_root_conflict_message">Vị trí mới đã có sẵn dữ liệu. Đổi sang đó sẽ dùng dữ liệu tại chỗ, còn dữ liệu hiện tại vẫn giữ nguyên ở nơi cũ.</string>
+    <string name="storage_root_migrating">Đang chuyển dữ liệu, chờ chút nha…</string>
+    <string name="storage_root_move_failed">Chuyển dữ liệu không thành công. Vị trí lưu trữ vẫn như cũ.</string>
+    <string name="storage_root_switched">Đã cập nhật vị trí lưu trữ</string>
+    <string name="storage_root_game_running">Đóng game rồi hãy đổi vị trí lưu trữ nha</string>
     <string name="dialog_title_login_required">Cần đăng nhập</string>
     <string name="dialog_message_login_required">Tính năng đăng nhập do launcher quản lý đã được bật, nhưng chưa có tài khoản nào được đăng nhập. Vui lòng vào mục Tài khoản để đăng nhập.</string>
     <string name="go_to_accounts">Tài khoản</string>
     <string name="disable_launcher_login_and_continue">Đóng</string>
-
     <string name="ms_feature_disabled_title">Tính năng bị tắt</string>
-    <string name="ms_feature_disabled_desc">Hãy bật “Đăng nhập Minecraft bằng LeviLauncher” trong Cài đặt để quản lý tài khoản Microsoft.</string>
+    <string name="ms_feature_disabled_desc">Hãy bật “Đăng nhập Minecraft bằng LeviLauncher Modder” trong Cài đặt để quản lý tài khoản Microsoft.</string>
     <string name="ms_activated">Đã kích hoạt</string>
-
+    <string name="ms_test_account">Kiểm tra</string>
+    <string name="ms_test_account_running">Đang kiểm tra phiên đăng nhập…</string>
+    <string name="ms_test_account_ok_title">Tài khoản vẫn ổn</string>
+    <string name="ms_test_account_ok_msg">Tài khoản %1$s đang hoạt động bình thường.</string>
+    <string name="ms_test_account_failed_title">Kiểm tra không thành công</string>
+    <string name="ms_test_account_fix_hint">Xóa tài khoản này rồi đăng nhập lại để sửa nhé.</string>
+    <string name="ms_token_summary_msa">Tài khoản Microsoft</string>
+    <string name="ms_token_summary_xbox_live">Xbox Live</string>
+    <string name="ms_token_summary_bedrock">Minecraft (Bedrock)</string>
+    <string name="ms_token_summary_valid">Token %1$s còn hiệu lực đến %2$s</string>
+    <string name="ms_token_summary_expired">Token %1$s đã hết hạn (từ %2$s)</string>
     <!-- Popup labels -->
     <string name="label_current_account">Tài khoản hiện tại</string>
     <string name="label_other_accounts">Các tài khoản khác</string>
@@ -620,13 +745,14 @@
     <string name="dialog_title_exit_app">Thoát ứng dụng</string>
     <string name="dialog_message_exit_app">Bạn có chắc chắn muốn thoát ra không?</string>
     <string name="dialog_positive_exit">Thoát</string>
+    <string name="farewell_thanks">Cam on vi da den</string>
     <string name="show_logcat_overlay">Lớp phủ Logcat</string>
-
-
-
-
-
-
+    <string name="foreground_service">Dịch vụ tiền cảnh</string>
+    <string name="foreground_service_desc">Giữ Minecraft tiếp tục chạy khi bạn chuyển ứng dụng bằng cách ngăn Bedrock tạm dừng phiên đang hoạt động và giữ tiến trình, CPU cùng Wi-Fi luôn hoạt động.</string>
+    <string name="foreground_service_warning">Lưu ý: Có thể khiến điện thoại nóng nhanh hơn và tăng mức sử dụng pin.</string>
+    <string name="foreground_service_channel">Bảo vệ Minecraft khi chạy nền</string>
+    <string name="foreground_service_notification_title">Minecraft đang được giữ hoạt động</string>
+    <string name="foreground_service_notification_text">Chế độ nền của Minecraft đang hoạt động. CPU và quyền truy cập mạng được duy trì cho phiên hiện tại.</string>
     <string name="logcat_live">Logcat: <b>trực tiếp</b></string>
     <string name="logcat_paused">Logcat: đã tạm dừng</string>
     <!-- Logcat Overlay i18n -->
@@ -637,46 +763,47 @@
     <string name="logcat_autoscroll">Tự động cuộn</string>
     <string name="logcat_pause">Dừng</string>
     <string name="logcat_clear">Xóa</string>
+    <string name="logcat_export">Xuất log ra ngoài</string>
+    <string name="logcat_export_empty">Chưa có gì để xuất cả!</string>
+    <string name="logcat_export_failed">Chết, xuất log hỏng mất rồi!</string>
+    <string name="logcat_export_done">Đã xuất log ra ngoài rồi nha!</string>
     <string name="logcat_close">Đóng</string>
     <string name="logcat_corner_bottom_left">Thay đổi kích thước: góc dưới bên trái</string>
     <string name="logcat_corner_bottom_right">Thay đổi kích thước: góc dưới bên phải</string>
-
     <!-- Inbuilt Mods -->
     <string name="inbuilt_mods">Mods có sẵn</string>
     <string name="inbuilt_mods_title">Mods có sẵn</string>
-    <string name="inbuilt_mods_subtitle">Mods có sẵn, sẵn sàng sử dụng.</string>
-    <string name="no_inbuilt_mods_available">Tất cả Mods có sẵn đã được thêm vào.</string>
+    <string name="inbuilt_mods_subtitle">Các mod có sẵn, sẵn sàng để chiến</string>
+    <string name="no_inbuilt_mods_available">Tất cả Mods có sẵn đã được thêm vào</string>
     <string name="inbuilt_mod_added">%s đã thêm vào mods</string>
     <string name="inbuilt_mod_removed">%s đã xóa khỏi mods</string>
     <string name="add">Thêm</string>
     <string name="remove">Xóa</string>
-    
     <!-- Inbuilt Mods -->
-    <string name="inbuilt_mod_quick_drop">Thả nhanh</string>
+    <string name="inbuilt_mod_quick_drop">Thả Nhanh</string>
     <string name="inbuilt_mod_quick_drop_desc">Thả vật phẩm nhanh</string>
     <string name="inbuilt_mod_camera">Đổi góc nhìn nhanh</string>
     <string name="inbuilt_mod_camera_desc">Chuyển đổi chế độ xem camera</string>
     <string name="inbuilt_mod_hud">Ẩn HUD</string>
     <string name="inbuilt_mod_hud_desc">Ẩn hotbar và UI</string>
-    <string name="mod_config_hide_launcher_hud">Ẩn cả HUD và các nút lớp phủ của launcher</string>
     <string name="inbuilt_mod_autosprint">Tự động chạy nhanh</string>
     <string name="inbuilt_mod_autosprint_desc">Bật/tắt chế độ chạy nhanh</string>
-    <string name="inbuilt_mod_chick_pet">Gà con thú cưng</string>
+    <string name="inbuilt_mod_chick_pet">Gà Con</string>
     <string name="inbuilt_mod_chick_pet_desc">Một chú gà con dễ thương được tạo hình bằng pixel, biết đi lại, ngủ và chạy khi được chạm vào! UwU</string>
-    <string name="inbuilt_mod_zoom">Thu phóng</string>
+    <string name="inbuilt_mod_zoom">Zoom</string>
     <string name="inbuilt_mod_zoom_desc">Nhấn giữ để phóng to, tương tự OptiFine zoom</string>
     <string name="zoom_level_label">Mức độ Zoom:</string>
     <string name="zoom_keybind_label">Phím tắt Zoom:</string>
     <string name="zoom_keybind_press">Nhấn phím bất kỳ…</string>
     <string name="zoom_keybind_tap_to_change">Chạm để thay đổi</string>
     <string name="inbuilt_mod_fps_display">Hiển thị FPS</string>
-    <string name="inbuilt_mod_fps_display_desc">Hiển thị số khung hình hiện tại mỗi giây.</string>
+    <string name="inbuilt_mod_fps_display_desc">Hiển thị số khung hình hiện tại mỗi giây</string>
     <string name="inbuilt_mod_cps_display">Hiển thị CPS</string>
     <string name="inbuilt_mod_cps_display_desc">Hiển thị số lần nhấp chuột mỗi giây</string>
     <string name="inbuilt_mod_snaplook">Snaplook</string>
     <string name="inbuilt_mod_snaplook_desc">Giữ nút để nhanh chóng nhìn ra phía sau. (third person front)</string>
     <string name="inbuilt_mod_virtual_cursor">Con trỏ ảo</string>
-    <string name="inbuilt_mod_virtual_cursor_desc">Sử dụng virtual trackpad để điều khiển chuột.</string>
+    <string name="inbuilt_mod_virtual_cursor_desc">Sử dụng virtual trackpad để điều khiển chuột</string>
     <string name="virtual_cursor_enabled">Con trỏ đã được bật</string>
     <string name="virtual_cursor_disabled">Con trỏ chuột đã tắt</string>
     <string name="cursor_sensitivity_label">Độ nhạy của con trỏ:</string>
@@ -695,14 +822,13 @@
     <string name="overlay_button_size_value">Kích thước: %1$ddp</string>
     <string name="overlay_button_opacity_value">Độ mờ: %1$d%%</string>
     <string name="overlay_button_lock">Khóa vị trí</string>
-    <string name="overlay_button_lock_desc">Ngăn chặn việc kéo lê và kích hoạt ngoài ý muốn.</string>
+    <string name="overlay_button_lock_desc">Ngăn chặn việc kéo lê và kích hoạt ngoài ý muốn</string>
     <string name="settings">Cài đặt</string>
-
     <!-- Extract Structures -->
     <string name="extract_structures">Trích xuất cấu trúc</string>
-    <string name="no_structures_found">Không tìm thấy cấu trúc nào trên thế giới này.</string>
+    <string name="no_structures_found">Không tìm thấy cấu trúc nào trên thế giới này</string>
     <string name="no_structures_found_title">Không tìm thấy cấu trúc nào</string>
-    <string name="no_structures_found_message">Không tìm thấy cấu trúc nào trong thế giới này.\n\nĐể trích xuất cấu trúc:\n1. Mở thế giới này trong Minecraft bằng trình khởi chạy này.\n2. Đặt một khối cấu trúc và chọn chế độ Lưu.\n3. Đặt tên cho cấu trúc rồi nhấn Lưu.\n4. Thoát khỏi thế giới và quay lại đây.\n5. Nhấn Trích xuất cấu trúc lần nữa.</string>
+    <string name="no_structures_found_message">Không tìm thấy cấu trúc nào trên thế giới này.\n\nĐể trích xuất một cấu trúc:\n1. Mở thế giới này trong Minecraft bằng launcher này.\n2. Đặt một khối cấu trúc (Structure Block) và chỉnh thành chế độ Lưu.\n3. Đặt tên cho cấu trúc của bạn và nhấn Lưu.\n4. Rời khỏi thế giới và trở lại đây.\n5. Nhấn \"Extract Structures\" lại lần nữa</string>
     <string name="structures_exported">Đã xuất %1$d cấu trúc tới %2$s</string>
     <string name="structures_exported_zip">Đã xuất %d cấu trúc tới ZIP</string>
     <string name="structure_found">Tìm thấy cấu trúc</string>
@@ -711,7 +837,6 @@
     <string name="extract">Xuất</string>
     <string name="structures_found_title">Tìm thấy cấu trúc</string>
     <string name="structures_found_count">Tìm thấy %d cấu trúc trên thế giới này</string>
-
     <!-- Mod Menu -->
     <string name="mod_menu">Menu mod</string>
     <string name="mod_menu_modules">Mô-đun</string>
@@ -723,7 +848,7 @@
     <string name="mod_menu_filter_inbuilt">Tích hợp</string>
     <string name="mod_menu_filter_external">Bên ngoài</string>
     <string name="mod_menu_search_hint">Tìm mods…</string>
-    <string name="mod_menu_no_mods">Không có bản mods nào được thêm vào.</string>
+    <string name="mod_menu_no_mods">Không có bản mod nào được thêm vào</string>
     <string name="mod_menu_no_favorites">Chưa có mod yêu thích</string>
     <string name="mod_menu_no_matches">Không có mod phù hợp</string>
     <string name="mod_menu_group_inbuilt">Tính năng tích hợp</string>
@@ -733,13 +858,9 @@
     <string name="mod_menu_appearance">Giao diện</string>
     <string name="mod_menu_pause_menu_only">Chỉ trong menu tạm dừng</string>
     <string name="mod_menu_pause_menu_only_desc">Chỉ hiển thị menu mod ở màn hình tạm dừng</string>
-    <string name="mod_menu_keybind">Phím tắt menu Mod</string>
-    <string name="mod_menu_keybind_desc">Nhấn để thay đổi phím tắt bàn phím</string>
-    <string name="mod_menu_keybind_reset">Đặt lại thành M</string>
-    <string name="mod_menu_keybind_unbound">Chưa gán</string>
     <string name="mod_menu_default_percent" formatted="false">100%</string>
     <string name="mod_menu_percent_value">%1$d%%</string>
-    <string name="mod_menu_settings_coming">Các cài đặt sẽ sớm được cập nhật.</string>
+    <string name="mod_menu_settings_coming">Các cài đặt sẽ sớm được cập nhật</string>
     <string name="mod_menu_notifications">Thông báo</string>
     <string name="mod_menu_notifications_desc">Hiển thị thông báo khi bật mods</string>
     <string name="mod_menu_opacity">Độ mờ của Mod Menu</string>
@@ -783,23 +904,21 @@
     <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">Kéo để di chuyển bảng</string>
     <string name="hud_editor_drag_description">Trình chỉnh sửa HUD. Kéo khu vực này để di chuyển bảng.</string>
-
     <!-- Options Editor -->
     <string name="edit_options">Chỉnh sửa tùy chọn</string>
     <string name="options_file_not_found">Không tìm thấy file tùy chọn</string>
-    <string name="no_options_found">Không tìm thấy tùy chọn nào.</string>
+    <string name="no_options_found">Không tìm thấy tùy chọn nào</string>
     <string name="search_options_hint">Tìm kiếm tùy chọn…</string>
-    <string name="no_matching_options">Không tìm thấy tùy chọn phù hợp.</string>
+    <string name="no_matching_options">Không tìm thấy tùy chọn phù hợp</string>
     <string name="error_loading_options">Lỗi khi tải tùy chọn</string>
     <string name="options_saved">Các tùy chọn đã được lưu thành công</string>
-
     <!-- Quick Launch -->
     <string name="quick_launch_title">Khởi chạy nhanh</string>
-    <string name="quick_launch_subtitle">Khởi chạy Minecraft với các hành động cụ thể bằng giao thức URI.</string>
+    <string name="quick_launch_subtitle">Khởi chạy Minecraft với các hành động cụ thể bằng giao thức URI</string>
     <string name="quick_launch_how_to_play">Cách chơi</string>
     <string name="quick_launch_how_to_play_desc">Mở hướng dẫn chơi</string>
     <string name="quick_launch_servers_tab">Tab Máy chủ</string>
-    <string name="quick_launch_servers_tab_desc">Mở tab máy chủ trong menu trò chơi.</string>
+    <string name="quick_launch_servers_tab_desc">Mở tab máy chủ trong menu trò chơi</string>
     <string name="quick_launch_profile">Hồ sơ / Phòng thay đồ</string>
     <string name="quick_launch_profile_desc">Mở màn hình tùy chỉnh nhân vật của bạn</string>
     <string name="quick_launch_store_home">Trang chủ Marketplace</string>
@@ -820,7 +939,6 @@
     <string name="quick_launch_command_desc">Thực thi lệnh gạch chéo trong trò chơi</string>
     <string name="quick_launch_custom_uri">URI tùy chỉnh</string>
     <string name="quick_launch_custom_uri_desc">Nhập một URI minecraft:// tùy chỉnh</string>
-
     <!-- Quick Launch Dialogs -->
     <string name="server_ip_hint">Địa chỉ IP máy chủ</string>
     <string name="server_port_hint">Cổng (mặc định: 19132)</string>
@@ -832,26 +950,22 @@
     <string name="uri_hint">minecraft://…</string>
     <string name="custom_uri_hint">Nhập đầy đủ URI minecraft://. Ví dụ:\nminecraft://openStore\nminecraft://?showStoreOffer=UUID</string>
     <string name="select_tab">Chọn tab:</string>
-
     <!-- Quick Launch Validation -->
-    <string name="server_ip_required">Cần có địa chỉ IP máy chủ.</string>
-    <string name="server_details_required">Cần có tên máy chủ và địa chỉ IP.</string>
+    <string name="server_ip_required">Cần có địa chỉ IP máy chủ</string>
+    <string name="server_details_required">Cần có tên máy chủ và địa chỉ IP</string>
     <string name="invalid_port">Số cổng không hợp lệ</string>
-    <string name="invite_code_required">Cần có mã mời.</string>
+    <string name="invite_code_required">Cần có mã mời</string>
     <string name="world_name_required">Tên thế giới là bắt buộc</string>
     <string name="command_required">Lệnh này là bắt buộc</string>
     <string name="invalid_minecraft_uri">URI minecraft:// không hợp lệ</string>
-
     <!-- Quick Launch Actions -->
     <string name="connect">Kết nối</string>
     <string name="join">Tham gia</string>
     <string name="load">Tải</string>
     <string name="execute">Thực thi</string>
-
     <!-- Quick Actions Menu -->
     <string name="quick_launch">Khởi chạy nhanh</string>
     <string name="quick_launch_menu_subtitle">Khởi chạy với các hành động URI</string>
-
     <!-- CurseForge -->
     <string name="curseforge_title">CurseForge</string>
     <string name="curseforge_subtitle">Duyệt và tải xuống nội dung</string>
@@ -861,7 +975,6 @@
     <string name="curseforge_importing">Đang nhập…</string>
     <string name="curseforge_download_failed">Tải xuống thất bại</string>
     <string name="curseforge_available_files">Các tệp có sẵn</string>
-
     <!-- Navigation Bar -->
     <string name="nav_launch">Khởi chạy</string>
     <string name="nav_download">Tải xuống</string>
@@ -869,7 +982,6 @@
     <string name="nav_instances">Các phiên bản</string>
     <string name="nav_about">Về</string>
     <string name="nav_settings">Cài đặt</string>
-
     <string name="search_instances_hint">Tìm kiếm…</string>
     <string name="instances_label">Các phiên bản</string>
     <string name="select_instance_title">Chọn phiên bản</string>
@@ -879,27 +991,31 @@
     <string name="tag_installed">Đã cài đặt</string>
     <string name="tag_custom">Tùy chỉnh</string>
     <string name="vanilla_prefix">Vanilla %s</string>
-
     <string name="about_page_title">Về</string>
-    <string name="about_subtitle">LeviLauncher — Một Launcher Hiện Đại Cho Minecraft Bedrock</string>
+    <string name="about_subtitle">LeviLauncher Modder — Một Launcher Hiện Đại Cho Minecraft Bedrock</string>
     <string name="about_authors_title">👥 Tác giả &amp; Người bảo trì</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">Tác giả</string>
-    <string name="about_author_role">Tác giả LeviLauncher</string>
+    <string name="about_author_role">Tác giả LeviLauncher Modder</string>
+    <string name="about_modder_name">sang765</string>
+    <string name="about_modder_badge">Modder</string>
+    <string name="about_modder_role">Modder Version bởi sang765</string>
+    <string name="about_modder_github">sang765 Github</string>
+    <string name="about_contributors_title">👥 Cộng tác viên</string>
+    <string name="about_contributor_commits">%d commit</string>
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">Mã nguồn &amp; Mã nguồn mở</string>
-    <string name="about_github_repo">GitHub · LeviLauncher</string>
-    <string name="about_github_org">LiteLDev</string>
+    <string name="about_github_repo">GitHub · LeviLauncher Modder</string>
+    <string name="about_github_org">sang765</string>
     <string name="about_license_note">Xem file LICENSE trong kho lưu trữ để biết chi tiết về giấy phép.</string>
     <string name="about_contribute_title">Đóng góp</string>
-    <string name="about_contribute_desc">Chúng tôi hoan nghênh các đóng góp thông qua Issues hoặc Pull Requests để cải thiện LeviLauncher.</string>
-    <string name="about_issues">Báo cáo sự cố</string>
-    <string name="about_star_fork">Gắn sao / Fork</string>
-
+    <string name="about_contribute_desc">Chúng tôi hoan nghênh các đóng góp thông qua Issues hoặc Pull Requests để cải thiện LeviLauncher Modder.</string>
+    <string name="about_issues">Vấn đề</string>
+    <string name="about_star_fork">Sao / Fork</string>
     <string-array name="launcher_tips">
         <item>Phần Cài đặt cho phép bạn điều chỉnh chủ đề, màu sắc, hình nền và các tùy chọn hiển thị khác sao cho phù hợp với thiết lập của mình.</item>
-        <item>LeviLauncher là mã nguồn mở. Vui lòng sử dụng GitHub Issues để báo cáo sự cố hoặc đề xuất cải tiến.</item>
+        <item>LeviLauncher Modder là mã nguồn mở. Vui lòng sử dụng GitHub Issues để báo cáo sự cố hoặc đề xuất cải tiến.</item>
         <item>Sử dụng menu thả xuống phiên bản để nhanh chóng chuyển đổi giữa các phiên bản hiện tại.</item>
         <item>Liệu mọi người có thực sự đọc những thứ này không:)?</item>
         <item>Bạn có thể kéo các mod để thay đổi thứ tự ưu tiên tải của chúng.</item>
@@ -909,16 +1025,10 @@
         <item>Quản lý nhiều tài khoản Xbox ngay trong trình khởi chạy và chuyển đổi giữa chúng một cách liền mạch.</item>
         <item>CurseForge cho phép bạn duyệt và tải xuống nội dung do cộng đồng trực tiếp thực hiện.</item>
         <item>Nhập các bản mod để mở rộng hoặc nâng cao các tính năng và hiệu năng của Minecraft.</item>
-        <item>Bạn cũng có thể dùng GIF động làm hình nền trình khởi chạy.</item>
-        <item>Đổi biểu tượng của bản cài trong phần cài đặt của bản đó.</item>
-        <item>Đánh dấu sao cho mô-đun trong menu mod để tìm nhanh trong Yêu thích.</item>
-        <item>Kéo tiêu đề menu mod để di chuyển hoặc kéo góc dưới bên phải để đổi kích thước.</item>
-        <item>Dùng Chỉ tương thích trong Mod bên ngoài để lọc theo phiên bản Minecraft của bạn.</item>
-        <item>Sao lưu thế giới trước khi chỉnh sửa dữ liệu NBT của nó.</item>
     </string-array>
     <!-- Personalization -->
     <string name="theme_color_title">Màu chủ đề</string>
-    <string name="theme_color_desc">Màu nhấn chủ đạo của ứng dụng</string>
+    <string name="theme_color_desc">Màu nhấn chủ đạo của ứng dụng. Nếu bạn chưa chọn, màu sẽ được lấy từ hình nền.</string>
     <string name="preset_colors">MÀU SẮC CÀI SẴN</string>
     <string name="more_colors">NHIỀU MÀU SẮC HƠN</string>
     <string name="bg_image_title">Hình nền</string>
@@ -931,10 +1041,8 @@
     <string name="bg_image_brightness_value">%1$d%%</string>
     <string name="select_image">Chọn hình ảnh</string>
     <string name="clear">Xóa</string>
-
     <string name="unsupported_version_title">Phiên bản không được hỗ trợ</string>
-    <string name="unsupported_version_msg">Trình khởi chạy này không hỗ trợ các phiên bản Minecraft cũ hơn 1.21.80</string>
-
+    <string name="unsupported_version_msg">Trình khởi chạy này không hỗ trợ các phiên bản Minecraft cũ hơn 1.21.80.</string>
     <!-- Generic UI strings added during localization cleanup -->
     <string name="close">Đóng</string>
     <string name="previous">Trước</string>
@@ -945,6 +1053,29 @@
     <string name="sort">Sắp xếp</string>
     <string name="website">Trang web</string>
     <string name="description">Mô tả</string>
+    <string name="gallery">Ảnh</string>
+    <string name="no_screenshots">Chưa có ảnh nào</string>
+    <string name="link_copied">Đã copy link</string>
+    <string name="page_counter">%1$d/%2$d</string>
+    <string name="screenshot_video_title">Video %1$d</string>
+    <string name="stat_downloads_format">%1$s lượt tải</string>
+    <string name="stat_likes_format">%1$s lượt thích</string>
+    <string name="stat_updated_format">Cập nhật %1$s</string>
+    <string name="cf_filters">Bộ lọc</string>
+    <string name="cf_filter_count">Bộ lọc (%1$d)</string>
+    <string name="cf_browse_by">Duyệt theo</string>
+    <string name="cf_categories">Thể loại</string>
+    <string name="cf_game_versions">Phiên bản game</string>
+    <string name="cf_categories_unavailable">Thể loại đang tải, đóng rồi mở lại bộ lọc sau một tí nhé</string>
+    <string name="cf_show_all">Hiện tất cả</string>
+    <string name="cf_show_less">Thu gọn</string>
+    <string name="cf_view_results">Xem kết quả</string>
+    <string name="cf_clear_all">Xóa hết</string>
+    <string name="cf_browse_addons">Addons</string>
+    <string name="cf_browse_maps">Map</string>
+    <string name="cf_browse_texture_packs">Resource Pack</string>
+    <string name="cf_browse_scripts">Scripts</string>
+    <string name="cf_browse_skins">Skin</string>
     <string name="category">Danh mục</string>
     <string name="maintainer">Người bảo trì</string>
     <string name="youtube">YouTube</string>
@@ -983,9 +1114,13 @@
     <string name="mod_load_order_placeholder">Thứ tự tải: 1</string>
     <string name="custom_color_hex_rgb">Màu tùy chỉnh (HEX/RGB)</string>
     <string name="custom_color_hint">#RRGGBB hoặc R,G,B</string>
+    <string name="wallpaper_color_from_wallpaper">Lấy màu từ hình nền</string>
+    <string name="wallpaper_color_applied">Đã lấy màu chủ đề từ hình nền</string>
+    <string name="wallpaper_color_failed">Không lấy được màu từ hình nền</string>
+    <string name="wallpaper_color_failed_title">Không đọc được hình nền</string>
+    <string name="wallpaper_color_failed_storage_message">Android 11 trở xuống cần quyền truy cập bộ nhớ để đọc hình nền. Hãy cấp quyền rồi thử lại.</string>
     <string name="screenshot_name_placeholder">Tên ảnh chụp màn hình</string>
     <string name="screenshot_date_placeholder">Ngày: 2024-01-01 12:00:00</string>
-
     <!-- More Buttons editor -->
     <string name="more_buttons_intro">Tạo các nút trên màn hình theo phong cách Minecraft, mỗi nút được ánh xạ chính xác tới một phím bàn phím. Các nút không bao giờ chạy macro, chuỗi phím, lặp tự động hoặc tự động nhấp.</string>
     <string name="more_buttons_add_button">Thêm nút</string>
@@ -1043,8 +1178,6 @@
     <string name="more_buttons_save_failed">Không thể lưu nút này.</string>
     <string name="more_buttons_no_svg_selected">Chưa chọn SVG</string>
     <string name="more_buttons_default_name">Nút</string>
-
-
     <!-- Hotbar Slot -->
     <string name="inbuilt_mod_hotbar_slot">Ô thanh nhanh</string>
     <string name="inbuilt_mod_hotbar_slot_desc">Thêm các nút 1–9 riêng để chọn ô trên thanh nhanh</string>
@@ -1056,10 +1189,19 @@
     <string name="mod_config_hotbar_slot_opacity">Độ mờ ô thanh nhanh %1$d</string>
     <!-- Changelog & News -->
     <string name="changelog_title">Có gì mới</string>
-    <string name="changelog_version">LeviLauncher %1$s</string>
+    <string name="changelog_translate">Dịch</string>
+    <string name="changelog_translating">Đang dịch…</string>
+    <string name="changelog_show_original">Xem bản gốc</string>
+    <string name="changelog_translate_failed">Dịch không được rồi, thử lại nha</string>
+    <string name="changelog_version">LeviLauncher Modder %1$s</string>
     <string name="changelog_continue">Tiếp tục</string>
+    <string name="changelog_close">Đóng</string>
+    <string name="abi_warning_title">Cảnh báo!</string>
+    <string name="abi_warning_message">Bạn đang sử dụng thiết bị arm64-v8a. Việc chạy bản armeabi-v7a của %1$s có thể mang đến trải nghiệm không ổn định. Bạn có muốn sử dụng phiên bản arm64-v8a của %1$s chứ?</string>
+    <string name="abi_warning_download">Tải bản arm64-v8a</string>
+    <string name="abi_warning_stay">Không sợ</string>
     <string name="news_title">Tin tức launcher</string>
-    <string name="news_subtitle">Cập nhật, thông báo và các lưu ý quan trọng từ đội ngũ LeviLauncher.</string>
+    <string name="news_subtitle">Cập nhật, thông báo và các lưu ý quan trọng từ đội ngũ LeviLauncher Modder.</string>
     <string name="news_enable_notifications">Bật thông báo</string>
     <string name="news_refresh">Làm mới tin tức</string>
     <string name="news_empty">Chưa có tin tức nào được đăng.</string>
@@ -1069,7 +1211,7 @@
     <string name="news_refresh_failed">Không thể làm mới. Đang hiển thị tin đã lưu.</string>
     <string name="news_unread_description">Tin tức launcher, %1$d chưa đọc</string>
     <string name="news_notification_channel">Tin tức launcher</string>
-    <string name="news_notification_channel_description">Thông báo mới và các lưu ý quan trọng từ LeviLauncher</string>
+    <string name="news_notification_channel_description">Thông báo mới và các lưu ý quan trọng từ LeviLauncher Modder</string>
     <string name="mod_config_category_slots">Ô</string>
     <string name="mod_config_category_appearance">Giao diện</string>
     <string name="mod_config_category_behavior">Hành vi</string>
@@ -1104,17 +1246,182 @@
     <string name="batch_transferring">Đang chuyển %1$d trên %2$d…</string>
     <string name="batch_result">%1$d hoàn tất, %2$d thất bại</string>
     <string name="choose_export_folder">Chọn thư mục xuất</string>
+    <string name="game_crash_title">Uh oh!</string>
+    <string name="game_crash_message">Hình như game của bạn vừa bị crash nè, xem chuyện gì vừa xảy ra đi.</string>
+    <string name="game_crash_log_unavailable">Không đọc được nhật ký crash.</string>
+    <string name="game_crash_close">Đóng</string>
+    <string name="game_crash_open_log">Mở crash log</string>
+    <string name="game_crash_share_log">Chia sẻ crash log</string>
+    <string name="crash_logs_title">Nhật ký lỗi</string>
+    <string name="crash_logs_empty">Chưa có nhật ký lỗi nào</string>
+    <string name="mod_impact_title">Phát hiện ảnh hưởng</string>
+    <string name="mod_impact_message">Sau khi phân tích crash log thì chúng mình nhận thấy đây khả năng cao crash một trong số mod mà bạn đã cài đặt, Hãy kiểm tra thử xem như thế nào nhé.</string>
+    <string name="mod_impact_flagged_label">Mod bị gắn cờ:</string>
+    <string name="mod_impact_check_later">Sẽ check sau</string>
+    <string name="mod_impact_disable_flagged">Tắt các bản mod bị flag</string>
+    <string name="mod_impact_relaunch">Khởi động lại game</string>
+    <string name="mod_impact_disabled_toast">Đã tắt các mod bị flag</string>
+    <string name="tag_patch">Minecraft Patch</string>
+    <string name="patch_warning_title">Cảnh báo trước khi chơi</string>
+    <string name="patch_warning_message">Minecraft Patch thường có thêm các bản vá sửa sẵn vậy nên nếu bạn chạy mod ở trên Minecraft Patch thì có thể game sẽ không hoạt động ổn định so với Minecraft bình thường hoặc thậm chí tệ hơn là crash luôn game, vậy nên hãy cân nhắc trước khi chơi Minecraft Patch với mod của LeviLauncher.</string>
+    <string name="patch_warning_dont_show">Không hiển thị cảnh báo này trong tương lai</string>
+    <string name="patch_warning_ack">Đã Hiểu</string>
+    <string name="nav_bar_position_title">Vị trí thanh điều hướng</string>
+    <string name="nav_position_top">Trên</string>
+    <string name="nav_position_bottom">Dưới</string>
+    <string name="nav_position_left">Trái</string>
+    <string name="nav_position_right">Phải</string>
+    <string name="mod_menu_keybind">Phím của Mod Menu</string>
+    <string name="mod_menu_keybind_desc">Nhấn để thay đổi phím tắt</string>
+    <string name="mod_menu_keybind_reset">Cài lại thành M</string>
+    <string name="mod_menu_keybind_unbound">Không gắn</string>
     <string name="mod_config_activation_keybind">Phím tắt kích hoạt</string>
-    <string name="mod_config_edit_controls">Chỉnh sửa điều khiển</string>
+    <string name="mod_config_edit_controls">Sửa điều khiển</string>
     <string name="mod_config_display_size_dp">Kích thước hiển thị (dp)</string>
-    <string name="mod_config_clear_keybind">Xóa phím tắt</string>
-    <string name="bg_media_title">Hình nền</string>
-    <string name="bg_media_desc">Chọn ảnh hoặc GIF</string>
-    <string name="bg_media_select">Chọn hình nền</string>
-    <string name="bg_media_none">Chưa chọn hình nền</string>
-    <string name="bg_media_importing">Đang nhập hình nền…</string>
-    <string name="bg_media_import_failed">Không thể tải hình nền này. Hãy chọn ảnh hoặc GIF được hỗ trợ.</string>
+    <string name="mod_config_clear_keybind">Xóa phím gắn</string>
+    <string name="bg_media_title">Nền</string>
+    <string name="bg_media_desc">Chọn một hình ảnh hoặc GIF</string>
+    <string name="bg_media_select">Chọn nền</string>
+    <string name="bg_media_none">Không có nền nào được chọn</string>
+    <string name="bg_media_importing">Đang nhập nền…</string>
+    <string name="bg_media_import_failed">Không thể tải nền này. Vui lòng chọn ảnh hoặc GIF được hỗ trợ.</string>
+    <string name="bg_animation_warp">Warp</string>
+    <string name="bg_animation_ripple">Gợn sóng</string>
+    <string name="bg_animation_bubbles">Bong bóng</string>
+    <string name="bg_animation_fireflies">Đom đóm</string>
+    <string name="bg_animation_aurora">Cực quang</string>
+    <string name="bg_animation_grid">Synthwave</string>
+    <string name="bg_animation_comet">Sao băng</string>
     <string name="bg_media_blur_unavailable">Android 12+</string>
-    <string name="screenshot_saved">Đã lưu ảnh chụp màn hình</string>
-    <string name="backup_select_downloads">Chọn thư mục Download để lưu bản sao lưu vào Download/LeviLauncher/Backups.</string>
+    <string name="bg_animation_title">Nền động</string>
+    <string name="bg_animation_desc">Hiệu ứng được vẽ phía sau giao diện theo màu nhấn của bạn. Khi bật sẽ thay thế ảnh nền.</string>
+    <string name="tab_swipe_title">Vuốt để chuyển trang</string>
+    <string name="tab_swipe_desc">Vuốt theo hướng trang kề để trượt qua lại giữa các trang launcher. Vuốt sẽ bị bỏ qua ở vùng danh sách cuộn hoặc ô nhập liệu.</string>
+    <string name="bg_animation_none">Không</string>
+    <string name="bg_animation_matrix">Matrix</string>
+    <string name="bg_animation_donut">Donut</string>
+    <string name="bg_animation_fireworks">Pháo hoa</string>
+    <string name="bg_animation_wave">Sóng nước</string>
+    <string name="anim_option_speed">Tốc độ</string>
+    <string name="anim_option_density">Mật độ</string>
+    <string name="anim_option_size">Kích thước</string>
+    <string name="anim_option_layers">Số lớp</string>
+    <string name="anim_option_rings">Số vòng</string>
+    <string name="anim_option_amount">Số lượng</string>
+    <string name="bg_animation_rain">Mưa</string>
+    <string name="anim_rain_clouds">Hiện mây</string>
+    <string name="anim_rain_cloud_type">Loại mây</string>
+    <string name="anim_rain_cloud_sway">Đung đưa</string>
+    <string name="anim_rain_cloud_blow">Gió thổi</string>
+    <string name="anim_rain_wind">Độ mạnh của gió</string>
+    <string name="anim_rain_wind_dir">Hướng gió thổi</string>
+    <string name="anim_rain_dir_left">Trái</string>
+    <string name="anim_rain_dir_right">Phải</string>
+    <string name="anim_rain_density">Mật độ hạt mưa</string>
+    <string name="anim_rain_lightning">Sấm sét</string>
+    <string name="anim_rain_rate">Tỉ lệ xuất hiện sấm sét</string>
+    <string name="screenshot_saved">Ảnh chụp màn hình đã được lưu</string>
+    <string name="backup_select_downloads">Chọn thư mục Tải xuống để lưu bản sao lưu trong Downloads/LeviLauncher Modder/Backups.</string>
+    <!-- Dịch thủ công các string chưa được Weblate đồng bộ -->
+    <string name="create_new_world">Tạo thế giới mới</string>
+    <string name="create_new_world_subtitle">Dựng thế giới cho phiên bản đang chọn, chuẩn bị quẩy thôi!</string>
+    <string name="section_general">Chung</string>
+    <string name="section_advanced">Nâng cao</string>
+    <string name="section_cheats">Gian lận</string>
+    <string name="section_behavior_packs">Gói hành vi</string>
+    <string name="section_resource_packs">Gói tài nguyên</string>
+    <string name="difficulty">Độ khó</string>
+    <string name="hardcore">Hardcore</string>
+    <string name="hardcore_hint">Độ khó max, chỉ có một mạng, chết là xóa save, liều thì lưu thế giới!</string>
+    <string name="seed">Seed</string>
+    <string name="seed_hint">Bỏ trống để lấy seed random, bất ngờ bất tận!</string>
+    <string name="flat_world">Thế giới phẳng</string>
+    <string name="cheats">Bật cheat</string>
+    <string name="cheats_hint">Mở khóa lệnh như /gamemode muốn bay thì bay luôn!</string>
+    <string name="command_blocks">Khối lệnh</string>
+    <string name="education_features">Tính năng giáo dục</string>
+    <string name="start_with_map">Khởi đầu kèm bản đồ</string>
+    <string name="bonus_chest">Rương thưởng</string>
+    <string name="show_coordinates">Hiện tọa độ</string>
+    <string name="show_days_played">Hiện số ngày đã sống sót</string>
+    <string name="recipe_unlocking">Mở khóa công thức</string>
+    <string name="fire_spreads">Lửa cháy lan</string>
+    <string name="tnt_explodes">TNT nổ tung</string>
+    <string name="mob_loot">Mob rớt đồ</string>
+    <string name="natural_regeneration">Hồi máu tự nhiên</string>
+    <string name="tile_drops">Block rơi vật phẩm</string>
+    <string name="mob_spawning">Mob xuất hiện</string>
+    <string name="mob_griefing">Mob phá phách</string>
+    <string name="entities_drop_loot">Thực thể rơi đồ</string>
+    <string name="weather_cycle">Chu kỳ thời tiết</string>
+    <string name="keep_inventory">Giữ đồ khi chết</string>
+    <string name="immediate_respawn">Hồi sinh ngay lập tức</string>
+    <string name="respawn_blocks_explode">Khối hồi sinh nổ</string>
+    <string name="required_sleeping_players">Số người chơi cần ngủ</string>
+    <string name="respawn_radius">Bán kính hồi sinh</string>
+    <string name="simulation_distance">Khoảng cách mô phỏng</string>
+    <string name="chunks_count">%1$d chunk</string>
+    <string name="achievements_disabled_note">Chết, bật mấy cài đặt này là không săn được thành tựu đâu!</string>
+    <string name="achievements_enabled_note">Yên tâm quẩy đi, thế giới này vẫn săn được thành tựu!</string>
+    <string name="no_packs_installed">Chưa cài gói nào cả</string>
+    <string name="mode_survival">Sinh tồn</string>
+    <string name="mode_creative">Sáng tạo</string>
+    <string name="mode_adventure">Phiêu lưu</string>
+    <string name="diff_peaceful">Hòa bình</string>
+    <string name="diff_easy">Dễ</string>
+    <string name="diff_normal">Thường</string>
+    <string name="diff_hard">Khó</string>
+    <string name="github_import_hint">github.com/user/repo, user/repo hoặc user repo</string>
+    <string name="app_level_logging">Log ở mức độ của App</string>
+    <string name="app_level_logging_desc">Bắt log launcher và game ngay trong tiến trình — hoạt động khi vào game, hook chỉ cài sau khi mod load xong để không treo lúc khởi động</string>
+    <string name="mod_config_hide_launcher_hud">Cũng ẩn HUD của trình khởi chạy và các nút lớp phủ</string>
+    <string name="update_check_in_progress">Quá trình kiểm tra cập nhật đang được tiến hành</string>
+    <string name="update_install_title">Đang cài đặt bản cập nhật</string>
+    <string name="update_install_subtitle">Chờ một chút, sắp được quẩy phiên bản mới rồi</string>
+    <string name="update_install_installing">Đang cài đặt bản cập nhật…</string>
+    <string name="update_install_still_working">Vẫn đang cook, hãy giữ màn hình liên tục sáng…</string>
+    <string name="update_install_almost">Sắp xong rồi…</string>
+    <string name="discord_rpc">Discord Rich Presence</string>
+    <string name="discord_rpc_desc">Hiện hoạt động của launcher và game trên hồ sơ Discord của bạn.</string>
+    <string name="discord_rich_presence">Discord Rich Presence</string>
+    <string name="discord_rich_presence_desc">Hiện hoạt động launcher, phiên bản Minecraft và thời gian đã chơi trên Discord.</string>
+    <string name="discord_account">Tài khoản Discord</string>
+    <string name="discord_log_in">Đăng nhập Discord</string>
+    <string name="discord_log_out">Đăng xuất (%1$s)</string>
+    <string name="rpc_launcher_home">Đang ở launcher</string>
+    <string name="rpc_instances">Đang quản lý phiên bản</string>
+    <string name="rpc_content">Đang xem nội dung phiên bản</string>
+    <string name="rpc_curseforge">Đang xem CurseForge</string>
+    <string name="rpc_curseforge_project">Đang xem dự án CurseForge</string>
+    <string name="rpc_friends">Đang xem bạn bè Xbox</string>
+    <string name="rpc_profile">Đang xem hồ sơ Xbox</string>
+    <string name="rpc_playing_instance">Đang chơi %1$s</string>
+    <string name="rpc_playing_on">Đang chơi trên %1$s</string>
+    <string name="rpc_realm">Realm</string>
+    <string name="rpc_view_xbox_profile">Xem hồ sơ Xbox</string>
+
+    <string name="nav_explorer">Duyệt tệp</string>
+    <string name="explorer_title">Duyệt tệp</string>
+    <string name="explorer_subtitle">Xem và sửa tệp trong dữ liệu game, chẳng cần root gì</string>
+    <string name="explorer_select_instance">Chọn phiên bản</string>
+    <string name="explorer_up">Lùi lại</string>
+    <string name="explorer_new_folder">Tạo thư mục</string>
+    <string name="explorer_refresh">Làm mới</string>
+    <string name="explorer_empty">Thư mục này trống</string>
+    <string name="explorer_no_instances">Chưa có phiên bản nào. Thêm một cái rồi quay lại nha.</string>
+    <string name="explorer_entry_folder">Thư mục</string>
+    <string name="explorer_open">Mở</string>
+    <string name="explorer_copy">Sao chép</string>
+    <string name="explorer_cut">Cắt</string>
+    <string name="explorer_paste">Dán</string>
+    <string name="explorer_rename">Đổi tên</string>
+    <string name="explorer_export">Xuất ra máy</string>
+    <string name="explorer_delete">Xóa</string>
+    <string name="explorer_delete_confirm">Xóa %1$s? Làm xong là không lấy lại được nha.</string>
+    <string name="explorer_copy_done">Đã sao chép. Vào thư mục muốn dán rồi chọn Dán.</string>
+    <string name="explorer_cut_done">Đã cắt. Vào thư mục muốn dán rồi chọn Dán.</string>
+    <string name="explorer_export_done">Đã xuất</string>
+    <string name="explorer_error">Duyệt tệp: %1$s</string>
+    <string name="explorer_name_hint">Tên</string>
+    <string name="explorer_paste_into_self">Không dán thư mục vào chính nó nha</string>
 </resources>

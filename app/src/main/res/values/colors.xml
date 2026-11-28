@@ -1,7 +1,14 @@
 <resources>
-    <!-- Palette aligned with LeviLauncher for Windows (emerald brand, zinc neutrals).
-         values-night/colors.xml holds the dark values. -->
-    <color name="primary">#10B981</color>
+    <color name="primary">#1B5E20</color>
+    <color name="changelog_fix">#EF6C00</color>
+    <color name="changelog_important">#8250DF</color>
+    <color name="alert_note">#0969DA</color>
+    <color name="alert_tip">#1A7F37</color>
+    <color name="alert_warning">#9A6700</color>
+    <color name="alert_caution">#D1242F</color>
+    <color name="ai_code_keyword">#A5D6A7</color>
+    <color name="ai_code_exception">#FFB74D</color>
+    <color name="ai_code_link">#64B5F6</color>
     <color name="on_primary">#FFFFFF</color>
 
     <color name="secondary">#059669</color>
@@ -20,9 +27,11 @@
     <color name="background">#F8FFF0</color>
     <color name="surface">#F1F8E9</color>
     <color name="surface_variant">#E8F5E9</color>
-    <color name="on_background">#27272A</color>
-    <color name="on_surface">#27272A</color>
-    <color name="on_surface_variant">#047857</color>
+    <color name="on_background">#212121</color>
+    <color name="on_surface">#212121</color>
+    <color name="on_surface_variant">#1B5E20</color>
+    <color name="xbox_online">#66BB6A</color>
+    <color name="xbox_online_glow">#7766BB6A</color>
 
     <color name="outline">#BDBDBD</color>
     <color name="white">#FFFFFF</color>
@@ -36,18 +45,17 @@
     <color name="abi_label_text">#000000</color>
     <color name="accent_text">#059669</color>
 
-    <color name="text_primary">#27272A</color>
-    <color name="text_secondary">#52525B</color>
-    <color name="qa_icon_color">#27272A</color>
-    <color name="ic_launcher_adaptive_back">#F6F3EA</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="qa_icon_color">#000000</color>
+    <color name="ic_launcher_adaptive_back">#B7EDB2</color>
 
-    <!-- Launcher UI tokens (Windows: surface / default / segment / border / input). -->
-    <color name="ui_chrome">@color/background</color>
-    <color name="ui_default">@color/surface_variant</color>
-    <color name="ui_segment">@color/primary</color>
-    <color name="ui_border">@color/outline</color>
-    <color name="ui_input">@color/surface_variant</color>
-    <color name="ui_strip">@color/surface</color>
+    <color name="ui_chrome">#FFFFFF</color>
+    <color name="ui_default">#EBEBEC</color>
+    <color name="ui_segment">#FFFFFF</color>
+    <color name="ui_border">#DCDCE0</color>
+    <color name="ui_input">#F3F3F4</color>
+    <color name="ui_strip">#F4F4F5</color>
     <color name="ui_muted">#71717A</color>
     <color name="ui_heading">#059669</color>
     <color name="ui_card_surface">@color/surface</color>

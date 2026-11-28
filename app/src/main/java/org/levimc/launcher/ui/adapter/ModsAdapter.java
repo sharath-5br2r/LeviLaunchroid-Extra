@@ -12,13 +12,21 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.ItemTouchHelper;
 
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
+import com.bumptech.glide.request.RequestOptions;
+
 import org.levimc.launcher.R;
+import org.levimc.launcher.util.MinecraftTextFormatter;
 import org.levimc.launcher.core.mods.Mod;
 import org.levimc.launcher.ui.packages.InstalledFragment;
 import org.levimc.launcher.ui.widget.LauncherPopup;
 
+import java.io.File;
+import java.text.DateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -30,8 +38,9 @@ public class ModsAdapter extends RecyclerView.Adapter<ModsAdapter.ModViewHolder>
     private OnModClickListener onModClickListener;
     private OnModUninstallListener onModUninstallListener;
     private ItemTouchHelper itemTouchHelper;
+    private String currentVersionCode;
+    private Map<String, String> updateVersions = Collections.emptyMap();
     private OnPkgUpdateClickListener onPkgUpdateClickListener;
-    /** The packages owning mod folders (lower-case folder), from InstalledFragment.Model.byFolder. */
     private Map<String, InstalledFragment.Model.Row> pkgRows = Collections.emptyMap();
     /** False while the list is filtered or sorted: a reorder only makes sense on the full load order. */
     private boolean reorderEnabled = true;
@@ -75,6 +84,11 @@ public class ModsAdapter extends RecyclerView.Adapter<ModsAdapter.ModViewHolder>
         this.onModClickListener = listener;
     }
 
+    public void setUpdateVersions(Map<String, String> updates) {
+        this.updateVersions = updates == null ? Collections.emptyMap() : updates;
+        notifyDataSetChanged();
+    }
+
     public void setOnModUninstallListener(OnModUninstallListener listener) {
         onModUninstallListener = listener;
     }
@@ -113,16 +127,24 @@ public class ModsAdapter extends RecyclerView.Adapter<ModsAdapter.ModViewHolder>
     @Override
     public void onBindViewHolder(@NonNull ModViewHolder holder, int position) {
         Mod mod = mods.get(position);
-        holder.name.setText(mod.getDisplayName());
+        holder.name.setText(MinecraftTextFormatter.format(mod.getDisplayName()));
         holder.authorText.setText(holder.itemView.getContext().getString(
                 R.string.mod_author_byline,
                 fallbackText(mod.getAuthor(), holder.itemView.getContext().getString(R.string.mod_unknown_author))));
-        holder.versionText.setText(
-                fallbackText(mod.getVersion(), holder.itemView.getContext().getString(R.string.mod_unknown_version)));
+        String installedVersion = fallbackText(mod.getVersion(), holder.itemView.getContext().getString(R.string.mod_unknown_version));
+        String updateTag = updateVersions.get(mod.getId());
+        holder.versionText.setText(updateTag == null
+                ? holder.itemView.getContext().getString(R.string.mod_version_chip, installedVersion)
+                : holder.itemView.getContext().getString(R.string.mod_version_update_chip, installedVersion, updateTag));
 
         if (holder.divider != null) {
             holder.divider.setVisibility(position == 0 ? View.GONE : View.VISIBLE);
         }
+
+        bindIcon(holder, mod);
+        bindMeta(holder, mod);
+        bindCompatWarning(holder, mod);
+        bindSourceBadge(holder, mod);
 
         if (holder.orderText != null) {
             // The position is the load order only while the full, unsorted list is shown.
@@ -240,6 +262,80 @@ public class ModsAdapter extends RecyclerView.Adapter<ModsAdapter.ModViewHolder>
         }
     }
 
+    public void setCurrentVersionCode(String versionCode) {
+        this.currentVersionCode = versionCode;
+    }
+
+    public void setDragHandleVisible(RecyclerView.ViewHolder holder, boolean visible) {
+        if (holder instanceof ModViewHolder && ((ModViewHolder) holder).dragHandle != null) {
+            ((ModViewHolder) holder).dragHandle.setVisibility(visible ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    private void bindIcon(ModViewHolder holder, Mod mod) {
+        if (holder.modIcon == null) return;
+        File iconFile = mod.getIconPath() == null ? null : new File(mod.getIconPath());
+        int radiusPx = Math.round(8f * holder.itemView.getResources().getDisplayMetrics().density);
+        Glide.with(holder.itemView.getContext())
+                .load(iconFile)
+                .apply(RequestOptions.bitmapTransform(new RoundedCorners(radiusPx)))
+                .placeholder(R.drawable.ic_plugin)
+                .error(R.drawable.ic_plugin)
+                .into(holder.modIcon);
+    }
+
+    private void bindMeta(ModViewHolder holder, Mod mod) {
+        if (holder.metaText == null) return;
+        File entry = mod.getEntryPath() == null ? null : new File(mod.getEntryPath());
+        if (entry == null || !entry.isFile()) {
+            holder.metaText.setVisibility(View.GONE);
+            return;
+        }
+        String size = android.text.format.Formatter.formatShortFileSize(
+                holder.itemView.getContext(), entry.length());
+        String date = DateFormat.getDateInstance(DateFormat.SHORT).format(new Date(entry.lastModified()));
+        holder.metaText.setText(size + " · " + date);
+        holder.metaText.setVisibility(View.VISIBLE);
+    }
+
+    private void bindSourceBadge(ModViewHolder holder, Mod mod) {
+        if (holder.sourceBadge == null) return;
+        String repo = mod.getGithubRepo();
+        boolean fromGitHub = repo != null && !repo.trim().isEmpty();
+        int label = fromGitHub ? R.string.mod_source_github : R.string.mod_source_local;
+        holder.sourceBadge.setText(holder.itemView.getContext().getString(label));
+        holder.sourceBadge.setVisibility(View.VISIBLE);
+    }
+
+    private void bindCompatWarning(ModViewHolder holder, Mod mod) {
+        if (holder.compatWarning == null) return;
+        List<String> mcVersions = mod.getMinecraftVersions();
+        boolean incompatible = currentVersionCode != null && !mcVersions.isEmpty();
+        if (incompatible) {
+            for (String required : mcVersions) {
+                if (matchesMinecraftVersion(required, currentVersionCode)) {
+                    incompatible = false;
+                    break;
+                }
+            }
+        }
+        if (incompatible) {
+            holder.compatWarning.setText(holder.itemView.getContext().getString(
+                    R.string.mod_compat_warning, String.join(", ", mcVersions)));
+            holder.compatWarning.setVisibility(View.VISIBLE);
+        } else {
+            holder.compatWarning.setVisibility(View.GONE);
+        }
+    }
+
+    // shortcut: matches exact, prefix ("1.21") and ".x" patterns only; extend if the catalog starts emitting range syntax like "[1.20,1.21)"
+    private boolean matchesMinecraftVersion(String pattern, String current) {
+        String p = pattern == null ? "" : pattern.trim();
+        if (p.isEmpty() || p.equalsIgnoreCase("any")) return true;
+        if (p.endsWith(".x")) return current.startsWith(p.substring(0, p.length() - 2));
+        return current.equals(p) || current.startsWith(p + ".");
+    }
+
     private void bindPackage(ModViewHolder holder, Mod mod) {
         InstalledFragment.Model.Row row = pkgRows.get(InstalledFragment.Model.folderKey(mod.getId()));
         if (holder.pkgBadge != null) {
@@ -285,8 +381,12 @@ public class ModsAdapter extends RecyclerView.Adapter<ModsAdapter.ModViewHolder>
         TextView pkgUpdate;
         TextView authorText;
         TextView versionText;
+        TextView metaText;
+        TextView compatWarning;
+        TextView sourceBadge;
         CompoundButton switchBtn;
         ImageView dragHandle;
+        ImageView modIcon;
         View more;
 
         public ModViewHolder(@NonNull View itemView) {
@@ -299,8 +399,12 @@ public class ModsAdapter extends RecyclerView.Adapter<ModsAdapter.ModViewHolder>
             pkgUpdate = itemView.findViewById(R.id.mod_pkg_update);
             authorText = itemView.findViewById(R.id.mod_author);
             versionText = itemView.findViewById(R.id.mod_version);
+            metaText = itemView.findViewById(R.id.mod_meta);
+            compatWarning = itemView.findViewById(R.id.mod_compat_warning);
+            sourceBadge = itemView.findViewById(R.id.mod_source_badge);
             switchBtn = itemView.findViewById(R.id.mod_switch);
             dragHandle = itemView.findViewById(R.id.drag_handle);
+            modIcon = itemView.findViewById(R.id.mod_icon);
             divider = itemView.findViewById(R.id.mod_divider);
             more = itemView.findViewById(R.id.mod_more);
         }
