@@ -17,7 +17,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="top|center_horizontal"
         android:layout_marginTop="12dp"
-        android:fontFamily="@font/misans"
+
         android:textColor="#E6FFFFFF"
         android:textSize="13sp"
         tools:text="2/35" />
@@ -70,7 +70,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="6dp"
             android:ellipsize="end"
-            android:fontFamily="@font/misans"
+
             android:gravity="center"
             android:maxLines="1"
             android:paddingHorizontal="46dp"

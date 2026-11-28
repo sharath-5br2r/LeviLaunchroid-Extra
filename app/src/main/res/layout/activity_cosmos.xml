@@ -48,8 +48,7 @@
                         android:text="@string/cosmos"
                         android:textSize="18sp"
                         android:textStyle="bold"
-                        android:textColor="@color/on_surface"
-                        android:fontFamily="@font/misans"/>
+                        android:textColor="@color/on_surface"/>
 
                     <TextView
                         android:id="@+id/tv_cosmos_version"
@@ -57,7 +56,7 @@
                         android:layout_height="wrap_content"
                         android:textSize="18sp"
                         android:textColor="@color/on_surface"
-                        android:fontFamily="@font/misans"
+
                         android:alpha="0.6"/>
 
                 </LinearLayout>
@@ -68,7 +67,7 @@
                     android:text="@string/mc_version"
                     android:textSize="12sp"
                     android:textColor="@color/on_surface"
-                    android:fontFamily="@font/misans"
+
                     android:alpha="0.5" />
 
             </LinearLayout>
@@ -90,7 +89,7 @@
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:textColor="@color/on_surface"
-                android:fontFamily="@font/misans"
+
                 android:alpha="0.8"
                 android:layout_marginBottom="8dp"/>
 
@@ -109,7 +108,7 @@
                     android:textColor="@color/on_surface"
                     android:alpha="0.7"
                     android:lineSpacingMultiplier="1.2"
-                    android:fontFamily="@font/misans"
+
                     android:text="No changelog available."/>
 
             </ScrollView>
@@ -143,7 +142,7 @@
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="@color/on_surface"
-            android:fontFamily="@font/misans"
+
             android:layout_marginBottom="16dp"
             android:paddingVertical="12dp"
             android:paddingHorizontal="4dp" />

@@ -44,7 +44,7 @@
                         android:id="@+id/profile_gamertag"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/misans"
+
                         android:textColor="@color/primary"
                         android:textSize="22sp"
                         android:textStyle="bold" />
@@ -54,7 +54,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:fontFamily="@font/misans"
+
                         android:textSize="13sp" />
 
                     <TextView
@@ -62,7 +62,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:fontFamily="@font/misans"
+
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp" />
                 </LinearLayout>
@@ -87,7 +87,7 @@
                         android:id="@+id/count_friends"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/misans"
+
                         android:textColor="@color/on_surface"
                         android:textSize="17sp"
                         android:textStyle="bold" />
@@ -95,7 +95,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/misans"
+
                         android:text="@string/xbox_friends_tab_friends"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp" />
@@ -114,7 +114,7 @@
                         android:id="@+id/count_following"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/misans"
+
                         android:textColor="@color/on_surface"
                         android:textSize="17sp"
                         android:textStyle="bold" />
@@ -122,7 +122,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/misans"
+
                         android:text="@string/xbox_profile_following"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp" />
@@ -141,7 +141,7 @@
                         android:id="@+id/count_followers"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/misans"
+
                         android:textColor="@color/on_surface"
                         android:textSize="17sp"
                         android:textStyle="bold" />
@@ -149,7 +149,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/misans"
+
                         android:text="@string/xbox_profile_followers"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp" />
@@ -162,7 +162,7 @@
                 android:layout_height="46dp"
                 android:layout_marginTop="18dp"
                 android:backgroundTint="@color/primary"
-                android:fontFamily="@font/misans"
+
                 android:textColor="@color/on_primary"
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -180,7 +180,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/misans"
+
                     android:text="@string/xbox_profile_bio"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp"
@@ -191,7 +191,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:fontFamily="@font/misans"
+
                     android:textColor="@color/on_surface"
                     android:textSize="14sp" />
 
@@ -200,7 +200,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:fontFamily="@font/misans"
+
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp"
                     android:visibility="gone" />
@@ -219,7 +219,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:fontFamily="@font/misans"
+
             android:gravity="center"
             android:text="@string/xbox_profile_error"
             android:textColor="@color/text_secondary"

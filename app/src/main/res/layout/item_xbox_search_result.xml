@@ -29,7 +29,7 @@
             android:id="@+id/search_gamertag"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/misans"
+
             android:textColor="@color/on_surface"
             android:textSize="15sp"
             android:textStyle="bold" />
@@ -39,7 +39,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:fontFamily="@font/misans"
+
             android:textColor="@color/text_secondary"
             android:textSize="12sp" />
     </LinearLayout>

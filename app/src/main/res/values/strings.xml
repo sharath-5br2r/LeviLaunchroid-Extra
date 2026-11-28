@@ -1541,4 +1541,11 @@
     <string name="explorer_error">Explorer: %1$s</string>
     <string name="explorer_name_hint">Name</string>
     <string name="explorer_paste_into_self">Cannot paste a folder into itself</string>
+
+    <!-- Cosmos related -->
+    <string name="inbuilt_mod_http_interceptor" translatable="false">Cosmos injector</string>
+    <string name="inbuilt_mod_http_interceptor_desc" translatable="false">Intercept HTTP requests and inject items</string>
+    <string name="cosmos" translatable="false">Cosmos</string>
+    <string name="cosmos_version" translatable="false">\u0020%s</string>
+    <string name="mc_version" translatable="false">Minecraft v26.10+</string>
 </resources>

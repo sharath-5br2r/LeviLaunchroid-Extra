@@ -80,7 +80,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:fontFamily="@font/misans"
+
                 android:text="@string/nav_launch"
                 android:textColor="@color/on_surface"
                 android:textSize="11sp"
@@ -107,7 +107,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:fontFamily="@font/misans"
+
                 android:text="@string/nav_download"
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp" />
@@ -133,7 +133,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:fontFamily="@font/misans"
+
                 android:text="@string/nav_instances"
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp" />
@@ -159,7 +159,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:fontFamily="@font/misans"
+
                 android:text="@string/nav_explorer"
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp" />
@@ -185,7 +185,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:fontFamily="@font/misans"
+
                 android:text="@string/nav_about"
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp" />
@@ -211,7 +211,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:fontFamily="@font/misans"
+
                 android:text="@string/nav_settings"
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp" />
@@ -273,7 +273,7 @@
             android:paddingVertical="0dp"
             android:insetTop="0dp"
             android:insetBottom="0dp"
-            android:fontFamily="@font/misans"
+
             android:gravity="center"
             android:includeFontPadding="false"
             android:backgroundTint="@color/primary"

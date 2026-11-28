@@ -21,7 +21,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:fontFamily="@font/misans"
+
                 android:text="@string/mods_section_title"
                 android:textColor="@color/on_surface"
                 android:textSize="14sp" />
@@ -31,7 +31,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:fontFamily="@font/misans"
+
                 android:text="@string/worlds_category"
                 android:textColor="@color/on_surface"
                 android:textSize="14sp" />
@@ -41,7 +41,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:fontFamily="@font/misans"
+
                 android:text="@string/resource_packs_category"
                 android:textColor="@color/on_surface"
                 android:textSize="14sp" />
@@ -51,7 +51,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:fontFamily="@font/misans"
+
                 android:text="@string/behavior_packs_category"
                 android:textColor="@color/on_surface"
                 android:textSize="14sp" />
@@ -61,7 +61,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:fontFamily="@font/misans"
+
                 android:text="@string/skin_packs_category"
                 android:textColor="@color/on_surface"
                 android:textSize="14sp" />
@@ -71,7 +71,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:fontFamily="@font/misans"
+
                 android:text="@string/screenshots_category"
                 android:textColor="@color/on_surface"
                 android:textSize="14sp" />
@@ -81,7 +81,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:checked="false"
-                android:fontFamily="@font/misans"
+
                 android:text="@string/transfer_settings"
                 android:textColor="@color/on_surface"
                 android:textSize="14sp" />
@@ -98,7 +98,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:fontFamily="@font/misans"
+
                     android:text="@string/transfer_copy"
                     android:textSize="14sp" />
 
@@ -108,7 +108,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:fontFamily="@font/misans"
+
                     android:text="@string/transfer_move"
                     android:textSize="14sp" />
             </LinearLayout>

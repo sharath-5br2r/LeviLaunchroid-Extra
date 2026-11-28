@@ -35,7 +35,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/misans"
+
                     android:text="@string/create_new_world"
                     android:textColor="@color/on_surface"
                     android:textSize="17sp"
@@ -45,7 +45,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:fontFamily="@font/misans"
+
                     android:text="@string/create_new_world_subtitle"
                     android:textColor="@color/text_secondary"
                     android:textSize="11sp" />
@@ -76,7 +76,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/misans"
+
                         android:text="@string/section_general"
                         android:textColor="@color/on_surface"
                         android:textSize="15sp"
@@ -86,7 +86,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:fontFamily="@font/misans"
+
                         android:text="@string/world_name"
                         android:textColor="@color/on_surface"
                         android:textSize="12sp"
@@ -98,7 +98,7 @@
                         android:layout_height="44dp"
                         android:layout_marginTop="6dp"
                         android:background="@drawable/bg_edit_text"
-                        android:fontFamily="@font/misans"
+
                         android:hint="@string/enter_world_name"
                         android:inputType="text"
                         android:maxLines="1"
@@ -111,7 +111,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:fontFamily="@font/misans"
+
                         android:text="@string/game_mode"
                         android:textColor="@color/on_surface"
                         android:textSize="12sp"
@@ -130,7 +130,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:fontFamily="@font/misans"
+
                         android:text="@string/difficulty"
                         android:textColor="@color/on_surface"
                         android:textSize="12sp"
@@ -161,7 +161,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/misans"
+
                                 android:text="@string/hardcore"
                                 android:textColor="@color/on_surface"
                                 android:textSize="13sp" />
@@ -170,7 +170,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:fontFamily="@font/misans"
+
                                 android:text="@string/hardcore_hint"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="11sp" />
@@ -197,7 +197,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/misans"
+
                         android:text="@string/section_advanced"
                         android:textColor="@color/on_surface"
                         android:textSize="15sp"
@@ -207,7 +207,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:fontFamily="@font/misans"
+
                         android:text="@string/seed"
                         android:textColor="@color/on_surface"
                         android:textSize="12sp"
@@ -219,7 +219,7 @@
                         android:layout_height="44dp"
                         android:layout_marginTop="6dp"
                         android:background="@drawable/bg_edit_text"
-                        android:fontFamily="@font/misans"
+
                         android:hint="@string/seed_hint"
                         android:inputType="text"
                         android:maxLines="1"
@@ -239,7 +239,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:fontFamily="@font/misans"
+
                             android:text="@string/flat_world"
                             android:textColor="@color/on_surface"
                             android:textSize="13sp" />
@@ -261,7 +261,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="14dp"
-                            android:fontFamily="@font/misans"
+
                             android:text="@string/layers_title"
                             android:textColor="@color/on_surface"
                             android:textSize="12sp"
@@ -271,7 +271,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="14dp"
-                            android:fontFamily="@font/misans"
+
                             android:text="@string/biome"
                             android:textColor="@color/on_surface"
                             android:textSize="12sp"
@@ -291,7 +291,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="3dp"
-                            android:fontFamily="@font/misans"
+
                             android:textColor="@color/text_secondary"
                             android:textSize="11sp" />
 
@@ -306,7 +306,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/misans"
+
                                 android:text="@string/no_layers_title"
                                 android:textColor="@color/on_surface"
                                 android:textSize="13sp"
@@ -316,7 +316,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:fontFamily="@font/misans"
+
                                 android:text="@string/no_layers_hint"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="11sp" />
@@ -333,7 +333,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="40dp"
                             android:layout_marginTop="8dp"
-                            android:fontFamily="@font/misans"
+
                             android:insetTop="0dp"
                             android:insetBottom="0dp"
                             android:text="@string/add_layer_compact"
@@ -358,7 +358,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:fontFamily="@font/misans"
+
                         android:text="@string/respawn_radius"
                         android:textColor="@color/on_surface"
                         android:textSize="12sp"
@@ -370,7 +370,7 @@
                         android:layout_height="44dp"
                         android:layout_marginTop="6dp"
                         android:background="@drawable/bg_edit_text"
-                        android:fontFamily="@font/misans"
+
                         android:inputType="number"
                         android:maxLines="1"
                         android:paddingHorizontal="12dp"
@@ -381,7 +381,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:fontFamily="@font/misans"
+
                         android:text="@string/required_sleeping_players"
                         android:textColor="@color/on_surface"
                         android:textSize="12sp"
@@ -399,7 +399,7 @@
                         android:id="@+id/sleeping_value"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/misans"
+
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp" />
 
@@ -407,7 +407,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:fontFamily="@font/misans"
+
                         android:text="@string/simulation_distance"
                         android:textColor="@color/on_surface"
                         android:textSize="12sp"
@@ -436,7 +436,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/misans"
+
                         android:text="@string/section_cheats"
                         android:textColor="@color/on_surface"
                         android:textSize="15sp"
@@ -453,7 +453,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:fontFamily="@font/misans"
+
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp" />
 
@@ -471,7 +471,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/misans"
+
                         android:text="@string/section_behavior_packs"
                         android:textColor="@color/on_surface"
                         android:textSize="15sp"
@@ -482,7 +482,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:fontFamily="@font/misans"
+
                         android:text="@string/no_packs_installed"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp" />
@@ -498,7 +498,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:fontFamily="@font/misans"
+
                         android:text="@string/section_resource_packs"
                         android:textColor="@color/on_surface"
                         android:textSize="15sp"
@@ -509,7 +509,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:fontFamily="@font/misans"
+
                         android:text="@string/no_packs_installed"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp" />
@@ -535,7 +535,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="12dp"
-                android:fontFamily="@font/misans"
+
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 android:text="@string/create_world"
