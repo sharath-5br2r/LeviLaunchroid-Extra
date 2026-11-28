@@ -16,13 +16,13 @@ public class InbuiltModManager {
     private static final String KEY_INBUILT_KEYBIND_PREFIX = "inbuilt_keybind_";
     private static final String KEY_OVERLAY_BUTTON_SIZE_PREFIX = "overlay_button_size_";
     private static final String KEY_OVERLAY_OPACITY_PREFIX = "overlay_opacity_";
-    private static final String KEY_MOD_MENU_ENABLED = "mod_menu_enabled";
     private static final String KEY_NOTIFICATIONS_ENABLED = "notifications_enabled";
     private static final String KEY_MOD_MENU_OPACITY = "mod_menu_opacity";
     private static final String KEY_MOD_MENU_BUTTON_OPACITY = "mod_menu_button_opacity";
     private static final String KEY_MOD_MENU_COMPACT = "mod_menu_compact";
     private static final String KEY_MOD_MENU_KEYBIND = "mod_menu_keybind";
     private static final String KEY_PAUSE_MENU_ONLY = "pause_menu_only";
+    private static final String KEY_HIDE_LAUNCHER_HUD = "hide_launcher_hud_with_minecraft";
     private static final String KEY_FAVORITE_MOD_KEYS = "favorite_mod_keys";
     private static final String KEY_INBUILT_MOD_ENABLED_PREFIX = "inbuilt_mod_enabled_";
     private static final String KEY_EXTERNAL_MODULE_ENABLED_PREFIX = "external_module_enabled_";
@@ -142,12 +142,12 @@ public class InbuiltModManager {
         prefs.edit().putInt(KEY_OVERLAY_OPACITY_PREFIX + modId, Math.max(0, Math.min(100, opacity))).apply();
     }
 
-    public boolean isModMenuEnabled() {
-        return prefs.getBoolean(KEY_MOD_MENU_ENABLED, true);
+    public boolean isLauncherHudHideEnabled() {
+        return prefs.getBoolean(KEY_HIDE_LAUNCHER_HUD, true);
     }
 
-    public void setModMenuEnabled(boolean enabled) {
-        prefs.edit().putBoolean(KEY_MOD_MENU_ENABLED, enabled).apply();
+    public void setLauncherHudHideEnabled(boolean enabled) {
+        prefs.edit().putBoolean(KEY_HIDE_LAUNCHER_HUD, enabled).apply();
     }
 
     public boolean isNotificationsEnabled() {

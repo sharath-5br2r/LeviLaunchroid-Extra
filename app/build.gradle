@@ -11,6 +11,36 @@ if (localPropertiesFile.exists()) {
     localProperties.load(new FileInputStream(localPropertiesFile))
 }
 
+def discordProperties = new Properties()
+def discordPropertiesFile = rootProject.file('discord.properties')
+if (discordPropertiesFile.exists()) {
+    discordPropertiesFile.withInputStream { discordProperties.load(it) }
+}
+def discordApplicationId = providers.gradleProperty('discord.application_id')
+        .getOrElse(discordProperties.getProperty('application_id', '0')).trim()
+if (!(discordApplicationId ==~ /[0-9]+/) ||
+        new BigInteger(discordApplicationId) > BigInteger.valueOf(Long.MAX_VALUE)) {
+    throw new GradleException('discord.application_id must be a numeric Discord Application ID, or 0 to disable the integration.')
+}
+discordApplicationId = new BigInteger(discordApplicationId).toString()
+def discordLargeImage = providers.gradleProperty('discord.large_image')
+        .getOrElse(discordProperties.getProperty('large_image', '')).trim()
+
+def curseForgeApiKey = localProperties.getProperty('curseforge.api_key', '').trim()
+
+// Fallback for local debug builds only: the same obfuscated key LeviLauncher
+// for Windows embeds (base64, then XOR 0xAF). Release and beta builds, and
+// every CI build, keep using the key from local.properties (CI fills it from
+// a secret).
+def curseForgeDebugApiKey = curseForgeApiKey
+if (curseForgeDebugApiKey.isEmpty() && !System.getenv('CI')) {
+    def embeddedKeyFile = file('curseforge-debug-apikey.bin')
+    if (embeddedKeyFile.exists()) {
+        def deobfuscated = embeddedKeyFile.bytes.collect { (byte) (it ^ 0xAF) } as byte[]
+        curseForgeDebugApiKey = new String(Base64.decoder.decode(new String(deobfuscated, 'US-ASCII')), 'UTF-8').trim()
+    }
+}
+
 def getGitTag() {
     def tag = "unknown"
     try {
@@ -56,6 +86,9 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         // curseforge official launcher key
         buildConfigField "String", "CURSEFORGE_API_KEY", "\"${localProperties.getProperty('curseforge.api_key', '\$2a\$10\$bL4bIL5pUWqfcO7KQtnMReakwtfHbNKh6v1uTpKlzhwoueEJQnPnm')}\""
+        buildConfigField 'long', 'DISCORD_APPLICATION_ID', "${discordApplicationId}L"
+        buildConfigField 'String', 'DISCORD_LARGE_IMAGE', groovy.json.JsonOutput.toJson(discordLargeImage)
+        buildConfigField 'boolean', 'SKIP_PLAY_STORE_CHECK', 'false'
         ndk {
             //noinspection ChromeOsAbiSupport
             abiFilters 'arm64-v8a'
@@ -83,9 +116,11 @@ android {
     }
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             firebaseCrashlytics {
+                mappingFileUploadEnabled true
                 nativeSymbolUploadEnabled true
             }
             ndk {
@@ -94,22 +129,31 @@ android {
             buildConfigField "boolean", "IS_BETA", "false"
         }
         debug {
-            minifyEnabled false
+            debuggable false
+            minifyEnabled true
+            shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             firebaseCrashlytics {
+                mappingFileUploadEnabled true
                 nativeSymbolUploadEnabled true
             }
             ndk {
                 debugSymbolLevel 'FULL'
             }
             buildConfigField "boolean", "IS_BETA", "false"
+            buildConfigField "String", "CURSEFORGE_API_KEY", groovy.json.JsonOutput.toJson(curseForgeDebugApiKey)
+            // Local development only (e.g. emulators without Play): set dev.skip_play_store_check=true
+            // in local.properties. CI never sets it, so published debug APKs keep the check.
+            buildConfigField 'boolean', 'SKIP_PLAY_STORE_CHECK',
+                    localProperties.getProperty('dev.skip_play_store_check', 'false').trim() == 'true' ? 'true' : 'false'
         }
         beta {
             initWith release
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             firebaseCrashlytics {
-                mappingFileUploadEnabled false
+                mappingFileUploadEnabled true
                 nativeSymbolUploadEnabled true
             }
             resValue "string", "app_name", "LeviLauncher Beta"
@@ -122,8 +166,14 @@ android {
 
     }
     packagingOptions {
-        jniLibs.useLegacyPackaging = true
-        doNotStrip "**/*.so"
+        jniLibs {
+            useLegacyPackaging = true
+            keepDebugSymbols += [
+                    "**/libpreloader.so",
+                    "**/libgxcore.so",
+                    "**/libinbuiltmods.so"
+            ]
+        }
         resources.excludes += [
                 "DebugProbesKt.bin"
         ]
@@ -149,8 +199,13 @@ android {
 }
 
 dependencies {
+    implementation files('libs/discord_partner_sdk.aar')
     implementation project(':minecraft')
     implementation project(':pojav_controls')
+    implementation libs.commonmark
+    implementation libs.commonmark.ext.gfm.tables
+    implementation libs.commonmark.ext.gfm.strikethrough
+    implementation libs.commonmark.ext.autolink
     implementation libs.minecraftauth
     implementation libs.commons.httpclient
     implementation libs.commons.gson
@@ -171,7 +226,6 @@ dependencies {
     implementation libs.okhttp
     implementation libs.androidx.dynamicanimation
     implementation libs.androidx.browser
-    implementation libs.bedrock.connection
     implementation libs.xcrash
     implementation libs.play.services.games.v2
     testImplementation libs.junit

@@ -1,19 +1,13 @@
 package org.levimc.launcher.ui.activities;
 
-import android.Manifest;
 import android.annotation.SuppressLint;
-import android.content.ComponentName;
-import android.content.Context;
 import android.content.Intent;
-import android.content.ServiceConnection;
 import android.content.SharedPreferences;
-import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
-import android.os.IBinder;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
@@ -46,119 +40,67 @@ import org.levimc.launcher.settings.FeatureSettings;
 
 import org.levimc.launcher.ui.animation.DynamicAnim;
 import org.levimc.launcher.ui.dialogs.CustomAlertDialog;
-import org.levimc.launcher.ui.dialogs.LibsRepairDialog;
-import org.levimc.launcher.ui.dialogs.PlayStoreValidationDialog;
+
 import org.levimc.launcher.ui.views.MainViewModel;
+import org.levimc.launcher.ui.widget.UiKit;
+import org.levimc.launcher.ui.widget.LauncherPopup;
+import org.levimc.launcher.util.ThemePalette;
 import org.levimc.launcher.ui.views.MainViewModelFactory;
 import org.levimc.launcher.util.ApkImportManager;
 import org.levimc.launcher.util.GithubReleaseUpdater;
 import org.levimc.launcher.util.LanguageManager;
 import org.levimc.launcher.util.InstanceShortcutManager;
+import org.levimc.launcher.util.InstanceIcons;
 import org.levimc.launcher.util.LauncherStorage;
+import org.levimc.launcher.util.StorageAccess;
 import org.levimc.launcher.util.PermissionsHandler;
 import org.levimc.launcher.util.PersonalizationManager;
-import org.levimc.launcher.util.PlayStoreValidator;
 import org.levimc.launcher.util.ResourcepackHandler;
-import org.levimc.launcher.util.StorageMigrationManager;
-import org.levimc.launcher.util.StorageMigrationService;
+
 import org.levimc.launcher.util.UIHelper;
 import org.levimc.launcher.core.content.ContentManager;
 import java.util.ArrayList;
-import java.text.DateFormat;
-import java.util.Date;
+
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import android.widget.Button;
+import android.view.Gravity;
+import android.widget.PopupWindow;
+import android.view.LayoutInflater;
+import android.graphics.drawable.ColorDrawable;
+import android.util.TypedValue;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 
- import android.widget.Button;
- import android.widget.ProgressBar;
- import android.graphics.Bitmap;
- import android.view.Gravity;
- import android.widget.PopupWindow;
- import android.view.LayoutInflater;
- import android.graphics.drawable.ColorDrawable;
- import android.util.TypedValue;
- import android.view.ViewGroup;
- import android.view.ViewTreeObserver;
- import androidx.core.content.ContextCompat;
+import static org.levimc.launcher.core.minecraft.MinecraftProcessRestarterKt.ACTION_MAIN_ACTIVITY_FIRST_DRAWN;
+import static org.levimc.launcher.core.minecraft.MinecraftProcessRestarterKt.EXTRA_CLOSE_RESTART_ACTIVITY_ON_FIRST_DRAW;
 
-import net.raphimc.minecraftauth.bedrock.BedrockAuthManager;
-import okhttp3.OkHttpClient;
- import okhttp3.Request;
- import okhttp3.Response;
-
- import org.levimc.launcher.core.auth.MsftAccountStore;
- import org.levimc.launcher.core.auth.MsftAuthManager;
- import org.levimc.launcher.ui.dialogs.LoadingDialog;
- import org.levimc.launcher.util.AccountTextUtils;
- import org.levimc.launcher.util.DialogUtils;
-
- import static org.levimc.launcher.core.minecraft.MinecraftProcessRestarterKt.ACTION_MAIN_ACTIVITY_FIRST_DRAWN;
- import static org.levimc.launcher.core.minecraft.MinecraftProcessRestarterKt.EXTRA_CLOSE_RESTART_ACTIVITY_ON_FIRST_DRAW;
-
- public class MainActivity extends BaseActivity {
+public class MainActivity extends BaseActivity {
     private ActivityMainBinding binding;
     private MinecraftLauncher minecraftLauncher;
     private LanguageManager languageManager;
+    private final android.os.Handler tipHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private Runnable tipRotator;
+    private boolean tipsVisible;
     private PermissionsHandler permissionsHandler;
     private FileHandler fileHandler;
     private ApkImportManager apkImportManager;
     private MainViewModel viewModel;
     private VersionManager versionManager;
-    private StorageMigrationManager storageMigrationManager;
     private ActivityResultLauncher<Intent> permissionResultLauncher;
     private ActivityResultLauncher<Intent> apkImportResultLauncher;
-    private ActivityResultLauncher<String> notificationPermissionLauncher;
 
     private LinearLayout modsListContainer;
     private ContentManager contentManager;
     private TextView worldsCountText;
     private TextView resourcePacksCountText;
-    private TextView behaviorPacksCountText;
+    private TextView skinPacksCountText;
 
-    private com.microsoft.xbox.idp.toolkit.CircleImageView accountAvatar;
-    private View accountAvatarContainer;
-    private ProgressBar avatarProgress;
-    private Button signInButton;
-    private String lastAvatarXuid;
-    private final OkHttpClient avatarClient = new OkHttpClient();
-    private ExecutorService accountExecutor = Executors.newSingleThreadExecutor();
-    private LoadingDialog accountLoadingDialog;
-    private ActivityResultLauncher<Intent> accountLoginLauncher;
     private OnBackPressedCallback onBackPressedCallback;
-    private boolean migrationPromptShown;
-    private boolean migrationPromptCheckInFlight;
-    private boolean postMigrationInitialized;
+    private boolean launcherInitialized;
     private boolean postEulaFlowRunning;
-    private StorageMigrationService storageMigrationService;
-    private boolean storageMigrationBound;
-    private LibsRepairDialog storageMigrationDialog;
-    private StorageMigrationService.MigrationState lastMigrationState;
-    private final ExecutorService storageMigrationExecutor = Executors.newSingleThreadExecutor();
-
-    private final StorageMigrationService.MigrationListener storageMigrationListener =
-            state -> runOnUiThread(() -> handleStorageMigrationState(state));
-
-    private final ServiceConnection storageMigrationConnection = new ServiceConnection() {
-        @Override
-        public void onServiceConnected(ComponentName name, IBinder service) {
-            storageMigrationService = ((StorageMigrationService.LocalBinder) service).getService();
-            storageMigrationBound = true;
-            storageMigrationService.addListener(storageMigrationListener);
-            handleStorageMigrationState(storageMigrationService.getCurrentState());
-        }
-
-        @Override
-        public void onServiceDisconnected(ComponentName name) {
-            if (storageMigrationService != null) {
-                storageMigrationService.removeListener(storageMigrationListener);
-            }
-            storageMigrationService = null;
-            storageMigrationBound = false;
-        }
-    };
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -174,18 +116,6 @@ import okhttp3.OkHttpClient;
         showEulaIfNeeded();
         setupOnBackPressedCallback();
 
-        accountLoginLauncher = registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult(), result -> {
-            if (result.getResultCode() == RESULT_OK && result.getData() != null
-                    && result.getData().getBooleanExtra(MsftLoginActivity.EXTRA_LOGIN_COMPLETED, false)) {
-                String name = result.getData().getStringExtra(MsftLoginActivity.EXTRA_LOGIN_NAME);
-                String statusName = name != null ? name : getString(R.string.not_signed_in);
-                Toast.makeText(this, getString(R.string.ms_login_success, statusName), Toast.LENGTH_SHORT).show();
-            }
-            refreshAccountHeaderUI();
-            refreshNavAccountUI();
-        });
-
-        initAccountHeader();
         binding.getRoot().post(this::showPostEulaFlow);
     }
 
@@ -220,40 +150,13 @@ import okhttp3.OkHttpClient;
         });
     }
 
-
-    private void initAccountHeader() {
-        signInButton = findViewById(R.id.nav_sign_in_button);
-        accountAvatar = findViewById(R.id.nav_account_avatar);
-        accountAvatarContainer = findViewById(R.id.nav_account_avatar_container);
-        avatarProgress = findViewById(R.id.nav_avatar_progress);
-
-        if (signInButton != null) {
-            signInButton.setOnClickListener(v -> {
-                Intent intent = new Intent(this, MsftLoginActivity.class);
-                accountLoginLauncher.launch(intent);
-            });
-            DynamicAnim.applyPressScale(signInButton);
-        }
-        if (accountAvatarContainer != null) {
-            accountAvatarContainer.setOnClickListener(this::showAccountSwitchPopup);
-            DynamicAnim.applyPressScale(accountAvatarContainer);
-        }
-
-        refreshAccountHeaderUI();
-    }
-
-    private MsftAccountStore.MsftAccount getActiveAccount() {
-        java.util.List<MsftAccountStore.MsftAccount> list = MsftAccountStore.list(this);
-        for (MsftAccountStore.MsftAccount a : list) if (a.active) return a;
-        return null;
-    }
-
      private void setupOnBackPressedCallback() {
          onBackPressedCallback = new OnBackPressedCallback(true) {
              @Override
              public void handleOnBackPressed() {
                  org.levimc.launcher.ui.dialogs.CustomAlertDialog exitDialog = new org.levimc.launcher.ui.dialogs.CustomAlertDialog(MainActivity.this);
                  exitDialog.setTitleText(getString(org.levimc.launcher.R.string.dialog_title_exit_app))
+                         .setIconResource(org.levimc.launcher.R.drawable.ic_dialog_exit)
                          .setMessage(getString(org.levimc.launcher.R.string.dialog_message_exit_app))
                          .setPositiveButton(getString(org.levimc.launcher.R.string.dialog_positive_exit), v -> {
                              exitDialog.dismissImmediately();
@@ -267,274 +170,14 @@ import okhttp3.OkHttpClient;
          getOnBackPressedDispatcher().addCallback(this, onBackPressedCallback);
      }
 
-    private void refreshAccountHeaderUI() {
-        MsftAccountStore.MsftAccount active = getActiveAccount();
-        if (active == null) {
-            if (signInButton != null) signInButton.setVisibility(View.VISIBLE);
-            if (accountAvatarContainer != null) accountAvatarContainer.setVisibility(View.GONE);
-            if (accountAvatar != null) accountAvatar.setImageDrawable(null);
-            lastAvatarXuid = null;
-            if (avatarProgress != null) avatarProgress.setVisibility(View.GONE);
-        } else {
-            if (signInButton != null) signInButton.setVisibility(View.GONE);
-            if (accountAvatarContainer != null) accountAvatarContainer.setVisibility(View.VISIBLE);
-            loadXboxAvatar(active);
-        }
-    }
-
-    private void loadXboxAvatar(MsftAccountStore.MsftAccount active) {
-        if (accountAvatar == null) return;
-        String url = AccountTextUtils.sanitizeUrl(active != null ? active.xboxAvatarUrl : null);
-        if (url == null) {
-            if (avatarProgress != null) avatarProgress.setVisibility(View.GONE);
-            accountAvatar.setImageDrawable(null);
-            lastAvatarXuid = null;
-            return;
-        }
-
-        Object currentUrl = accountAvatar.getTag(R.id.nav_account_avatar);
-        if (url.equals(currentUrl) && accountAvatar.getDrawable() != null) {
-            if (avatarProgress != null) avatarProgress.setVisibility(View.GONE);
-            return;
-        }
-
-        Bitmap cached = AccountTextUtils.getCachedAvatar(url);
-        if (cached != null) {
-            accountAvatar.setTag(R.id.nav_account_avatar, url);
-            accountAvatar.setImageBitmap(cached);
-            if (avatarProgress != null) avatarProgress.setVisibility(View.GONE);
-            return;
-        }
-
-        accountAvatar.setTag(R.id.nav_account_avatar, url);
-        accountAvatar.setImageDrawable(null);
-        if (avatarProgress != null) avatarProgress.setVisibility(View.VISIBLE);
-        accountExecutor.execute(() -> {
-            try {
-                try (Response imgResp = avatarClient.newCall(new Request.Builder().url(url).build()).execute()) {
-                    Bitmap bmp = (imgResp.isSuccessful() && imgResp.body() != null) ? android.graphics.BitmapFactory.decodeStream(imgResp.body().byteStream()) : null;
-                    runOnUiThread(() -> {
-                        if (!url.equals(accountAvatar.getTag(R.id.nav_account_avatar))) return;
-                        if (bmp != null) {
-                            AccountTextUtils.cacheAvatar(url, bmp);
-                            accountAvatar.setImageBitmap(bmp);
-                        }
-                        if (avatarProgress != null) avatarProgress.setVisibility(View.GONE);
-                    });
-                }
-            } catch (Exception e) {
-                runOnUiThread(() -> {
-                    if (avatarProgress != null) avatarProgress.setVisibility(View.GONE);
-                });
-            }
-        });
-    }
-
-    private void showAccountSwitchPopup(View anchor) {
-        java.util.List<MsftAccountStore.MsftAccount> list = MsftAccountStore.list(this);
-
-        View content = LayoutInflater.from(this).inflate(R.layout.popup_account_switch, null);
-        androidx.recyclerview.widget.RecyclerView recyclerAccounts = content.findViewById(R.id.recycler_accounts);
-        TextView manageAction = content.findViewById(R.id.manage_action);
-        com.microsoft.xbox.idp.toolkit.CircleImageView headerAvatar = content.findViewById(R.id.header_avatar);
-        View headerContainer = content.findViewById(R.id.header_container);
-        TextView headerName = content.findViewById(R.id.header_name);
-
-        TypedValue outValue = new TypedValue();
-        getTheme().resolveAttribute(android.R.attr.selectableItemBackground, outValue, true);
-        int selectableRes = outValue.resourceId;
-
-        int paddingH = (int) (16 * getResources().getDisplayMetrics().density);
-        int paddingV = (int) (12 * getResources().getDisplayMetrics().density);
-        int paddingR = (int) (12 * getResources().getDisplayMetrics().density);
-
-        MsftAccountStore.MsftAccount active = getActiveAccount();
-        headerName.setText(AccountTextUtils.displayNameOrNotSigned(this, active));
-        if (accountAvatar != null && accountAvatar.getDrawable() != null) {
-            headerAvatar.setImageDrawable(accountAvatar.getDrawable());
-        } else if (active != null) {
-            final String url = AccountTextUtils.sanitizeUrl(active.xboxAvatarUrl);
-            if (url != null) {
-                accountExecutor.execute(() -> {
-                    try {
-                        okhttp3.OkHttpClient client = new okhttp3.OkHttpClient();
-                        okhttp3.Response imgResp = client.newCall(new okhttp3.Request.Builder().url(url).build()).execute();
-                        final android.graphics.Bitmap bmp = (imgResp.isSuccessful() && imgResp.body() != null) ? android.graphics.BitmapFactory.decodeStream(imgResp.body().byteStream()) : null;
-                        runOnUiThread(() -> { if (bmp != null) headerAvatar.setImageBitmap(bmp); });
-                    } catch (Exception ignored) {}
-                });
-            }
-        }
-
-        final PopupWindow popup = new PopupWindow(content, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true);
-        content.setAlpha(0f);
-        content.setTranslationY(24f);
-        float dens = getResources().getDisplayMetrics().density;
-        if (headerContainer != null) {
-            headerContainer.setAlpha(0f);
-            headerContainer.setTranslationY(8f * dens);
-        }
-        if (headerAvatar != null) {
-            headerAvatar.setAlpha(0f);
-            headerAvatar.setScaleX(0.94f);
-            headerAvatar.setScaleY(0.94f);
-        }
-        if (headerName != null) {
-            headerName.setAlpha(0f);
-            headerName.setTranslationY(6f * dens);
-        }
-        if (manageAction != null) {
-            manageAction.setAlpha(0f);
-            manageAction.setTranslationX(6f * dens);
-        }
-        popup.setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
-        popup.setOutsideTouchable(true);
-        if (android.os.Build.VERSION.SDK_INT >= 21) popup.setElevation(8f);
-
-        final ViewGroup root = findViewById(android.R.id.content);
-        final View scrim = new View(this);
-        scrim.setBackgroundColor(ContextCompat.getColor(this, R.color.scrim));
-        scrim.setClickable(true);
-        scrim.setOnClickListener(v -> popup.dismiss());
-        root.addView(scrim, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        scrim.setAlpha(0f);
-        scrim.animate().alpha(1f).setDuration(120).start();
-
-         final java.util.List<MsftAccountStore.MsftAccount> displayList = new java.util.ArrayList<>();
-        for (MsftAccountStore.MsftAccount a : list) {
-            if (active == null || !android.text.TextUtils.equals(a.id, active.id)) displayList.add(a);
-        }
-
-         class AccountRowViewHolder extends androidx.recyclerview.widget.RecyclerView.ViewHolder {
-             TextView tv;
-             AccountRowViewHolder(TextView t) { super(t); this.tv = t; }
-         }
-
-         recyclerAccounts.setLayoutManager(new androidx.recyclerview.widget.LinearLayoutManager(this));
-         recyclerAccounts.setAdapter(new androidx.recyclerview.widget.RecyclerView.Adapter<AccountRowViewHolder>() {
-             @Override
-             public AccountRowViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
-                 TextView row = new TextView(parent.getContext());
-                 row.setLayoutParams(new androidx.recyclerview.widget.RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                 row.setTextColor(ContextCompat.getColor(parent.getContext(), R.color.on_surface));
-                 row.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-                 row.setPadding(paddingH, paddingV, paddingR, paddingV);
-                 row.setBackgroundResource(selectableRes);
-                 return new AccountRowViewHolder(row);
-             }
-
-             @Override
-             public void onBindViewHolder(AccountRowViewHolder holder, int position) {
-                 MsftAccountStore.MsftAccount account = displayList.get(position);
-                 holder.tv.setText(AccountTextUtils.titleOrUnknown(account));
-                 holder.tv.setOnClickListener(v -> {
-                     popup.dismiss();
-
-                     MsftAccountStore.setActive(MainActivity.this, account.id);
-                     boolean withinSevenDays = AccountTextUtils.isRecentlyUpdated(account, 7);
-
-                     if (withinSevenDays) {
-                         runOnUiThread(() -> {
-                             DialogUtils.dismissQuietly(accountLoadingDialog);
-                             String statusName = AccountTextUtils.displayNameOrNotSigned(MainActivity.this, account);
-                             Toast.makeText(MainActivity.this, getString(R.string.ms_login_success, statusName), Toast.LENGTH_SHORT).show();
-                             refreshAccountHeaderUI();
-                         });
-                         return;
-                     }
-
-                     accountLoadingDialog = DialogUtils.ensure(MainActivity.this, accountLoadingDialog);
-                     DialogUtils.showWithMessage(accountLoadingDialog, getString(R.string.ms_login_auth_xbox_device));
-
-                     accountExecutor.execute(() -> {
-                         try {
-                             BedrockAuthManager authManager = MsftAuthManager.refreshAndAuth(account);
-                             MsftAuthManager.saveAccountOrThrow(MainActivity.this, authManager);
-                             MsftAccountStore.setActive(MainActivity.this, account.id);
-                             String minecraftUsername = authManager.getMinecraftCertificateChain().getUpToDate().getIdentityDisplayName();
-
-                             runOnUiThread(() -> {
-                                 DialogUtils.dismissQuietly(accountLoadingDialog);
-                                 String statusName = minecraftUsername != null ? minecraftUsername : getString(R.string.not_signed_in);
-                                 Toast.makeText(MainActivity.this, getString(R.string.ms_login_success, statusName), Toast.LENGTH_SHORT).show();
-                                 refreshAccountHeaderUI();
-                             });
-                         } catch (Exception e) {
-                             runOnUiThread(() -> {
-                                 DialogUtils.dismissQuietly(accountLoadingDialog);
-                                 Toast.makeText(MainActivity.this, getString(R.string.ms_login_failed_detail, MsftAuthManager.describeError(e)), Toast.LENGTH_LONG).show();
-                                 refreshAccountHeaderUI();
-                             });
-                         }
-                     });
-                 });
-             }
-
-             @Override
-             public int getItemCount() { return displayList.size(); }
-         });
-
-         float density = getResources().getDisplayMetrics().density;
-         if (displayList.size() > 2) {
-             int limitHeight = (int) ((48 * 2 + 16) * density);
-             recyclerAccounts.getLayoutParams().height = limitHeight;
-         } else {
-             recyclerAccounts.getLayoutParams().height = ViewGroup.LayoutParams.WRAP_CONTENT;
-         }
-
-        manageAction.setOnClickListener(v -> {
-            popup.dismiss();
-            startActivity(new Intent(this, AccountsActivity.class));
-        });
-        DynamicAnim.applyPressScale(manageAction);
-
-        popup.setOnDismissListener(() -> {
-            if (root != null && scrim != null) {
-                scrim.animate().alpha(0f).setDuration(120).withEndAction(() -> {
-                    try { root.removeView(scrim); } catch (Exception ignored) {}
-                }).start();
-            }
-        });
-
-        int edgeMargin = (int) (4 * getResources().getDisplayMetrics().density);
-        popup.showAsDropDown(anchor, -edgeMargin, edgeMargin / 4, Gravity.END);
-
-        DynamicAnim.springAlphaTo(content, 1f).start();
-        DynamicAnim.springTranslationYTo(content, 0f).start();
-        recyclerAccounts.post(() -> DynamicAnim.staggerRecyclerChildren(recyclerAccounts));
-        if (headerContainer != null) {
-            DynamicAnim.springAlphaTo(headerContainer, 1f).start();
-            DynamicAnim.springTranslationYTo(headerContainer, 0f).start();
-        }
-        if (headerAvatar != null) {
-            DynamicAnim.springAlphaTo(headerAvatar, 1f).start();
-            DynamicAnim.springScaleXTo(headerAvatar, 1f).start();
-            DynamicAnim.springScaleYTo(headerAvatar, 1f).start();
-        }
-        if (headerName != null) {
-            DynamicAnim.springAlphaTo(headerName, 1f).start();
-            DynamicAnim.springTranslationYTo(headerName, 0f).start();
-        }
-        if (manageAction != null) {
-            DynamicAnim.springAlphaTo(manageAction, 1f).start();
-            DynamicAnim.springTranslationXTo(manageAction, 0f).start();
-        }
-    }
-
     private void setupManagersAndHandlers() {
         languageManager = new LanguageManager(this);
         languageManager.applySavedLanguage();
-        storageMigrationManager = new StorageMigrationManager(this);
         permissionResultLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
                     if (permissionsHandler != null)
                         permissionsHandler.onActivityResult(result.getResultCode(), result.getData());
-                }
-        );
-        notificationPermissionLauncher = registerForActivityResult(
-                new ActivityResultContracts.RequestPermission(),
-                granted -> {
                 }
         );
         apkImportResultLauncher = registerForActivityResult(
@@ -549,9 +192,9 @@ import okhttp3.OkHttpClient;
         initListeners();
     }
 
-    private void initializeAfterMigrationGate() {
-        if (postMigrationInitialized || isFinishing() || isDestroyed()) return;
-        postMigrationInitialized = true;
+    private void initializeLauncher() {
+        if (launcherInitialized || isFinishing() || isDestroyed()) return;
+        launcherInitialized = true;
 
         minecraftLauncher = new MinecraftLauncher(this);
         viewModel = new ViewModelProvider(this, new MainViewModelFactory(getApplication())).get(MainViewModel.class);
@@ -564,7 +207,7 @@ import okhttp3.OkHttpClient;
     }
 
     private void initializeVersionManager() {
-        binding.launchButton.setEnabled(false);
+        setLaunchEnabled(false);
         versionManager = VersionManager.getIfInitialized();
         if (versionManager != null) {
             onVersionManagerReady();
@@ -580,7 +223,7 @@ import okhttp3.OkHttpClient;
     private void onVersionManagerReady() {
         if (versionManager == null || binding == null) return;
         fileHandler = new FileHandler(this, viewModel, versionManager);
-        binding.launchButton.setEnabled(true);
+        setLaunchEnabled(true);
         if (!handleInstanceShortcutLaunch()) {
             setTextMinecraftVersion();
             updateViewModelVersion();
@@ -647,27 +290,22 @@ import okhttp3.OkHttpClient;
         if (viewModel == null) return;
         modsListContainer = binding.modsListContainer;
 
+        // The whole card opens the mods page; while mods are listed, the list itself is the touch target.
         binding.manageModsButton.setOnClickListener(v -> openModsFullscreen());
-        DynamicAnim.applyPressScale(binding.manageModsButton);
-
-        org.levimc.launcher.util.PersonalizationManager pm = new org.levimc.launcher.util.PersonalizationManager(this);
-        int accent = pm.getAccentColor();
-        if (accent != 0) {
-            binding.manageModsButton.setTextColor(accent);
-            android.graphics.drawable.GradientDrawable gd = new android.graphics.drawable.GradientDrawable();
-            gd.setShape(android.graphics.drawable.GradientDrawable.RECTANGLE);
-            gd.setColor(android.graphics.Color.argb(26, android.graphics.Color.red(accent), android.graphics.Color.green(accent), android.graphics.Color.blue(accent)));
-            gd.setCornerRadius(5 * getResources().getDisplayMetrics().density);
-            gd.setStroke((int)(1 * getResources().getDisplayMetrics().density),
-                    android.graphics.Color.argb(51, android.graphics.Color.red(accent), android.graphics.Color.green(accent), android.graphics.Color.blue(accent)));
-            binding.manageModsButton.setBackground(gd);
-
-            if (binding.minecraftTitleText != null) {
-                pm.applySolidAccentText(binding.minecraftTitleText, accent);
-            }
-        }
+        binding.modCard.setOnClickListener(v -> openModsFullscreen());
+        modsListContainer.setOnClickListener(v -> openModsFullscreen());
+        UiKit.tintSoftAccent(binding.loaderChip, 8);
 
         viewModel.getModsLiveData().observe(this, this::updateModsUI);
+        // An instance with LeviLamina installed shows it by the title (it is not listed among the mods).
+        binding.loaderChip.setOnClickListener(v -> org.levimc.launcher.ui.packages.PackageActions.openLoaderSettings(
+                this, versionManager != null ? versionManager.getSelectedVersion() : null));
+        viewModel.getLoaderLiveData().observe(this, llVersion -> {
+            boolean shown = llVersion != null;
+            binding.loaderChip.setVisibility(shown ? View.VISIBLE : View.GONE);
+            binding.loaderChip.setContentDescription(shown
+                    ? getString(R.string.pkg_loader_name) + " " + llVersion : null);
+        });
     }
 
     private void updateViewModelVersion() {
@@ -692,307 +330,23 @@ import okhttp3.OkHttpClient;
         }
     }
 
-    private void requestBasicPermissions() {
-        requestStoragePermissionForMigration(() -> {
-            if (storageMigrationManager != null) {
-                startStorageMigrationService();
-            }
-        });
-    }
-
-    private void requestStoragePermissionForMigration(Runnable onGranted) {
-        permissionsHandler.requestPermission(PermissionsHandler.PermissionType.STORAGE, new PermissionsHandler.PermissionResultCallback() {
-            @Override
-            public void onPermissionGranted(PermissionsHandler.PermissionType type) {
-                if (type == PermissionsHandler.PermissionType.STORAGE) {
-                    if (onGranted != null) onGranted.run();
-                }
-            }
-
-            @Override
-            public void onPermissionDenied(PermissionsHandler.PermissionType type, boolean permanentlyDenied) {
-                if (type == PermissionsHandler.PermissionType.STORAGE) {
-                    Toast.makeText(MainActivity.this, R.string.storage_migration_permission_denied, Toast.LENGTH_LONG).show();
-                    showBlockingMigrationRetryDialog(
-                            getString(R.string.storage_migration_failed_title),
-                            getString(R.string.storage_migration_permission_denied)
-                    );
-                }
-            }
-        });
-    }
-
-    private void showStorageMigrationPromptIfNeeded() {
-        if (postMigrationInitialized || migrationPromptShown || migrationPromptCheckInFlight || storageMigrationManager == null || isFinishing() || isDestroyed()) return;
-        if (StorageMigrationService.isMigrationRunning(this)) {
-            resumeStorageMigrationService();
-            return;
-        }
-        migrationPromptCheckInFlight = true;
-        storageMigrationExecutor.execute(() -> {
-            boolean shouldOfferMigration = false;
-            try {
-                shouldOfferMigration = storageMigrationManager.shouldOfferMigration();
-            } catch (Exception ignored) {
-            }
-            boolean finalShouldOfferMigration = shouldOfferMigration;
-            runOnUiThread(() -> {
-                migrationPromptCheckInFlight = false;
-                if (isFinishing() || isDestroyed()) return;
-                if (!finalShouldOfferMigration) {
-                    initializeAfterMigrationGate();
-                    return;
-                }
-                if (migrationPromptShown || storageMigrationManager == null) return;
-                showStorageMigrationPromptDialog();
-            });
-        });
-    }
-
-    private void showStorageMigrationPromptDialog() {
-        migrationPromptShown = true;
-
-        CustomAlertDialog dialog = new CustomAlertDialog(this)
-                .setTitleText(getString(R.string.storage_migration_title))
-                .setMessage(getString(
-                        R.string.storage_migration_message,
-                        LauncherStorage.getTargetAppRootDisplayPath(this)
-                ))
-                .setPositiveButton(getString(R.string.storage_migration_start), v -> {
-                    if (storageMigrationManager.canReadLegacyRoot()) {
-                        startStorageMigrationService();
-                    } else {
-                        requestBasicPermissions();
-                    }
-                })
-                .setNegativeButton(getString(R.string.exit), v -> finishAffinity());
-        dialog.setCancelable(false);
-        dialog.show();
-    }
-
     private void showPostEulaFlow() {
         SharedPreferences prefs = getSharedPreferences("LauncherPrefs", MODE_PRIVATE);
-        if (!prefs.getBoolean("eula_accepted", false) || postEulaFlowRunning) return;
+        if (!prefs.getBoolean("eula_accepted", false) || postEulaFlowRunning || launcherInitialized) return;
         if (isInstanceShortcutIntent()) {
-            showStorageMigrationPromptIfNeeded();
+            initializeLauncher();
             return;
         }
         postEulaFlowRunning = true;
         ChangelogManager.showIfNeeded(this, () -> {
             postEulaFlowRunning = false;
-            showStorageMigrationPromptIfNeeded();
+            initializeLauncher();
         });
     }
 
     private boolean isInstanceShortcutIntent() {
         Intent intent = getIntent();
         return intent != null && InstanceShortcutManager.ACTION_LAUNCH_INSTANCE.equals(intent.getAction());
-    }
-
-    private void startStorageMigrationService() {
-        if (isFinishing()) return;
-        requestNotificationPermissionForMigration();
-        showStorageMigrationDialog();
-        StorageMigrationService.startMigration(this);
-        bindStorageMigrationService();
-    }
-
-    private void resumeStorageMigrationService() {
-        if (isFinishing()) return;
-        requestNotificationPermissionForMigration();
-        showStorageMigrationDialog();
-        StorageMigrationService.startMigration(this);
-        bindStorageMigrationService();
-    }
-
-    private void requestNotificationPermissionForMigration() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || notificationPermissionLauncher == null) return;
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-                == PackageManager.PERMISSION_GRANTED) {
-            return;
-        }
-        notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
-    }
-
-    private void bindStorageMigrationService() {
-        if (storageMigrationBound) return;
-        if (!StorageMigrationService.isMigrationRunning(this)) return;
-        Intent intent = new Intent(this, StorageMigrationService.class);
-        bindService(intent, storageMigrationConnection, Context.BIND_AUTO_CREATE);
-    }
-
-    private void unbindStorageMigrationService() {
-        if (!storageMigrationBound) return;
-        if (storageMigrationService != null) {
-            storageMigrationService.removeListener(storageMigrationListener);
-        }
-        unbindService(storageMigrationConnection);
-        storageMigrationBound = false;
-        storageMigrationService = null;
-    }
-
-    private void showStorageMigrationDialog() {
-        if (isFinishing() || isDestroyed()) return;
-        if (storageMigrationDialog != null && storageMigrationDialog.isShowing()) return;
-        LibsRepairDialog dialog = new LibsRepairDialog(this);
-        storageMigrationDialog = dialog;
-        dialog.setCanceledOnTouchOutside(false);
-        dialog.setOnShowListener(shownDialog -> {
-            if (storageMigrationDialog != dialog || isFinishing() || isDestroyed()) return;
-            dialog.setTitleText(getString(R.string.storage_migration_progress_title));
-            dialog.setSubtitleText(getString(R.string.storage_migration_progress_subtitle));
-            dialog.setStatusText(getString(R.string.storage_migration_scanning));
-            dialog.setEtaText(getString(R.string.storage_migration_eta_pending));
-            dialog.setBackgroundHintText(getString(R.string.storage_migration_background_hint));
-            dialog.setPauseButton("", null);
-            dialog.setIndeterminate(true);
-            dialog.updateProgress(0);
-            if (lastMigrationState != null) {
-                updateStorageMigrationDialog(lastMigrationState);
-            }
-        });
-        dialog.show();
-    }
-
-    private void handleStorageMigrationState(StorageMigrationService.MigrationState state) {
-        if (state == null || isFinishing()) return;
-        lastMigrationState = state;
-        if (state.isActive()) {
-            showStorageMigrationDialog();
-            updateStorageMigrationDialog(state);
-            return;
-        }
-        if (state.isFinished()) {
-            dismissStorageMigrationDialog(() -> showStorageMigrationResult(state));
-            return;
-        }
-    }
-
-    private void updateStorageMigrationDialog(StorageMigrationService.MigrationState state) {
-        if (storageMigrationDialog == null || !storageMigrationDialog.isShowing()) return;
-        if (state.status == StorageMigrationService.Status.SCANNING) {
-            storageMigrationDialog.setIndeterminate(true);
-            storageMigrationDialog.setStatusText(getString(R.string.storage_migration_scanning));
-            storageMigrationDialog.setEtaText(getMigrationEtaText(state));
-            storageMigrationDialog.updateProgress(0);
-            return;
-        }
-        if (state.status != StorageMigrationService.Status.RUNNING) return;
-        storageMigrationDialog.setIndeterminate(false);
-        String progressDetail = getString(
-                R.string.storage_migration_progress_detail,
-                state.processedFiles,
-                state.totalFiles,
-                shortenMigrationPath(state.currentFile)
-        );
-        storageMigrationDialog.setStatusText(progressDetail);
-        storageMigrationDialog.setEtaText(getMigrationEtaText(state));
-        storageMigrationDialog.updateProgress(state.percent);
-    }
-
-    private void dismissStorageMigrationDialog(Runnable afterDismiss) {
-        LibsRepairDialog dialog = storageMigrationDialog;
-        storageMigrationDialog = null;
-        if (dialog == null) {
-            if (afterDismiss != null) afterDismiss.run();
-            return;
-        }
-        dialog.setOnDismissAnimationEndListener(afterDismiss);
-        if (dialog.isShowing()) {
-            dialog.dismiss();
-        } else if (afterDismiss != null) {
-            afterDismiss.run();
-        }
-    }
-
-    private void showStorageMigrationResult(StorageMigrationService.MigrationState state) {
-        if (isFinishing()) return;
-        if (state.status == StorageMigrationService.Status.COMPLETED) {
-            boolean wasInitialized = postMigrationInitialized;
-            initializeAfterMigrationGate();
-            if (wasInitialized && versionManager != null) {
-                versionManager.reload();
-                setTextMinecraftVersion();
-                updateViewModelVersion();
-            }
-            if (viewModel != null) viewModel.refreshMods();
-            refreshContentCounts();
-            new CustomAlertDialog(MainActivity.this)
-                    .setTitleText(getString(R.string.storage_migration_completed_title))
-                    .setMessage(getString(
-                            R.string.storage_migration_completed_message,
-                            state.totalFiles,
-                            formatBytes(state.totalBytes),
-                            state.skippedFiles
-                    ))
-                    .setPositiveButton(getString(R.string.confirm), null)
-                    .show();
-        } else if (state.status == StorageMigrationService.Status.PARTIAL) {
-            showBlockingMigrationRetryDialog(
-                    getString(R.string.storage_migration_partial_title),
-                    getString(
-                            R.string.storage_migration_partial_message,
-                            state.failedFiles,
-                            state.totalFiles
-                    )
-            );
-        } else if (state.status == StorageMigrationService.Status.FAILED) {
-            showBlockingMigrationRetryDialog(
-                    getString(R.string.storage_migration_failed_title),
-                    getString(R.string.storage_migration_failed_message, state.errorMessage)
-            );
-        }
-    }
-
-    private void showBlockingMigrationRetryDialog(String title, String message) {
-        if (isFinishing() || isDestroyed()) return;
-        migrationPromptShown = false;
-        CustomAlertDialog dialog = new CustomAlertDialog(MainActivity.this)
-                .setTitleText(title)
-                .setMessage(message)
-                .setPositiveButton(getString(R.string.retry), v -> showStorageMigrationPromptIfNeeded())
-                .setNegativeButton(getString(R.string.exit), v -> finishAffinity());
-        dialog.setCancelable(false);
-        dialog.show();
-    }
-
-    private String shortenMigrationPath(String path) {
-        if (path == null || path.isEmpty()) return "";
-        final int max = 48;
-        return path.length() <= max ? path : "..." + path.substring(path.length() - max);
-    }
-
-    private String formatBytes(long bytes) {
-        if (bytes < 1024) return bytes + " B";
-        double kb = bytes / 1024.0;
-        if (kb < 1024) return String.format(java.util.Locale.getDefault(), "%.1f KB", kb);
-        double mb = kb / 1024.0;
-        if (mb < 1024) return String.format(java.util.Locale.getDefault(), "%.1f MB", mb);
-        return String.format(java.util.Locale.getDefault(), "%.1f GB", mb / 1024.0);
-    }
-
-    private String getMigrationEtaText(StorageMigrationService.MigrationState state) {
-        if (state.estimatedRemainingMillis < 0L || state.estimatedCompletionAtMillis <= 0L) {
-            return getString(R.string.storage_migration_eta_pending);
-        }
-        String remaining = formatMigrationDuration(state.estimatedRemainingMillis);
-        String completionTime = DateFormat.getTimeInstance(DateFormat.SHORT, java.util.Locale.getDefault())
-                .format(new Date(state.estimatedCompletionAtMillis));
-        return getString(R.string.storage_migration_eta_detail, remaining, completionTime);
-    }
-
-    private String formatMigrationDuration(long millis) {
-        long seconds = Math.max(1L, Math.round(millis / 1000.0d));
-        long hours = seconds / 3600L;
-        long minutes = (seconds % 3600L) / 60L;
-        long remainingSeconds = seconds % 60L;
-        if (hours > 0L) {
-            return getString(R.string.storage_migration_duration_hours_minutes, hours, minutes);
-        }
-        if (minutes > 0L) {
-            return getString(R.string.storage_migration_duration_minutes_seconds, minutes, remainingSeconds);
-        }
-        return getString(R.string.storage_migration_duration_seconds, remainingSeconds);
     }
 
     private void showEulaIfNeeded() {
@@ -1021,12 +375,12 @@ import okhttp3.OkHttpClient;
     @Override
     protected void onResume() {
         super.onResume();
-        refreshAccountHeaderUI();
-        if (StorageMigrationService.isMigrationRunning(this)) {
-            resumeStorageMigrationService();
-            return;
+        tipsVisible = true;
+        if (tipRotator != null) {
+            tipHandler.removeCallbacks(tipRotator);
+            tipHandler.postDelayed(tipRotator, 8000L);
         }
-        if (!postMigrationInitialized) {
+        if (!launcherInitialized) {
             showPostEulaFlow();
             return;
         }
@@ -1036,36 +390,31 @@ import okhttp3.OkHttpClient;
             refreshContentCounts();
         }
         if (binding != null && versionManager != null) {
-            binding.launchButton.setEnabled(true);
+            setLaunchEnabled(true);
         }
     }
 
     @Override
-    protected void onStop() {
-        unbindStorageMigrationService();
-        super.onStop();
-    }
-
-
-
-
-
-
-    @Override
-    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (permissionsHandler != null) {
-            permissionsHandler.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    protected void onPause() {
+        tipsVisible = false;
+        if (tipRotator != null) tipHandler.removeCallbacks(tipRotator);
+        if (binding != null && binding.tipText != null) {
+            binding.tipText.animate().withEndAction(null).cancel();
+            binding.tipText.setAlpha(1f);
         }
+        super.onPause();
     }
 
     @SuppressLint({"ClickableViewAccessibility", "UnsafeIntentLaunch"})
     private void initListeners() {
-        binding.launchButton.setEnabled(false);
+        setLaunchEnabled(false);
         binding.launchButton.setOnClickListener(v -> launchGame());
-        DynamicAnim.applyPressScale(binding.launchButton);
+        binding.homeLaunchMenuButton.setOnClickListener(this::showLaunchMenu);
         binding.selectVersionButton.setOnClickListener(v -> showVersionSelectDialog());
         DynamicAnim.applyPressScale(binding.selectVersionButton);
+        binding.homeInstanceSettingsButton.setOnClickListener(v -> openInstanceSettings());
+        DynamicAnim.applyPressScale(binding.homeInstanceSettingsButton);
+        styleHomeAccents();
 
         FeatureSettings.init(getApplicationContext());
         showRandomTip();
@@ -1075,47 +424,40 @@ import okhttp3.OkHttpClient;
         String[] tips = getResources().getStringArray(R.array.launcher_tips);
         if (tips.length == 0 || binding.tipText == null) return;
         binding.tipText.setText(tips[new java.util.Random().nextInt(tips.length)]);
-        android.os.Handler handler = new android.os.Handler(getMainLooper());
-        Runnable rotateTip = new Runnable() {
+        if (tipRotator != null) tipHandler.removeCallbacks(tipRotator);
+        tipRotator = new Runnable() {
             @Override
             public void run() {
-                if (binding == null || binding.tipText == null) return;
+                if (!tipsVisible || binding == null || binding.tipText == null) return;
                 binding.tipText.animate().alpha(0f).setDuration(300).withEndAction(() -> {
-                    if (binding == null || binding.tipText == null) return;
+                    if (!tipsVisible || binding == null || binding.tipText == null) return;
                     binding.tipText.setText(tips[new java.util.Random().nextInt(tips.length)]);
                     binding.tipText.animate().alpha(1f).setDuration(300).start();
                 }).start();
-                handler.postDelayed(this, 8000);
+                tipHandler.postDelayed(this, 8000L);
             }
         };
-        handler.postDelayed(rotateTip, 8000);
+        if (tipsVisible) tipHandler.postDelayed(tipRotator, 8000L);
     }
 
     private void initContentManagementSection() {
         worldsCountText = binding.contentWorldsCount;
         resourcePacksCountText = binding.contentResourcePacksCount;
-        behaviorPacksCountText = binding.contentBehaviorPacksCount;
+        skinPacksCountText = binding.contentSkinPacksCount;
 
         contentManager = ContentManager.getInstance(this);
-        contentManager.getWorldsLiveData().observe(this, worlds -> {
-            if (worldsCountText != null)
-                worldsCountText.setText(String.valueOf(worlds != null ? worlds.size() : 0));
-        });
-        contentManager.getResourcePacksLiveData().observe(this, packs -> {
-            if (resourcePacksCountText != null)
-                resourcePacksCountText.setText(String.valueOf(packs != null ? packs.size() : 0));
-        });
-        contentManager.getBehaviorPacksLiveData().observe(this, packs -> {
-            if (behaviorPacksCountText != null)
-                behaviorPacksCountText.setText(String.valueOf(packs != null ? packs.size() : 0));
+        contentManager.getCountsLiveData().observe(this, counts -> {
+            if (counts == null) return;
+            worldsCountText.setText(String.valueOf(counts.worlds));
+            resourcePacksCountText.setText(String.valueOf(counts.resourcePacks));
+            skinPacksCountText.setText(String.valueOf(counts.skinPacks));
         });
 
         binding.contentViewAll.setOnClickListener(v -> openContentManagement());
-        DynamicAnim.applyPressScale(binding.contentViewAll);
 
         binding.contentWorldsRow.setOnClickListener(v -> openContentList(ContentListActivity.TYPE_WORLDS));
         binding.contentResourcePacksRow.setOnClickListener(v -> openContentList(ContentListActivity.TYPE_RESOURCE_PACKS));
-        binding.contentBehaviorPacksRow.setOnClickListener(v -> openContentList(ContentListActivity.TYPE_BEHAVIOR_PACKS));
+        binding.contentSkinPacksRow.setOnClickListener(v -> openContentList(ContentListActivity.TYPE_SKIN_PACKS));
 
         refreshContentCounts();
     }
@@ -1144,13 +486,14 @@ import okhttp3.OkHttpClient;
                 storageType
         );
 
-        contentManager.setStorageDirectories(
+        contentManager.configureStorageDirectories(
                 new java.io.File(baseDir, "minecraftWorlds"),
                 new java.io.File(baseDir, "resource_packs"),
                 new java.io.File(baseDir, "behavior_packs"),
                 new java.io.File(baseDir, "skin_packs"),
                 new java.io.File(baseDir, "Screenshots"),
                 new java.io.File(baseDir, "minecraftpe"));
+        contentManager.refreshCounts();
     }
 
     private void openContentList(int contentType) {
@@ -1166,8 +509,65 @@ import okhttp3.OkHttpClient;
 
     private void initMiscellaneousSection() {
         binding.miscCurseforgeRow.setOnClickListener(v -> startActivity(new Intent(this, CurseForgeActivity.class)));
-        binding.miscAccountsRow.setOnClickListener(v -> startActivity(new Intent(this, AccountsActivity.class)));
-        binding.miscQuickLaunchRow.setOnClickListener(v -> startActivity(new Intent(this, QuickLaunchActivity.class)));
+        binding.miscPkgRow.setOnClickListener(v -> startActivity(org.levimc.launcher.ui.packages.PackagesActivity.intent(
+                this, versionManager != null ? versionManager.getSelectedVersion() : null, null)));
+        binding.miscExternalModsRow.setOnClickListener(v -> startActivity(new Intent(this, ExternalModsActivity.class)));
+    }
+
+    /** Colors that depend on the chosen theme color, and the per-category icon chips. */
+    private void styleHomeAccents() {
+        int accent = UiKit.accent(this);
+        int onAccent = ThemePalette.onAccent(accent);
+        GradientDrawable launchFill = new GradientDrawable();
+        launchFill.setCornerRadius(UiKit.dp(this, 14));
+        launchFill.setColor(accent);
+        binding.homeLaunchGroup.setBackground(launchFill);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            binding.homeLaunchGroup.setOutlineSpotShadowColor(accent);
+            binding.homeLaunchGroup.setOutlineAmbientShadowColor(accent);
+        }
+        binding.launchButton.setBackgroundTintList(ColorStateList.valueOf(Color.TRANSPARENT));
+        binding.launchButton.setTextColor(onAccent);
+        binding.launchButton.setIconTint(ColorStateList.valueOf(onAccent));
+        binding.homeLaunchMenuButton.setImageTintList(ColorStateList.valueOf(onAccent));
+        binding.homeLaunchDivider.setBackgroundColor(onAccent);
+
+        UiKit.tintIconChip(binding.homeContentChip, binding.homeContentIcon, UiKit.PINK);
+        UiKit.tintIconChip(binding.homeDownloadChip, binding.homeDownloadIcon, UiKit.ORANGE);
+        UiKit.tintIconChip(binding.homeWorldsChip, binding.homeWorldsIcon, UiKit.BLUE);
+        UiKit.tintIconChip(binding.homeResourcePacksChip, binding.homeResourcePacksIcon, UiKit.PURPLE);
+        UiKit.tintIconChip(binding.homeSkinPacksChip, binding.homeSkinPacksIcon, UiKit.ORANGE);
+        // The CurseForge logo keeps its own colors; only its chip is tinted.
+        UiKit.tintIconChip(binding.homeCurseforgeChip, null, UiKit.ORANGE);
+        UiKit.tintIconChip(binding.homePkgChip, binding.homePkgIcon, UiKit.GREEN);
+        UiKit.tintIconChip(binding.homeExternalModsChip, binding.homeExternalModsIcon, UiKit.INDIGO);
+    }
+
+    private void setLaunchEnabled(boolean enabled) {
+        if (binding == null) return;
+        binding.launchButton.setEnabled(enabled);
+        binding.homeLaunchMenuButton.setEnabled(enabled);
+        binding.homeLaunchGroup.setAlpha(enabled ? 1f : 0.6f);
+    }
+
+    private void showLaunchMenu(View anchor) {
+        new LauncherPopup(anchor)
+                .width(240)
+                .action(1, getString(R.string.quick_launch), R.drawable.ic_qa_launch)
+                .onSelect(id -> startActivity(new Intent(this, QuickLaunchActivity.class)))
+                .show();
+    }
+
+    private void openInstanceSettings() {
+        if (!isVersionManagerReady()) return;
+        GameVersion currentVersion = versionManager.getSelectedVersion();
+        if (currentVersion == null) {
+            Toast.makeText(this, getString(R.string.not_found_version), Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Intent intent = new Intent(this, InstanceSettingsActivity.class);
+        intent.putExtra("version", currentVersion);
+        startActivity(intent);
     }
 
     private void openModsFullscreen() {
@@ -1175,13 +575,12 @@ import okhttp3.OkHttpClient;
         startActivity(intent);
     }
 
-
     private void launchGame() {
         if (!isVersionManagerReady()) return;
         performActualLaunch();
     }
     private void performActualLaunch() {
-        binding.launchButton.setEnabled(false);
+        setLaunchEnabled(false);
         LaunchTrace trace = LaunchTrace.create(null);
         trace.milestone("Launch requested");
 
@@ -1189,7 +588,7 @@ import okhttp3.OkHttpClient;
 
         if (version == null) {
             trace.warning("Launch cancelled", "No version selected");
-            binding.launchButton.setEnabled(true);
+            setLaunchEnabled(true);
             new CustomAlertDialog(this)
                     .setTitleText(getString(R.string.dialog_title_no_version))
                     .setMessage(getString(R.string.dialog_message_no_version))
@@ -1217,7 +616,7 @@ import okhttp3.OkHttpClient;
             }
         }
 
-        trace.mark("Launch validation completed", version.directoryName + " " + version.versionCode);
+        trace.mark("Launch preflight completed", version.directoryName + " " + version.versionCode);
         try {
             Intent launchIntent = createMinecraftLaunchIntent();
             launchIntent.putExtra(LaunchTrace.EXTRA_SESSION_ID, trace.getSessionId());
@@ -1233,13 +632,13 @@ import okhttp3.OkHttpClient;
                 public void onLaunchFailed(Exception e) {
                     trace.error("Launch failed before loading screen", e.getMessage());
                     runOnUiThread(() -> {
-                        if (binding != null) binding.launchButton.setEnabled(true);
+                        setLaunchEnabled(true);
                     });
                 }
             });
         } catch (Exception e) {
             trace.error("Launch failed before activity start", e.getMessage());
-            binding.launchButton.setEnabled(true);
+            setLaunchEnabled(true);
             new CustomAlertDialog(this)
                     .setTitleText(getString(R.string.dialog_title_launch_failed))
                     .setMessage(getString(R.string.dialog_message_launch_failed, e.getMessage()))
@@ -1379,6 +778,7 @@ import okhttp3.OkHttpClient;
             holder.version.setText(versionText);
             holder.version.setVisibility(TextUtils.isEmpty(versionText) ? View.GONE : View.VISIBLE);
             holder.itemView.setActivated(isSelected);
+            InstanceIcons.bind(holder.icon, v);
             holder.check.setVisibility(isSelected ? View.VISIBLE : View.GONE);
             holder.tag.setVisibility(View.GONE);
             applyInstanceSelectionStyle(holder, isSelected);
@@ -1415,13 +815,14 @@ import okhttp3.OkHttpClient;
 
         static class VH extends RecyclerView.ViewHolder {
             TextView name, version, tag;
-            ImageView check;
+            ImageView check, icon;
             VH(View v) {
                 super(v);
                 name = v.findViewById(R.id.instance_name);
                 version = v.findViewById(R.id.instance_version);
                 tag = v.findViewById(R.id.instance_tag);
                 check = v.findViewById(R.id.instance_check);
+                icon = v.findViewById(R.id.instance_icon);
             }
         }
     }
@@ -1434,12 +835,7 @@ import okhttp3.OkHttpClient;
     }
 
     private void startApkFilePicker() {
-        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-        intent.addCategory(Intent.CATEGORY_OPENABLE);
-        intent.setType("*/*");
-        String[] mimeTypes = {"application/vnd.android.package-archive", "application/octet-stream", "application/zip"};
-        intent.putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes);
-        apkImportResultLauncher.launch(intent);
+        apkImportResultLauncher.launch(StorageAccess.downloadsPicker(false));
     }
 
     private void openContentManagement() {
@@ -1452,16 +848,17 @@ import okhttp3.OkHttpClient;
         startActivity(intent);
     }
 
-
      public void setTextMinecraftVersion() {
         if (binding == null) return;
         if (versionManager == null) {
             binding.textMinecraftVersion.setText(getString(R.string.not_found_version));
+            InstanceIcons.bind(binding.homeInstanceIcon, null);
             return;
         }
         GameVersion selectedVersion = versionManager.getSelectedVersion();
         String instanceName = selectedVersion != null ? getInstanceDisplayName(selectedVersion) : null;
         binding.textMinecraftVersion.setText(TextUtils.isEmpty(instanceName) ? getString(R.string.not_found_version) : instanceName);
+        InstanceIcons.bind(binding.homeInstanceIcon, selectedVersion);
     }
 
     private boolean isVersionManagerReady() {
@@ -1563,32 +960,38 @@ import okhttp3.OkHttpClient;
         if (binding == null || modsListContainer == null) return;
         modsListContainer.removeAllViews();
 
-        // Add enabled external mods
+        int shown = 0;
         if (mods != null) {
             for (Mod mod : mods) {
                 if (mod.isEnabled()) {
                     addModNameEntry(mod.getDisplayName());
+                    shown++;
                 }
             }
         }
-
         // Add enabled built-in mods
         List<org.levimc.launcher.core.mods.inbuilt.UnifiedMod> inbuiltMods =
                 org.levimc.launcher.core.mods.inbuilt.InbuiltModuleProvider.load(this);
         for (org.levimc.launcher.core.mods.inbuilt.UnifiedMod inbuiltMod : inbuiltMods) {
             if (inbuiltMod.isEnabled()) {
                 addModNameEntry(inbuiltMod.getName());
+                shown++;
             }
         }
+        binding.homeModsScroll.setVisibility(shown > 0 ? View.VISIBLE : View.GONE);
+        binding.homeModsEmpty.setVisibility(shown > 0 ? View.GONE : View.VISIBLE);
+        binding.homeModsEmptyText.setText((mods == null || mods.isEmpty()) && inbuiltMods.isEmpty()
+                ? R.string.home_mods_empty : R.string.home_mods_none_enabled);
     }
 
     private void addModNameEntry(String name) {
         TextView tv = new TextView(this);
         tv.setText(name);
-        tv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12);
-        tv.setTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.on_surface));
-        tv.setFontFeatureSettings(null);
-        tv.setPadding(0, (int)(3 * getResources().getDisplayMetrics().density), 0, (int)(3 * getResources().getDisplayMetrics().density));
+        tv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14);
+        tv.setTextColor(ContextCompat.getColor(this, R.color.text_primary));
+        tv.setTypeface(null);
+        tv.setGravity(Gravity.CENTER_VERTICAL);
+        tv.setMinHeight((int) UiKit.dp(this, 36));
         tv.setMaxLines(1);
         tv.setEllipsize(android.text.TextUtils.TruncateAt.END);
         modsListContainer.addView(tv);
@@ -1597,14 +1000,6 @@ import okhttp3.OkHttpClient;
     private void setupNavBar() {
         setActiveNavTab(R.id.nav_tab_launch);
         findViewById(R.id.nav_tab_launch).setOnClickListener(v -> {});
-    }
-
-    @Override
-    protected void onDestroy() {
-        unbindStorageMigrationService();
-        dismissStorageMigrationDialog(null);
-        storageMigrationExecutor.shutdownNow();
-        super.onDestroy();
     }
 
  }

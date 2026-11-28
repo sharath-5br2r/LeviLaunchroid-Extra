@@ -32,6 +32,8 @@
     <string name="about_title">☕ О приложении</string>
     <string name="copyright">©2024–2026 LeviMC. Все права защищены.</string>
     <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLaunchroid</string>
+    <string name="font_license">Это приложение использует шрифт Misans.</string>
+    <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLauncher-Android</string>
     <string name="quick_actions_title">Быстрые действия</string>
     <string name="content_mgmt_section_title">Управление контентом</string>
     <string name="misc_section_title">Разное</string>
@@ -66,8 +68,6 @@
     <string name="local_custom">Доступные версии</string>
 
     <!-- Permissions -->
-    <string name="storage_permission_title">Разрешение для миграции хранилища</string>
-    <string name="storage_permission_message">Предоставьте доступ к хранилищу, чтобы LeviLauncher мог скопировать данные из старой папки games/org.levimc. Это разрешение нужно только для миграции.</string>
     <string name="grant_permission">Выдать</string>
     <string name="cancel">Отмена</string>
 
@@ -81,7 +81,6 @@
     <string name="overlay_permission_message">Необходимо разрешение на отображение поверх других приложений</string>
     <string name="overlay_permission_denied_message">Пожалуйста, предоставьте разрешение на наложение, иначе окно журнала не будет отображаться.</string>
     <string name="overlay_permission_not_granted">Разрешение на отображение поверх других приложений не выдано</string>
-    <string name="storage_permission_not_granted">Разрешение на доступ к хранилищу не выдано</string>
 
     <string name="import_apk">Импортировать APK</string>
     <string name="install">Установить</string>
@@ -107,7 +106,12 @@
     <string name="settings_tab_personalize">Персонализация</string>
     <string name="settings_tab_updates">Обновления</string>
     <string name="settings_tab_about">О приложении</string>
-    <string name="settings_tab_migration">Миграция</string>
+    <string name="settings_tab_components">Управление пакетами</string>
+    <string name="settings_tab_others">Другие</string>
+    <string name="settings_tab_privacy">Конфиденциальность</string>
+    <string name="settings_personalize_theme">Тема и цвета</string>
+    <string name="settings_personalize_wallpaper">Обои</string>
+    <string name="settings_current_version">Текущая версия</string>
     <string name="settings_theme_desc">Выберите тему приложения</string>
 
 
@@ -169,51 +173,6 @@
     <string name="repair_preparing">Подготовка…</string>
     <string name="repair_processing">Извлечение библиотек…</string>
     <string name="repair_finalizing">Завершение восстановления…</string>
-    <!-- Storage Migration -->
-    <string name="storage_migration_title">Требуется миграция хранилища</string>
-    <string name="storage_migration_message">LeviLauncher должен перенести данные из games/org.levimc в %1$s перед продолжением.
-
-Это изменение хранилища необходимо для соответствия требованиям публикации в Google Play. Старая папка останется нетронутой, но после миграции больше не будет использоваться.
-
-Миграция может занять время. Можно оставить приложение в фоне; при интенсивном копировании файлов телефон может нагреваться. Благодарим за понимание.</string>
-    <string name="storage_migration_start">Перенести</string>
-    <string name="storage_migration_permission_denied">Для чтения старой папки во время миграции требуется разрешение на доступ к хранилищу.</string>
-    <string name="storage_migration_progress_title">Миграция хранилища</string>
-    <string name="storage_migration_progress_subtitle">Копирование данных лаунчера в Android/media</string>
-    <string name="storage_migration_scanning">Сканирование старой папки…</string>
-    <string name="storage_migration_progress_detail">%1$d/%2$d файлов · %3$s</string>
-    <string name="storage_migration_eta_pending">Оценка оставшегося времени…</string>
-    <string name="storage_migration_eta_detail">Осталось около %1$s · завершение примерно в %2$s</string>
-    <string name="storage_migration_duration_hours_minutes">%1$d ч %2$d мин</string>
-    <string name="storage_migration_duration_minutes_seconds">%1$d мин %2$d с</string>
-    <string name="storage_migration_duration_seconds">%1$d с</string>
-    <string name="storage_migration_background_hint">Миграция может продолжаться в фоне. Рекомендуется держать телефон заряженным; во время копирования файлов телефон может нагреваться. Благодарим за понимание.</string>
-    <string name="storage_migration_completed_title">Миграция завершена</string>
-    <string name="storage_migration_completed_message">Перенесено файлов: %1$d (%2$s). Уже актуальны: %3$d.
-
-Старая папка games/org.levimc не была удалена и больше не используется.</string>
-    <string name="storage_migration_partial_title">Миграция не завершена</string>
-    <string name="storage_migration_partial_message">Не удалось скопировать %1$d из %2$d файлов. Миграция должна завершиться, прежде чем LeviLauncher сможет продолжить.</string>
-    <string name="storage_migration_failed_title">Ошибка миграции</string>
-    <string name="storage_migration_failed_message">Миграция не может продолжиться: %1$s
-
-Миграция должна завершиться, прежде чем LeviLauncher сможет продолжить.</string>
-    <string name="migration_cleanup_title">Очистить исторический каталог</string>
-    <string name="migration_cleanup_desc">Удаляйте старый каталог games/org.levimc только после того, как убедитесь, что все экземпляры запускаются нормально, а миры, наборы ресурсов, наборы поведения и настройки не пропали. Удалённые исторические данные нельзя будет восстановить из этого каталога.</string>
-    <string name="migration_cleanup_button">Очистить исторический каталог</string>
-    <string name="migration_cleanup_confirm_title">Очистить исторический каталог?</string>
-    <string name="migration_cleanup_confirm_message">Это навсегда удалит старый каталог games/org.levimc.\n\nПеред продолжением убедитесь, что все экземпляры запускаются нормально, а миры, наборы ресурсов, наборы поведения и настройки не пропали.</string>
-    <string name="migration_cleanup_unavailable_not_completed">Миграция хранилища ещё не завершена. Завершите миграцию перед очисткой старого каталога.</string>
-    <string name="migration_cleanup_unavailable_missing">Старый каталог games/org.levimc не найден или уже очищен.</string>
-    <string name="migration_cleanup_ready">Старый каталог можно очистить. Перед продолжением убедитесь, что все перенесённые экземпляры работают корректно.</string>
-    <string name="migration_cleanup_success">Исторический каталог очищен: удалено файлов: %1$d (%2$s).</string>
-    <string name="migration_cleanup_failed">Не удалось очистить исторический каталог: %1$s</string>
-    <string name="shared_storage_layout_title">Каталог общего контента</string>
-    <string name="shared_storage_layout_desc">Использовать новый каталог _shared для общего внутреннего и внешнего контента. Отключите, чтобы использовать исходные внутренний и внешний каталоги данных игры. Файлы при этом не перемещаются.</string>
-    <string name="shared_storage_layout_mode_new">Новый каталог _shared</string>
-    <string name="shared_storage_layout_mode_legacy">Исходные внутренний/внешний каталоги</string>
-    <string name="shared_storage_layout_status">Текущий режим: %1$s\nВнутренний: %2$s\nВнешний: %3$s</string>
-    <string name="shared_storage_layout_changed">Выбор каталога хранилища обновлён. Перезапустите Minecraft и снова откройте управление контентом, чтобы изменение полностью применилось.</string>
     <!-- Theme -->
     <string name="theme_title">Тема</string>
     <string name="theme_follow_system">Как в системе</string>
@@ -237,9 +196,12 @@
     <string name="toast_delete_failed">Ошибка удаления: %1$s</string>
     <string name="error_delete_builtin_version">Нельзя удалить встроенную версию</string>
     <string name="invalid_mod_file">Ошибка</string>
-    <string name="invalid_mod_file_reason">Допускаются только файлы .so, ZIP-пакеты модов или пакеты модов .levipack. Выбранный файл не является допустимым пакетом нативного мода.</string>
+    <string name="invalid_mod_file_reason">Допускаются только файлы .so, ZIP-пакеты модов или пакеты модов .levipack/.mcmod. Выбранный файл не является допустимым пакетом нативного мода.</string>
     <string name="invalid_zip_mod_package_title">Недопустимый ZIP-пакет мода</string>
     <string name="invalid_zip_mod_package_message">ZIP-пакет мода должен содержать manifest.json и файл .so.</string>
+    <string name="invalid_mcmod_package_title">Недопустимый пакет .mcmod</string>
+    <string name="invalid_mcmod_package_message">Пакет .mcmod содержит ровно то же, что и папка mods/&lt;name&gt;/: manifest.json в корне, где \"name\" — имя папки, \"type\": \"preload-native\", а \"entry\" указывает на файл .so.</string>
+    <string name="mod_import_refused_by_packages">Невозможно импортировать в mods/%1$s: %2$s. Обновите или удалите его через менеджер пакетов.</string>
     <string name="error_versions">Ошибочные версии</string>
 
     <string name="dialog_title_delete_mod">Удалить мод</string>
@@ -253,6 +215,7 @@
     <string name="instance_tab_general">Общие</string>
     <string name="instance_tab_launch_options">Параметры запуска</string>
     <string name="instance_tab_management">Управление</string>
+    <string name="instance_tab_loader">Загрузчик</string>
     <string name="instance_new_name">Новое имя</string>
     <string name="instance_rename_hint">Переименовывается только папка. Версия и тип игры не изменяются.</string>
     <string name="instance_custom_icon">Пользовательский значок (требуется квадрат)</string>
@@ -342,14 +305,14 @@
     <string name="skin_packs_category">Скин-паки</string>
     <string name="screenshots_category">Скриншоты</string>
     <string name="servers_category">Серверы</string>
-    <string name="storage_internal">Внутренняя</string>
-    <string name="storage_external">Внешняя</string>
+    <string name="storage_internal">Внутреннее</string>
+    <string name="storage_external">Внешнее</string>
     <string name="storage_version_isolation">Изоляция версии</string>
     <string name="select_storage_label">Выберите хранилище:</string>
     <string name="search_hint">Поиск…</string>
     <string name="search_properties_hint">Поиск свойств…</string>
     <string name="no_matching_properties">Подходящие свойства не найдены</string>
-    <string name="transfer">Перенос</string>
+    <string name="transfer">Перенести</string>
     <string name="transfer_content">Перенос контента</string>
     <string name="transfer_to">Перенести в:</string>
     <string name="transfer_success">Перенос успешно завершен</string>
@@ -370,7 +333,7 @@
     <string name="delete_world">Удалить мир</string>
     <string name="backup_world">Создать резервную копию мира</string>
     <string name="export">Экспорт</string>
-    <string name="backup">Резервное копирование</string>
+    <string name="backup">Резервная копия</string>
     <string name="delete">Удалить</string>
     <string name="delete_pack">Удалить</string>
 
@@ -399,7 +362,7 @@
 
     <!-- World Editor -->
     <string name="edit_world">Редактировать мир</string>
-    <string name="edit">Редактировать</string>
+    <string name="edit">Изменить</string>
     <string name="save">Сохранить</string>
     <string name="reset">Сбросить</string>
     <string name="saved_to_gallery">Сохранено в галерею</string>
@@ -454,23 +417,9 @@
     <string name="invalid_license_detected_toast">Обнаружена нелицензионная версия Minecraft. Убедитесь, что Minecraft установлен из Google Play Маркета</string>
 
     <string name="full_mods_title">Моды</string>
-    <string name="total_mods">Всего модов: </string>
+    <string name="total_mods">Всего модов:</string>
     <string name="enabled_mods">Включено:</string>
     <string name="add_mod">Добавить мод</string>
-    <string name="scan_downloads">Сканировать</string>
-    <string name="scan_downloads_scanning">Сканирование…</string>
-    <string name="scan_downloads_none_found">В папке «Загрузки» не найдено модов .levipack или .so</string>
-    <string name="scan_downloads_failed">Не удалось просканировать папку «Загрузки»</string>
-    <string name="scan_downloads_permission_denied">Для сканирования папки «Загрузки» нужен доступ к хранилищу</string>
-    <string name="scan_downloads_results_title">Моды в папке «Загрузки»</string>
-    <string name="scan_downloads_results_subtitle">Выберите мод для добавления. Сканирование проверяет только основную папку «Загрузки».</string>
-    <string name="scan_downloads_add">Добавить</string>
-    <string name="scan_downloads_adding">Добавление…</string>
-    <string name="scan_downloads_added">Добавлено</string>
-    <string name="scan_downloads_added_message">%1$s добавлен</string>
-    <string name="scan_downloads_levipack">LeviPack</string>
-    <string name="scan_downloads_native_library">Нативная библиотека</string>
-    <string name="scan_downloads_file_details">%1$s • %2$s</string>
     <string name="external_mods">Внешние моды</string>
     <string name="external_mods_subtitle">Моды сообщества для Minecraft %1$s</string>
     <string name="external_mods_no_version">Выберите версию Minecraft перед установкой модов</string>
@@ -517,7 +466,7 @@
     <string name="mod_filename_format">Файл: %s</string>
     <string name="mod_enable_status">Состояние включения</string>
     <string name="mod_icon_content_description">Значок мода</string>
-    <string name="mod_author_byline">от %s</string>
+    <string name="mod_author_byline">Автор: %s</string>
     <string name="mod_version_chip">Версия %s</string>
     <string name="mod_metadata_title">Информация</string>
     <string name="mod_actions_title">Действия</string>
@@ -664,6 +613,8 @@
     <!-- Crash & Diagnostics -->
     <string name="crash_title">Приложение аварийно завершило работу</string>
     <string name="crash_upload">Загрузить отчет о сбое</string>
+    <string name="discord_rich_presence">Discord Rich Presence</string>
+    <string name="discord_rich_presence_desc">Показывать в Discord активность лаунчера, версию Minecraft и время в игре</string>
     <string name="crash_details_title">Сведения о сбое</string>
     <string name="crash_back_to_main">Вернуться на главную</string>
     <string name="crash_share_log">Поделиться логом</string>
@@ -679,13 +630,13 @@
     <string name="dialog_title_exit_app">Выйти из приложения</string>
     <string name="dialog_message_exit_app">Вы уверены, что хотите выйти?</string>
     <string name="dialog_positive_exit">Выйти</string>
-    <string name="show_logcat_overlay">Оверлей Logcat</string>
-    <string name="foreground_service">Служба переднего плана</string>
-    <string name="foreground_service_desc">Оставляет Minecraft запущенным при переключении между приложениями: не даёт Bedrock приостановить активный сеанс и поддерживает активность процесса, процессора и Wi-Fi.</string>
-    <string name="foreground_service_warning">Примечание: телефон может нагреваться быстрее, а расход батареи может увеличиться.</string>
-    <string name="foreground_service_channel">Защита Minecraft в фоновом режиме</string>
-    <string name="foreground_service_notification_title">Minecraft поддерживается активным</string>
-    <string name="foreground_service_notification_text">Фоновый режим Minecraft активен. Процессор и доступ к сети остаются доступными для текущего сеанса.</string>
+    <string name="show_logcat_overlay">Панель Logcat</string>
+
+
+
+
+
+
     <string name="logcat_live">Logcat: <b>в реальном времени</b></string>
     <string name="logcat_paused">Logcat: приостановлен</string>
     <!-- Logcat Overlay i18n -->
@@ -711,15 +662,16 @@
     <string name="remove">Удалить</string>
     
     <!-- Inbuilt Mods -->
-    <string name="inbuilt_mod_quick_drop">Быстрый сброс</string>
+    <string name="inbuilt_mod_quick_drop">Быстрый выброс</string>
     <string name="inbuilt_mod_quick_drop_desc">Быстрое выбрасывание предметов</string>
     <string name="inbuilt_mod_camera">Быстрая смена камеры</string>
     <string name="inbuilt_mod_camera_desc">Переключение вида камеры</string>
-    <string name="inbuilt_mod_hud">Скрыть интерфейс</string>
+    <string name="inbuilt_mod_hud">Скрыть HUD</string>
     <string name="inbuilt_mod_hud_desc">Скрыть панель быстрого доступа и UI</string>
-    <string name="inbuilt_mod_autosprint">Авто-спринт</string>
+    <string name="mod_config_hide_launcher_hud">Также скрывать HUD лаунчера и кнопки оверлея</string>
+    <string name="inbuilt_mod_autosprint">Автобег</string>
     <string name="inbuilt_mod_autosprint_desc">Включение/выключение спринта</string>
-    <string name="inbuilt_mod_chick_pet">Питомец-цыплёнок</string>
+    <string name="inbuilt_mod_chick_pet">Цыплёнок-питомец</string>
     <string name="inbuilt_mod_chick_pet_desc">Милый пиксельный цыплёнок, который гуляет, спит и убегает при касании!</string>
     <string name="inbuilt_mod_zoom">Зум</string>
     <string name="inbuilt_mod_zoom_desc">Удерживайте для приближения, как в OptiFine</string>
@@ -791,6 +743,10 @@
     <string name="mod_menu_appearance">Внешний вид</string>
     <string name="mod_menu_pause_menu_only">Только меню паузы</string>
     <string name="mod_menu_pause_menu_only_desc">Показывать меню модов только на экране паузы</string>
+    <string name="mod_menu_keybind">Клавиша меню модов</string>
+    <string name="mod_menu_keybind_desc">Нажмите, чтобы изменить сочетание клавиш</string>
+    <string name="mod_menu_keybind_reset">Сбросить на M</string>
+    <string name="mod_menu_keybind_unbound">Не назначено</string>
     <string name="mod_menu_default_percent" formatted="false">100%</string>
     <string name="mod_menu_percent_value">%1$d%%</string>
     <string name="mod_menu_settings_coming">Настройки скоро появятся</string>
@@ -918,6 +874,7 @@
 
     <!-- Navigation Bar -->
     <string name="nav_launch">Запуск</string>
+    <string name="nav_download">Загрузка</string>
     <string name="nav_import">Импорт</string>
     <string name="nav_instances">Экземпляры</string>
     <string name="nav_about">О приложении</string>
@@ -947,8 +904,8 @@
     <string name="about_license_note">Подробности лицензии смотрите в файле LICENSE в репозитории.</string>
     <string name="about_contribute_title">Участие в разработке</string>
     <string name="about_contribute_desc">Вклад через Issues или Pull Requests приветствуется и помогает улучшать LeviLauncher.</string>
-    <string name="about_issues">Issue</string>
-    <string name="about_star_fork">Star / Fork</string>
+    <string name="about_issues">Сообщить о проблеме</string>
+    <string name="about_star_fork">Звезда / Форк</string>
 
     <string-array name="launcher_tips">
         <item>В настройках можно изменить тему, цвет, фон и другие параметры внешнего вида под ваш стиль.</item>
@@ -962,6 +919,12 @@
         <item>Управляйте несколькими аккаунтами Xbox внутри лаунчера и легко переключайтесь между ними.</item>
         <item>CurseForge позволяет просматривать и загружать контент сообщества напрямую.</item>
         <item>Загружайте внешние нативные SO-модули, чтобы расширять или улучшать возможности и производительность Minecraft.</item>
+        <item>Анимированные GIF тоже можно использовать как обои лаунчера.</item>
+        <item>Значок экземпляра можно изменить в его настройках.</item>
+        <item>Отмечайте модули звёздочкой в меню модов, чтобы находить их в Избранном.</item>
+        <item>Перемещайте меню модов за заголовок, меняйте размер за правый нижний угол.</item>
+        <item>Включите Только совместимые во Внешних модах, чтобы отобрать моды для вашей версии Minecraft.</item>
+        <item>Создайте резервную копию мира перед редактированием его NBT-данных.</item>
     </string-array>
     <!-- Personalization -->
     <string name="theme_color_title">Цвет темы</string>
@@ -1038,7 +1001,7 @@
     <string name="more_buttons_add_button">Добавить кнопку</string>
     <string name="more_buttons_limit_reached">Достигнут максимум пользовательских кнопок: %1$d.</string>
     <string name="more_buttons_empty">Пользовательских кнопок пока нет. Нажмите «Добавить кнопку», чтобы создать одну.</string>
-    <string name="more_buttons_mode_toggle">Переключатель</string>
+    <string name="more_buttons_mode_toggle">Переключение</string>
     <string name="more_buttons_mode_momentary">Моментальная</string>
     <string name="more_buttons_summary_format">%1$s  •  %2$s  •  значок %3$d%%</string>
     <string name="more_buttons_tap_again_delete">Нажмите ещё раз для удаления</string>
@@ -1151,4 +1114,17 @@
     <string name="batch_transferring">Перенос: %1$d из %2$d…</string>
     <string name="batch_result">Завершено: %1$d, ошибок: %2$d</string>
     <string name="choose_export_folder">Выбрать папку экспорта</string>
+    <string name="mod_config_activation_keybind">Клавиша активации</string>
+    <string name="mod_config_edit_controls">Изменить управление</string>
+    <string name="mod_config_display_size_dp">Размер отображения (dp)</string>
+    <string name="mod_config_clear_keybind">Сбросить клавишу</string>
+    <string name="bg_media_title">Фон</string>
+    <string name="bg_media_desc">Выберите фото или GIF</string>
+    <string name="bg_media_select">Выбрать фон</string>
+    <string name="bg_media_none">Фон не выбран</string>
+    <string name="bg_media_importing">Импорт фона…</string>
+    <string name="bg_media_import_failed">Не удалось загрузить этот фон. Выберите поддерживаемое фото или GIF.</string>
+    <string name="bg_media_blur_unavailable">Android 12+</string>
+    <string name="screenshot_saved">Снимок экрана сохранён</string>
+    <string name="backup_select_downloads">Выберите папку «Загрузки» (Downloads), чтобы сохранять резервные копии в Downloads/LeviLauncher/Backups.</string>
 </resources>

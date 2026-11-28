@@ -32,6 +32,8 @@
     <string name="about_title">☕ About</string>
     <string name="copyright">©2024–2026 LeviMC. All rights reserved.</string>
     <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLaunchroid</string>
+    <string name="font_license">This app uses the Misans font.</string>
+    <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLauncher-Android</string>
     <string name="quick_actions_title">Quick Actions</string>
     <string name="content_mgmt_section_title">Content Management</string>
     <string name="misc_section_title">Miscellaneous</string>
@@ -66,8 +68,6 @@
     <string name="local_custom">Local Custom</string>
 
     <!-- Permissions -->
-    <string name="storage_permission_title">Storage Migration Permission</string>
-    <string name="storage_permission_message">Please grant storage permission so LeviLauncher can copy data from the old games/org.levimc directory. This permission is only needed for the migration step.</string>
     <string name="grant_permission">Grant</string>
     <string name="cancel">Cancel</string>
 
@@ -81,7 +81,6 @@
     <string name="overlay_permission_message">Please grant the overlay permission</string>
     <string name="overlay_permission_denied_message">Please grant overlay permission, otherwise the log window cannot be displayed.</string>
     <string name="overlay_permission_not_granted">Overlay permission not granted</string>
-    <string name="storage_permission_not_granted">Storage permission not granted</string>
 
     <string name="import_apk">Import APK</string>
     <string name="install">Install</string>
@@ -107,7 +106,12 @@
     <string name="settings_tab_personalize">Personalization</string>
     <string name="settings_tab_updates">Updates</string>
     <string name="settings_tab_about">About</string>
-    <string name="settings_tab_migration">Migration</string>
+    <string name="settings_tab_components">Package Management</string>
+    <string name="settings_tab_others">Others</string>
+    <string name="settings_tab_privacy">Privacy</string>
+    <string name="settings_personalize_theme">Theme and colors</string>
+    <string name="settings_personalize_wallpaper">Wallpaper</string>
+    <string name="settings_current_version">Current version</string>
     <string name="settings_theme_desc">Choose the application theme</string>
 
 
@@ -169,51 +173,6 @@
     <string name="repair_preparing">Preparing…</string>
     <string name="repair_processing">Extracting libraries…</string>
     <string name="repair_finalizing">Finalizing repair…</string>
-    <!-- Storage Migration -->
-    <string name="storage_migration_title">Storage Migration Required</string>
-    <string name="storage_migration_message">LeviLauncher must migrate data from games/org.levimc to %1$s before continuing.
-
-This storage change is required for Google Play listing compliance. The old directory will be kept untouched, but it will no longer be used after migration.
-
-Migration may take a while. You can leave the app in the background while it runs; the phone may get warm during heavy file copying. Thank you for your understanding.</string>
-    <string name="storage_migration_start">Migrate</string>
-    <string name="storage_migration_permission_denied">Storage permission is required to read the old directory for migration.</string>
-    <string name="storage_migration_progress_title">Migrating Storage</string>
-    <string name="storage_migration_progress_subtitle">Copying launcher data to Android/media</string>
-    <string name="storage_migration_scanning">Scanning old directory…</string>
-    <string name="storage_migration_progress_detail">%1$d/%2$d files · %3$s</string>
-    <string name="storage_migration_eta_pending">Estimating time remaining…</string>
-    <string name="storage_migration_eta_detail">About %1$s remaining · completes around %2$s</string>
-    <string name="storage_migration_duration_hours_minutes">%1$d h %2$d min</string>
-    <string name="storage_migration_duration_minutes_seconds">%1$d min %2$d sec</string>
-    <string name="storage_migration_duration_seconds">%1$d sec</string>
-    <string name="storage_migration_background_hint">Migration can keep running in the background. Keeping the phone charged is recommended; the phone may heat up during file copying. Thank you for your understanding.</string>
-    <string name="storage_migration_completed_title">Migration Completed</string>
-    <string name="storage_migration_completed_message">Migrated %1$d files (%2$s). %3$d files were already up to date.
-
-The old games/org.levimc directory was not deleted and is no longer used.</string>
-    <string name="storage_migration_partial_title">Migration Incomplete</string>
-    <string name="storage_migration_partial_message">%1$d of %2$d files could not be copied. Migration must complete before LeviLauncher can continue.</string>
-    <string name="storage_migration_failed_title">Migration Failed</string>
-    <string name="storage_migration_failed_message">Migration could not continue: %1$s
-
-Migration must complete before LeviLauncher can continue.</string>
-    <string name="migration_cleanup_title">Clean Historical Directory</string>
-    <string name="migration_cleanup_desc">Only remove the old games/org.levimc directory after you have confirmed every instance launches normally and worlds, resource packs, behavior packs, and settings are not missing. Deleted historical data cannot be restored from this directory.</string>
-    <string name="migration_cleanup_button">Clean Historical Directory</string>
-    <string name="migration_cleanup_confirm_title">Clean Historical Directory?</string>
-    <string name="migration_cleanup_confirm_message">This will permanently delete the old games/org.levimc directory.\n\nBefore continuing, make sure all instances launch normally and worlds, resource packs, behavior packs, and settings are not missing.</string>
-    <string name="migration_cleanup_unavailable_not_completed">Storage migration has not completed yet. Finish migration before cleaning the old directory.</string>
-    <string name="migration_cleanup_unavailable_missing">The old games/org.levimc directory was not found or has already been cleaned.</string>
-    <string name="migration_cleanup_ready">The old directory can be cleaned. Confirm all migrated instances are healthy before continuing.</string>
-    <string name="migration_cleanup_success">Cleaned historical directory: %1$d files removed (%2$s).</string>
-    <string name="migration_cleanup_failed">Failed to clean historical directory: %1$s</string>
-    <string name="shared_storage_layout_title">Shared Content Directory</string>
-    <string name="shared_storage_layout_desc">Use the new _shared directory for Internal and External shared content. Turn this off to use the original internal and external game data directories. This does not move files.</string>
-    <string name="shared_storage_layout_mode_new">New _shared directory</string>
-    <string name="shared_storage_layout_mode_legacy">Original internal/external directories</string>
-    <string name="shared_storage_layout_status">Current mode: %1$s\nInternal: %2$s\nExternal: %3$s</string>
-    <string name="shared_storage_layout_changed">Storage directory selection updated. Restart Minecraft and reopen content management for the change to fully apply.</string>
     <!-- Theme -->
     <string name="theme_title">Theme Mode</string>
     <string name="theme_follow_system">Follow System</string>
@@ -237,13 +196,16 @@ Migration must complete before LeviLauncher can continue.</string>
     <string name="toast_delete_failed">Delete failed: %1$s</string>
     <string name="error_delete_builtin_version">Cannot delete built-in version</string>
     <string name="invalid_mod_file">Failed</string>
-    <string name="invalid_mod_file_reason">Only .so files, .zip mod packages, or .levipack mod packages are allowed. The selected file is not a valid native mod import package.</string>
+    <string name="invalid_mod_file_reason">Only .so files, .zip mod packages, or .levipack/.mcmod mod packages are allowed. The selected file is not a valid native mod import package.</string>
     <string name="invalid_zip_mod_package_title">Invalid ZIP Mod Package</string>
     <string name="invalid_zip_mod_package_message">The ZIP mod package must contain manifest.json and a .so file.</string>
+    <string name="invalid_mcmod_package_title">Invalid .mcmod Package</string>
+    <string name="invalid_mcmod_package_message">A .mcmod holds exactly the contents of mods/&lt;name&gt;/: manifest.json at its root, with \"name\" as the folder name, \"type\": \"preload-native\" and an \"entry\" .so file.</string>
+    <string name="mod_import_refused_by_packages">Cannot import into mods/%1$s: %2$s. Update or remove it with the package manager instead.</string>
     <string name="error_versions">Error Versions</string>
 
-    <string name="dialog_title_delete_mod">Delete Mod</string>
-    <string name="dialog_message_delete_mod">Are you sure you want to delete this mod?</string>
+    <string name="dialog_title_delete_mod">Uninstall Mod</string>
+    <string name="dialog_message_delete_mod">Are you sure you want to uninstall this mod?</string>
 
     <string name="version_isolation">Version Isolation</string>
     <string name="launch_vertically">Launch Vertically</string>
@@ -253,6 +215,7 @@ Migration must complete before LeviLauncher can continue.</string>
     <string name="instance_tab_general">General</string>
     <string name="instance_tab_launch_options">Launch Options</string>
     <string name="instance_tab_management">Management</string>
+    <string name="instance_tab_loader">Loader</string>
     <string name="instance_new_name">New Name</string>
     <string name="instance_rename_hint">Only rename the folder. Game version and type are unaffected.</string>
     <string name="instance_custom_icon">Custom Icon (square required)</string>
@@ -455,20 +418,6 @@ Migration must complete before LeviLauncher can continue.</string>
     <string name="total_mods">Total Mods:</string>
     <string name="enabled_mods">Enabled:</string>
     <string name="add_mod">Add Mod</string>
-    <string name="scan_downloads">Scan</string>
-    <string name="scan_downloads_scanning">Scanning…</string>
-    <string name="scan_downloads_none_found">No .levipack or .so mods found in Downloads</string>
-    <string name="scan_downloads_failed">Could not scan Downloads</string>
-    <string name="scan_downloads_permission_denied">Storage access is needed to scan Downloads</string>
-    <string name="scan_downloads_results_title">Mods in Downloads</string>
-    <string name="scan_downloads_results_subtitle">Choose a mod to add. Scan checks only the main Downloads folder.</string>
-    <string name="scan_downloads_add">Add</string>
-    <string name="scan_downloads_adding">Adding…</string>
-    <string name="scan_downloads_added">Added</string>
-    <string name="scan_downloads_added_message">%1$s added</string>
-    <string name="scan_downloads_levipack">LeviPack</string>
-    <string name="scan_downloads_native_library">Native library</string>
-    <string name="scan_downloads_file_details">%1$s • %2$s</string>
     <string name="external_mods">External Mods</string>
     <string name="external_mods_subtitle">Community mods for Minecraft %1$s</string>
     <string name="external_mods_no_version">Select a Minecraft version before installing mods</string>
@@ -508,7 +457,7 @@ Migration must complete before LeviLauncher can continue.</string>
 
     <!-- Mod Detail -->
     <string name="mod_detail_title">Mod Details</string>
-    <string name="delete_mod">Delete Mod</string>
+    <string name="delete_mod">Uninstall Mod</string>
     <string name="error_loading_mod">Error loading mod details</string>
     <string name="mod_enabled">Mod enabled</string>
     <string name="mod_disabled">Mod disabled</string>
@@ -656,6 +605,8 @@ Migration must complete before LeviLauncher can continue.</string>
     <!-- Crash & Diagnostics -->
     <string name="crash_title">Application crashed</string>
     <string name="crash_upload">Crash report upload</string>
+    <string name="discord_rich_presence">Discord Rich Presence</string>
+    <string name="discord_rich_presence_desc">Show launcher activity, Minecraft version, and elapsed time on Discord</string>
     <string name="crash_details_title">Crash details</string>
     <string name="crash_back_to_main">Back to Home</string>
     <string name="crash_share_log">Share Log</string>
@@ -672,12 +623,12 @@ Migration must complete before LeviLauncher can continue.</string>
     <string name="dialog_message_exit_app">Are you sure you want to exit?</string>
     <string name="dialog_positive_exit">Exit</string>
     <string name="show_logcat_overlay">Logcat overlay</string>
-    <string name="foreground_service">Foreground service</string>
-    <string name="foreground_service_desc">Keep Minecraft running when you switch apps by preventing Bedrock from suspending the active session and keeping the process, CPU, and Wi-Fi active.</string>
-    <string name="foreground_service_warning">Note: May make your phone heat up faster and increase battery usage.</string>
-    <string name="foreground_service_channel">Minecraft background protection</string>
-    <string name="foreground_service_notification_title">Minecraft is being kept active</string>
-    <string name="foreground_service_notification_text">Minecraft background mode is active. CPU and network access are being kept available for the current session.</string>
+
+
+
+
+
+
     <string name="logcat_live">Logcat: <b>live</b></string>
     <string name="logcat_paused">Logcat: paused</string>
     <!-- Logcat Overlay i18n -->
@@ -709,6 +660,7 @@ Migration must complete before LeviLauncher can continue.</string>
     <string name="inbuilt_mod_camera_desc">Toggle camera view</string>
     <string name="inbuilt_mod_hud">Hide HUD</string>
     <string name="inbuilt_mod_hud_desc">Hide hotbar and UI</string>
+    <string name="mod_config_hide_launcher_hud">Also hide launcher HUD and overlay buttons</string>
     <string name="inbuilt_mod_autosprint">Auto Sprint</string>
     <string name="inbuilt_mod_autosprint_desc">Toggle sprint on/off</string>
     <string name="inbuilt_mod_chick_pet">Chick Pet</string>
@@ -914,6 +866,7 @@ Migration must complete before LeviLauncher can continue.</string>
 
     <!-- Navigation Bar -->
     <string name="nav_launch">Launch</string>
+    <string name="nav_download">Download</string>
     <string name="nav_import">Import</string>
     <string name="nav_instances">Instances</string>
     <string name="nav_about">About</string>
@@ -958,6 +911,12 @@ Migration must complete before LeviLauncher can continue.</string>
         <item>Manage multiple Xbox accounts inside the launcher and switch between them seamlessly.</item>
         <item>CurseForge lets you browse and download community content directly.</item>
         <item>Import mods to extend or enhance Minecraft features and performance.</item>
+        <item>Animated GIFs work as launcher wallpapers too.</item>
+        <item>Change an instance’s icon from its settings.</item>
+        <item>Star modules in the mod menu to find them in Favorites.</item>
+        <item>Drag the mod-menu title to move it, or its bottom-right corner to resize it.</item>
+        <item>Use Compatible only in External Mods to filter for your Minecraft version.</item>
+        <item>Back up your world before editing its NBT data.</item>
     </string-array>
     <!-- Personalization -->
     <string name="theme_color_title">Theme Color</string>
@@ -1190,4 +1149,6 @@ Migration must complete before LeviLauncher can continue.</string>
     <string name="bg_media_importing">Importing background…</string>
     <string name="bg_media_import_failed">Could not load this background. Choose a supported photo or GIF.</string>
     <string name="bg_media_blur_unavailable">Android 12+</string>
+    <string name="screenshot_saved">Screenshot saved</string>
+    <string name="backup_select_downloads">Select the Downloads folder to save backups in Downloads/LeviLauncher/Backups.</string>
 </resources>

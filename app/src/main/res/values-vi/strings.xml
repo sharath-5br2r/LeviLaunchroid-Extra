@@ -18,8 +18,8 @@
     <string name="current_instance">Phiên bản hiện tại</string>
 
     <!-- Mods -->
-    <string name="mods_title">Mods (%d)</string>
-    <string name="mods_section_title">Mods</string>
+    <string name="mods_title">Mod (%d)</string>
+    <string name="mods_section_title">Mod</string>
     <string name="external_mods_label">Mods bên ngoài</string>
     <string name="inbuilt_mods_label">Mods có sẵn</string>
     <string name="manage_mods">Quản lý Mods</string>
@@ -32,6 +32,9 @@
     <string name="about_title">☕ Về</string>
     <string name="copyright">©2024–2026 LeviMC. Mọi quyền được bảo lưu.</string>
     <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLaunchroid</string>
+    <string name="copyright">©2024–2026 LeviMC. Bảo lưu mọi quyền.</string>
+    <string name="font_license">Ứng dụng đang sử dụng phông chữ Misans.</string>
+    <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLauncher-Android</string>
     <string name="quick_actions_title">Thao tác nhanh</string>
     <string name="content_mgmt_section_title">Quản lý nội dung</string>
     <string name="misc_section_title">Khác</string>
@@ -66,8 +69,6 @@
     <string name="local_custom">Chỉnh sửa cục bộ</string>
 
     <!-- Permissions -->
-    <string name="storage_permission_title">Quyền truy cập bộ nhớ</string>
-    <string name="storage_permission_message">Vui lòng cấp quyền truy cập bộ nhớ để LeviLauncher có thể sao chép dữ liệu từ thư mục games/org.levimc cũ. Quyền này chỉ cần thiết cho bước di chuyển dữ liệu.</string>
     <string name="grant_permission">Cấp quyền</string>
     <string name="cancel">Hủy</string>
 
@@ -81,7 +82,6 @@
     <string name="overlay_permission_message">Vui lòng cấp quyền hiển thị lớp phủ.</string>
     <string name="overlay_permission_denied_message">Vui lòng cấp quyền hiển thị lớp phủ, nếu không cửa sổ nhật ký sẽ không thể hiển thị.</string>
     <string name="overlay_permission_not_granted">Quyền hiển thị lớp phủ đã bị từ chối</string>
-    <string name="storage_permission_not_granted">Quyền truy cập bộ nhớ đã bị từ chối</string>
 
     <string name="import_apk">Nhập file APK</string>
     <string name="install">Cài đặt</string>
@@ -107,7 +107,12 @@
     <string name="settings_tab_personalize">Cá nhân hóa</string>
     <string name="settings_tab_updates">Cập nhật</string>
     <string name="settings_tab_about">Về</string>
-    <string name="settings_tab_migration">Di chuyển</string>
+    <string name="settings_tab_components">Quản lý gói</string>
+    <string name="settings_tab_others">Khác</string>
+    <string name="settings_tab_privacy">Quyền riêng tư</string>
+    <string name="settings_personalize_theme">Chủ đề và màu sắc</string>
+    <string name="settings_personalize_wallpaper">Hình nền</string>
+    <string name="settings_current_version">Phiên bản hiện tại</string>
     <string name="settings_theme_desc">Chọn chủ đề cho ứng dụng</string>
 
 
@@ -169,51 +174,6 @@
     <string name="repair_preparing">Đang chuẩn bị…</string>
     <string name="repair_processing">Đang trích xuất thư viện…</string>
     <string name="repair_finalizing">Hoàn tất sửa chữa…</string>
-    <!-- Storage Migration -->
-    <string name="storage_migration_title">Cần có quyền chỉnh sửa kho lưu trữ</string>
-    <string name="storage_migration_message">LeviLauncher phải di chuyển dữ liệu từ games/org.levimc sang %1$s trước khi tiếp tục.
-
-Việc thay đổi thư mục lưu trữ này là cần thiết để tuân thủ các quy định về hiển thị danh sách trên Google Play. Thư mục cũ sẽ được giữ nguyên, nhưng sẽ không còn được sử dụng sau khi chuyển đổi.
-
-Quá trình chuyển đổi có thể mất một lúc. Bạn có thể để ứng dụng chạy ngầm trong khi nó thực hiện; điện thoại có thể nóng lên trong quá trình sao chép tập tin lớn. Cảm ơn sự thông cảm của bạn.</string>
-    <string name="storage_migration_start">Di chuyển</string>
-    <string name="storage_migration_permission_denied">Cần có quyền truy cập bộ nhớ để đọc thư mục cũ phục vụ cho quá trình di chuyển.</string>
-    <string name="storage_migration_progress_title">Di chuyển dữ liệu</string>
-    <string name="storage_migration_progress_subtitle">Đang sao chép dữ liệu Launcher vào thư mục Android/media</string>
-    <string name="storage_migration_scanning">Đang quét thư mục cũ…</string>
-    <string name="storage_migration_progress_detail">%1$d/%2$d tệp · %3$s</string>
-    <string name="storage_migration_eta_pending">Ước tính thời gian còn lại…</string>
-    <string name="storage_migration_eta_detail">Về %1$s còn lại · hoàn thành khoảng %2$s</string>
-    <string name="storage_migration_duration_hours_minutes">%1$d giờ %2$d phút</string>
-    <string name="storage_migration_duration_minutes_seconds">%1$d phút %2$d giây</string>
-    <string name="storage_migration_duration_seconds">%1$d giây</string>
-    <string name="storage_migration_background_hint">Quá trình chuyển dữ liệu có thể tiếp tục chạy ngầm. Nên sạc đầy pin điện thoại; điện thoại có thể nóng lên trong quá trình sao chép tập tin. Cảm ơn sự thông cảm của bạn.</string>
-    <string name="storage_migration_completed_title">Quá trình chuyển đổi đã hoàn tất.</string>
-    <string name="storage_migration_completed_message">Đã di chuyển %1$d files (%2$s). %3$d files đã được cập nhật.
-
-Thư mục games/org.levimc cũ không bị xóa và không còn được sử dụng nữa.</string>
-    <string name="storage_migration_partial_title">Di chuyển chưa hoàn tất</string>
-    <string name="storage_migration_partial_message">Không thể sao chép tập tin %1$d trong %2$d. Quá trình di chuyển phải hoàn tất trước khi LeviLauncher có thể tiếp tục.</string>
-    <string name="storage_migration_failed_title">Quá trình di chuyển thất bại</string>
-    <string name="storage_migration_failed_message">Quá trình di chuyển không thể tiếp tục: %1$s
-
-Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có thể tiếp tục.</string>
-    <string name="migration_cleanup_title">Dọn thư mục lịch sử</string>
-    <string name="migration_cleanup_desc">Chỉ xóa thư mục games/org.levimc cũ sau khi bạn đã xác nhận mọi phiên bản đều khởi chạy bình thường và không thiếu thế giới, gói tài nguyên, gói hành vi hoặc cài đặt. Dữ liệu lịch sử đã xóa không thể khôi phục từ thư mục này.</string>
-    <string name="migration_cleanup_button">Dọn thư mục lịch sử</string>
-    <string name="migration_cleanup_confirm_title">Dọn thư mục lịch sử?</string>
-    <string name="migration_cleanup_confirm_message">Thao tác này sẽ xóa vĩnh viễn thư mục games/org.levimc cũ.\n\nTrước khi tiếp tục, hãy đảm bảo tất cả phiên bản đều khởi chạy bình thường và không thiếu thế giới, gói tài nguyên, gói hành vi hoặc cài đặt.</string>
-    <string name="migration_cleanup_unavailable_not_completed">Quá trình di chuyển bộ nhớ chưa hoàn tất. Hãy hoàn tất di chuyển trước khi dọn thư mục cũ.</string>
-    <string name="migration_cleanup_unavailable_missing">Không tìm thấy thư mục games/org.levimc cũ hoặc thư mục đã được dọn.</string>
-    <string name="migration_cleanup_ready">Có thể dọn thư mục cũ. Hãy xác nhận tất cả phiên bản đã di chuyển đều hoạt động bình thường trước khi tiếp tục.</string>
-    <string name="migration_cleanup_success">Đã dọn thư mục lịch sử: xóa %1$d tệp (%2$s).</string>
-    <string name="migration_cleanup_failed">Không thể dọn thư mục lịch sử: %1$s</string>
-    <string name="shared_storage_layout_title">Thư mục nội dung dùng chung</string>
-    <string name="shared_storage_layout_desc">Dùng thư mục _shared mới cho nội dung dùng chung Nội bộ và Bên ngoài. Tắt tùy chọn này để dùng các thư mục dữ liệu trò chơi nội bộ và bên ngoài ban đầu. Thao tác này không di chuyển tệp.</string>
-    <string name="shared_storage_layout_mode_new">Thư mục _shared mới</string>
-    <string name="shared_storage_layout_mode_legacy">Thư mục nội bộ/bên ngoài ban đầu</string>
-    <string name="shared_storage_layout_status">Chế độ hiện tại: %1$s\nNội bộ: %2$s\nBên ngoài: %3$s</string>
-    <string name="shared_storage_layout_changed">Lựa chọn thư mục lưu trữ đã được cập nhật. Hãy khởi động lại Minecraft và mở lại quản lý nội dung để thay đổi được áp dụng đầy đủ.</string>
     <!-- Theme -->
     <string name="theme_title">Chế độ chủ đề</string>
     <string name="theme_follow_system">Theo hệ thống</string>
@@ -237,9 +197,12 @@ Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có th�
     <string name="toast_delete_failed">Xóa không thành công: %1$s</string>
     <string name="error_delete_builtin_version">Không thể xóa phiên bản tích hợp sẵn</string>
     <string name="invalid_mod_file">Không thành công</string>
-    <string name="invalid_mod_file_reason">Chỉ cho phép tệp .so, gói mod .zip hoặc gói mod .levipack | Tệp đã chọn không phải là gói nhập mod hợp lệ.</string>
+    <string name="invalid_mod_file_reason">Chỉ cho phép tệp .so, gói mod .zip hoặc gói mod .levipack/.mcmod | Tệp đã chọn không phải là gói nhập mod hợp lệ.</string>
     <string name="invalid_zip_mod_package_title">Gói mod ZIP không hợp lệ</string>
     <string name="invalid_zip_mod_package_message">Gói mod ZIP phải chứa file manifest.json và file .so.</string>
+    <string name="invalid_mcmod_package_title">Gói .mcmod không hợp lệ</string>
+    <string name="invalid_mcmod_package_message">Một tệp .mcmod chứa đúng nội dung của mods/&lt;name&gt;/: manifest.json ở thư mục gốc, với \"name\" là tên thư mục, \"type\": \"preload-native\" và một tệp .so cho \"entry\".</string>
+    <string name="mod_import_refused_by_packages">Không thể nhập vào mods/%1$s: %2$s. Hãy cập nhật hoặc gỡ bỏ nó bằng trình quản lý gói.</string>
     <string name="error_versions">Phiên bản lỗi</string>
 
     <string name="dialog_title_delete_mod">Xóa Mod</string>
@@ -253,6 +216,7 @@ Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có th�
     <string name="instance_tab_general">Chung</string>
     <string name="instance_tab_launch_options">Tùy chọn khởi chạy</string>
     <string name="instance_tab_management">Quản lý</string>
+    <string name="instance_tab_loader">Trình tải</string>
     <string name="instance_new_name">Tên mới</string>
     <string name="instance_rename_hint">Chỉ đổi tên thư mục. Phiên bản và loại trò chơi không bị ảnh hưởng.</string>
     <string name="instance_custom_icon">Icon tùy chỉnh (khuyến khích hình vuông)</string>
@@ -342,14 +306,14 @@ Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có th�
     <string name="skin_packs_category">Gói ngoại hình</string>
     <string name="screenshots_category">Ảnh chụp màn hình</string>
     <string name="servers_category">Máy chủ</string>
-    <string name="storage_internal">Bộ nhớ trong</string>
-    <string name="storage_external">Bộ nhớ ngoài</string>
+    <string name="storage_internal">Nội bộ</string>
+    <string name="storage_external">Bên ngoài</string>
     <string name="storage_version_isolation">Chia phiên bản</string>
     <string name="select_storage_label">Chọn kho lưu trữ:</string>
     <string name="search_hint">Tìm kiếm…</string>
     <string name="search_properties_hint">Tìm kiếm thuộc tính…</string>
     <string name="no_matching_properties">Không tìm thấy kết quả phù hợp.</string>
-    <string name="transfer">Chuyển đổi</string>
+    <string name="transfer">Chuyển</string>
     <string name="transfer_content">Chuyển đổi nội dung</string>
     <string name="transfer_to">Chuyển tới:</string>
     <string name="transfer_success">Chuyển đổi đã hoàn tất</string>
@@ -417,7 +381,7 @@ Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có th�
     <string name="custom_flat_world">Tùy chỉnh thế giới phẳng</string>
     <string name="world_name">Tên thế giới</string>
     <string name="enter_world_name">Nhập tên thế giới</string>
-    <string name="biome">Biome</string>
+    <string name="biome">Quần xã</string>
     <string name="game_mode">Chế độ chơi</string>
     <string name="layers">Lớp (từ dưới lên trên)</string>
     <string name="layers_hint">Kéo để sắp xếp lại, vuốt sang trái để xóa.</string>
@@ -451,24 +415,10 @@ Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có th�
     <string name="genuine_badge_label">Giấy phép chưa được xác minh</string>
     <string name="invalid_license_detected_toast">Đã phát hiện Minecraft không phải bản chính hãng. Hãy đảm bảo Minecraft của bạn được tải từ Google Play Store.</string>
 
-    <string name="full_mods_title">Mods </string>
-    <string name="total_mods">Tổng các Mods:</string>
+    <string name="full_mods_title">Mod </string>
+    <string name="total_mods">Tổng số mod:</string>
     <string name="enabled_mods">Đã bật:</string>
     <string name="add_mod">Thêm Mod</string>
-    <string name="scan_downloads">Quét</string>
-    <string name="scan_downloads_scanning">Đang quét…</string>
-    <string name="scan_downloads_none_found">Không tìm thấy mod .levipack hoặc .so trong Tải xuống</string>
-    <string name="scan_downloads_failed">Không thể quét thư mục Tải xuống</string>
-    <string name="scan_downloads_permission_denied">Cần quyền truy cập bộ nhớ để quét thư mục Tải xuống</string>
-    <string name="scan_downloads_results_title">Mod trong Tải xuống</string>
-    <string name="scan_downloads_results_subtitle">Chọn mod để thêm. Quét chỉ kiểm tra thư mục Tải xuống chính.</string>
-    <string name="scan_downloads_add">Thêm</string>
-    <string name="scan_downloads_adding">Đang thêm…</string>
-    <string name="scan_downloads_added">Đã thêm</string>
-    <string name="scan_downloads_added_message">Đã thêm %1$s</string>
-    <string name="scan_downloads_levipack">LeviPack</string>
-    <string name="scan_downloads_native_library">Thư viện native</string>
-    <string name="scan_downloads_file_details">%1$s • %2$s</string>
     <string name="external_mods">Mod bên ngoài</string>
     <string name="external_mods_subtitle">Mod cộng đồng cho Minecraft %1$s</string>
     <string name="external_mods_no_version">Chọn phiên bản Minecraft trước khi cài mod</string>
@@ -512,7 +462,7 @@ Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có th�
     <string name="error_loading_mod">Lỗi khi tải chi tiết Mod</string>
     <string name="mod_enabled">Mod đã bật</string>
     <string name="mod_disabled">Mod chưa bật</string>
-    <string name="mod_filename_format">File: %s</string>
+    <string name="mod_filename_format">Tệp: %s</string>
     <string name="mod_enable_status">Trạng thái kích hoạt</string>
     <string name="mod_icon_content_description">Biểu tượng Mod</string>
     <string name="mod_author_byline">bởi %s</string>
@@ -523,7 +473,7 @@ Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có th�
     <string name="mod_version_label">Phiên bản</string>
     <string name="mod_minecraft_versions_label">Các phiên bản Minecraft</string>
     <string name="mod_entry_label">Tệp chính</string>
-    <string name="mod_id_label">Mod ID</string>
+    <string name="mod_id_label">ID mod</string>
     <string name="mod_config_files_label">Cấu hình Files</string>
     <string name="mod_unknown_author">Không rõ Tác giả</string>
     <string name="mod_unknown_version">Không rõ phiên bản</string>
@@ -543,7 +493,7 @@ Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có th�
     <string name="mod_config_collapse">Thu gọn</string>
     <string name="mod_config_raw_json">Chỉnh sửa JSON thô</string>
     <string name="mod_config_raw_json_short">JSON</string>
-    <string name="mod_config_item_label">Item %1$s</string>
+    <string name="mod_config_item_label">Mục %1$s</string>
     <string name="mod_config_object_desc">Nhóm các thiết lập liên quan</string>
     <string name="mod_config_array_desc">Danh sách các giá trị</string>
     <string name="mod_config_range_prefix">Phạm vi</string>
@@ -562,8 +512,7 @@ Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có th�
         <item quantity="other">%d các lựa chọn</item>
     </plurals>
     <plurals name="mod_config_items_count">
-        <item quantity="one">%d item</item>
-        <item quantity="other">%d items</item>
+        <item quantity="other">%1$d mục</item>
     </plurals>
 
     <!-- Game Version Select Dialog -->
@@ -656,6 +605,8 @@ Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có th�
     <!-- Crash & Diagnostics -->
     <string name="crash_title">Ứng dụng bị lỗi</string>
     <string name="crash_upload">Tải lên báo cáo sự cố</string>
+    <string name="discord_rich_presence">Discord Rich Presence</string>
+    <string name="discord_rich_presence_desc">Hiển thị hoạt động của launcher, phiên bản Minecraft và thời gian đã chơi trên Discord</string>
     <string name="crash_details_title">Chi tiết lỗi</string>
     <string name="crash_back_to_main">Trở về Trang chủ</string>
     <string name="crash_share_log">Chia sẻ nhật ký</string>
@@ -672,12 +623,12 @@ Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có th�
     <string name="dialog_message_exit_app">Bạn có chắc chắn muốn thoát ra không?</string>
     <string name="dialog_positive_exit">Thoát</string>
     <string name="show_logcat_overlay">Lớp phủ Logcat</string>
-    <string name="foreground_service">Dịch vụ tiền cảnh</string>
-    <string name="foreground_service_desc">Giữ Minecraft tiếp tục chạy khi bạn chuyển ứng dụng bằng cách ngăn Bedrock tạm dừng phiên đang hoạt động và giữ tiến trình, CPU cùng Wi-Fi luôn hoạt động.</string>
-    <string name="foreground_service_warning">Lưu ý: Có thể khiến điện thoại nóng nhanh hơn và tăng mức sử dụng pin.</string>
-    <string name="foreground_service_channel">Bảo vệ Minecraft khi chạy nền</string>
-    <string name="foreground_service_notification_title">Minecraft đang được giữ hoạt động</string>
-    <string name="foreground_service_notification_text">Chế độ nền của Minecraft đang hoạt động. CPU và quyền truy cập mạng được duy trì cho phiên hiện tại.</string>
+
+
+
+
+
+
     <string name="logcat_live">Logcat: <b>trực tiếp</b></string>
     <string name="logcat_paused">Logcat: đã tạm dừng</string>
     <!-- Logcat Overlay i18n -->
@@ -703,17 +654,18 @@ Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có th�
     <string name="remove">Xóa</string>
     
     <!-- Inbuilt Mods -->
-    <string name="inbuilt_mod_quick_drop">Thả Nhanh</string>
+    <string name="inbuilt_mod_quick_drop">Thả nhanh</string>
     <string name="inbuilt_mod_quick_drop_desc">Thả vật phẩm nhanh</string>
     <string name="inbuilt_mod_camera">Đổi góc nhìn nhanh</string>
     <string name="inbuilt_mod_camera_desc">Chuyển đổi chế độ xem camera</string>
     <string name="inbuilt_mod_hud">Ẩn HUD</string>
     <string name="inbuilt_mod_hud_desc">Ẩn hotbar và UI</string>
+    <string name="mod_config_hide_launcher_hud">Ẩn cả HUD và các nút lớp phủ của launcher</string>
     <string name="inbuilt_mod_autosprint">Tự động chạy nhanh</string>
     <string name="inbuilt_mod_autosprint_desc">Bật/tắt chế độ chạy nhanh</string>
-    <string name="inbuilt_mod_chick_pet">Gà Con</string>
+    <string name="inbuilt_mod_chick_pet">Gà con thú cưng</string>
     <string name="inbuilt_mod_chick_pet_desc">Một chú gà con dễ thương được tạo hình bằng pixel, biết đi lại, ngủ và chạy khi được chạm vào! UwU</string>
-    <string name="inbuilt_mod_zoom">Zoom</string>
+    <string name="inbuilt_mod_zoom">Thu phóng</string>
     <string name="inbuilt_mod_zoom_desc">Nhấn giữ để phóng to, tương tự OptiFine zoom</string>
     <string name="zoom_level_label">Mức độ Zoom:</string>
     <string name="zoom_keybind_label">Phím tắt Zoom:</string>
@@ -752,7 +704,7 @@ Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có th�
     <string name="extract_structures">Trích xuất cấu trúc</string>
     <string name="no_structures_found">Không tìm thấy cấu trúc nào trên thế giới này.</string>
     <string name="no_structures_found_title">Không tìm thấy cấu trúc nào</string>
-    <string name="no_structures_found_message">Không tìm thấy cấu trúc nào trên thế giới này.\n\Để trích xuất một cấu trúc:\n1. Mở thế giới này trong Minecraft bằng launcher này.\n2. Đặt một khối cấu trúc (Structure Block) và chỉnh thành chế độ Lưu.\n3. Đặt tên cho cấu trúc của bạn và nhấn Lưu.\n4. Rời khỏi thế giới và trở lại đây.\n5. Nhấn \"Extract Structures\" lại lần nữa</string>
+    <string name="no_structures_found_message">Không tìm thấy cấu trúc nào trong thế giới này.\n\nĐể trích xuất cấu trúc:\n1. Mở thế giới này trong Minecraft bằng trình khởi chạy này.\n2. Đặt một khối cấu trúc và chọn chế độ Lưu.\n3. Đặt tên cho cấu trúc rồi nhấn Lưu.\n4. Thoát khỏi thế giới và quay lại đây.\n5. Nhấn Trích xuất cấu trúc lần nữa.</string>
     <string name="structures_exported">Đã xuất %1$d cấu trúc tới %2$s</string>
     <string name="structures_exported_zip">Đã xuất %d cấu trúc tới ZIP</string>
     <string name="structure_found">Tìm thấy cấu trúc</string>
@@ -783,6 +735,10 @@ Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có th�
     <string name="mod_menu_appearance">Giao diện</string>
     <string name="mod_menu_pause_menu_only">Chỉ trong menu tạm dừng</string>
     <string name="mod_menu_pause_menu_only_desc">Chỉ hiển thị menu mod ở màn hình tạm dừng</string>
+    <string name="mod_menu_keybind">Phím tắt menu Mod</string>
+    <string name="mod_menu_keybind_desc">Nhấn để thay đổi phím tắt bàn phím</string>
+    <string name="mod_menu_keybind_reset">Đặt lại thành M</string>
+    <string name="mod_menu_keybind_unbound">Chưa gán</string>
     <string name="mod_menu_default_percent" formatted="false">100%</string>
     <string name="mod_menu_percent_value">%1$d%%</string>
     <string name="mod_menu_settings_coming">Các cài đặt sẽ sớm được cập nhật.</string>
@@ -910,6 +866,7 @@ Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có th�
 
     <!-- Navigation Bar -->
     <string name="nav_launch">Khởi chạy</string>
+    <string name="nav_download">Tải xuống</string>
     <string name="nav_import">Nhập</string>
     <string name="nav_instances">Các phiên bản</string>
     <string name="nav_about">Về</string>
@@ -939,8 +896,8 @@ Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có th�
     <string name="about_license_note">Xem file LICENSE trong kho lưu trữ để biết chi tiết về giấy phép.</string>
     <string name="about_contribute_title">Đóng góp</string>
     <string name="about_contribute_desc">Chúng tôi hoan nghênh các đóng góp thông qua Issues hoặc Pull Requests để cải thiện LeviLauncher.</string>
-    <string name="about_issues">Issue</string>
-    <string name="about_star_fork">Star / Fork</string>
+    <string name="about_issues">Báo cáo sự cố</string>
+    <string name="about_star_fork">Gắn sao / Fork</string>
 
     <string-array name="launcher_tips">
         <item>Phần Cài đặt cho phép bạn điều chỉnh chủ đề, màu sắc, hình nền và các tùy chọn hiển thị khác sao cho phù hợp với thiết lập của mình.</item>
@@ -954,6 +911,12 @@ Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có th�
         <item>Quản lý nhiều tài khoản Xbox ngay trong trình khởi chạy và chuyển đổi giữa chúng một cách liền mạch.</item>
         <item>CurseForge cho phép bạn duyệt và tải xuống nội dung do cộng đồng trực tiếp thực hiện.</item>
         <item>Nhập các bản mod để mở rộng hoặc nâng cao các tính năng và hiệu năng của Minecraft.</item>
+        <item>Bạn cũng có thể dùng GIF động làm hình nền trình khởi chạy.</item>
+        <item>Đổi biểu tượng của bản cài trong phần cài đặt của bản đó.</item>
+        <item>Đánh dấu sao cho mô-đun trong menu mod để tìm nhanh trong Yêu thích.</item>
+        <item>Kéo tiêu đề menu mod để di chuyển hoặc kéo góc dưới bên phải để đổi kích thước.</item>
+        <item>Dùng Chỉ tương thích trong Mod bên ngoài để lọc theo phiên bản Minecraft của bạn.</item>
+        <item>Sao lưu thế giới trước khi chỉnh sửa dữ liệu NBT của nó.</item>
     </string-array>
     <!-- Personalization -->
     <string name="theme_color_title">Màu chủ đề</string>
@@ -1143,4 +1106,17 @@ Quá trình chuyển đổi phải hoàn tất trước khi LeviLauncher có th�
     <string name="batch_transferring">Đang chuyển %1$d trên %2$d…</string>
     <string name="batch_result">%1$d hoàn tất, %2$d thất bại</string>
     <string name="choose_export_folder">Chọn thư mục xuất</string>
+    <string name="mod_config_activation_keybind">Phím tắt kích hoạt</string>
+    <string name="mod_config_edit_controls">Chỉnh sửa điều khiển</string>
+    <string name="mod_config_display_size_dp">Kích thước hiển thị (dp)</string>
+    <string name="mod_config_clear_keybind">Xóa phím tắt</string>
+    <string name="bg_media_title">Hình nền</string>
+    <string name="bg_media_desc">Chọn ảnh hoặc GIF</string>
+    <string name="bg_media_select">Chọn hình nền</string>
+    <string name="bg_media_none">Chưa chọn hình nền</string>
+    <string name="bg_media_importing">Đang nhập hình nền…</string>
+    <string name="bg_media_import_failed">Không thể tải hình nền này. Hãy chọn ảnh hoặc GIF được hỗ trợ.</string>
+    <string name="bg_media_blur_unavailable">Android 12+</string>
+    <string name="screenshot_saved">Đã lưu ảnh chụp màn hình</string>
+    <string name="backup_select_downloads">Chọn thư mục Download để lưu bản sao lưu vào Download/LeviLauncher/Backups.</string>
 </resources>

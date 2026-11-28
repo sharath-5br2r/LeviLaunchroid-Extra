@@ -32,6 +32,9 @@
     <string name="about_title">☕ アプリについて</string>
     <string name="copyright">©2024–2026 LeviMC. All rights reserved.</string>
     <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLaunchroid</string>
+    <string name="copyright">©2024–2026 LeviMC. すべての権利を留保します。</string>
+    <string name="font_license">このアプリは Misans フォントを使用しています。</string>
+    <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLauncher-Android</string>
     <string name="quick_actions_title">クイックアクション</string>
     <string name="content_mgmt_section_title">コンテンツ管理</string>
     <string name="misc_section_title">その他</string>
@@ -66,8 +69,6 @@
     <string name="local_custom">ローカルカスタム</string>
 
     <!-- Permissions -->
-    <string name="storage_permission_title">ストレージ移行の権限</string>
-    <string name="storage_permission_message">古い games/org.levimc ディレクトリからデータをコピーするため、LeviLauncher にストレージ権限を付与してください。この権限は移行手順でのみ必要です。</string>
     <string name="grant_permission">許可する</string>
     <string name="cancel">キャンセル</string>
 
@@ -81,7 +82,6 @@
     <string name="overlay_permission_message">オーバーレイ権限を付与してください</string>
     <string name="overlay_permission_denied_message">ログウィンドウを表示するためにオーバーレイ権限を付与してください。</string>
     <string name="overlay_permission_not_granted">オーバーレイ権限が付与されていません</string>
-    <string name="storage_permission_not_granted">ストレージ権限が付与されていません</string>
 
     <string name="import_apk">APK をインポート</string>
     <string name="install">インストール</string>
@@ -107,7 +107,12 @@
     <string name="settings_tab_personalize">カスタマイズ</string>
     <string name="settings_tab_updates">アップデート</string>
     <string name="settings_tab_about">アプリについて</string>
-    <string name="settings_tab_migration">移行</string>
+    <string name="settings_tab_components">パッケージ管理</string>
+    <string name="settings_tab_others">その他</string>
+    <string name="settings_tab_privacy">プライバシー</string>
+    <string name="settings_personalize_theme">テーマと配色</string>
+    <string name="settings_personalize_wallpaper">壁紙</string>
+    <string name="settings_current_version">現在のバージョン</string>
     <string name="settings_theme_desc">アプリのテーマを選択</string>
 
 
@@ -169,51 +174,6 @@
     <string name="repair_preparing">準備中…</string>
     <string name="repair_processing">ライブラリを展開中…</string>
     <string name="repair_finalizing">修復を完了しています…</string>
-    <!-- Storage Migration -->
-    <string name="storage_migration_title">ストレージ移行が必要です</string>
-    <string name="storage_migration_message">LeviLauncher を続行する前に、games/org.levimc のデータを %1$s に移行する必要があります。
-
-このストレージ変更は Google Play への公開要件を満たすために必要です。古いディレクトリはそのまま保持されますが、移行後は使用されません。
-
-移行には時間がかかる場合があります。実行中はアプリをバックグラウンドにしておけます。大量のファイルコピー中は端末が熱くなることがあります。ご理解ください。</string>
-    <string name="storage_migration_start">移行</string>
-    <string name="storage_migration_permission_denied">移行のために古いディレクトリを読み取るには、ストレージ権限が必要です。</string>
-    <string name="storage_migration_progress_title">ストレージを移行中</string>
-    <string name="storage_migration_progress_subtitle">ランチャーデータを Android/media にコピーしています</string>
-    <string name="storage_migration_scanning">古いディレクトリをスキャン中…</string>
-    <string name="storage_migration_progress_detail">%1$d/%2$d ファイル · %3$s</string>
-    <string name="storage_migration_eta_pending">残り時間を推定中…</string>
-    <string name="storage_migration_eta_detail">残り約 %1$s · %2$s 頃に完了</string>
-    <string name="storage_migration_duration_hours_minutes">%1$d時間%2$d分</string>
-    <string name="storage_migration_duration_minutes_seconds">%1$d分%2$d秒</string>
-    <string name="storage_migration_duration_seconds">%1$d秒</string>
-    <string name="storage_migration_background_hint">移行はバックグラウンドで続行できます。充電したままにすることをおすすめします。ファイルコピー中は端末が熱くなることがあります。ご理解ください。</string>
-    <string name="storage_migration_completed_title">移行完了</string>
-    <string name="storage_migration_completed_message">%1$d 個のファイル (%2$s) を移行しました。%3$d 個のファイルは既に最新でした。
-
-古い games/org.levimc ディレクトリは削除されておらず、今後は使用されません。</string>
-    <string name="storage_migration_partial_title">移行が完了していません</string>
-    <string name="storage_migration_partial_message">%1$d/%2$d 個のファイルをコピーできませんでした。LeviLauncher を続行するには移行を完了する必要があります。</string>
-    <string name="storage_migration_failed_title">移行失敗</string>
-    <string name="storage_migration_failed_message">移行を続行できませんでした: %1$s
-
-LeviLauncher を続行するには移行を完了する必要があります。</string>
-    <string name="migration_cleanup_title">履歴ディレクトリを削除</string>
-    <string name="migration_cleanup_desc">すべてのインスタンスが正常に起動し、ワールド、リソースパック、ビヘイビアーパック、設定が失われていないことを確認してから、古い games/org.levimc ディレクトリを削除してください。削除した履歴データはこのディレクトリから復元できません。</string>
-    <string name="migration_cleanup_button">履歴ディレクトリを削除</string>
-    <string name="migration_cleanup_confirm_title">履歴ディレクトリを削除しますか？</string>
-    <string name="migration_cleanup_confirm_message">古い games/org.levimc ディレクトリを完全に削除します。\n\n続行する前に、すべてのインスタンスが正常に起動し、ワールド、リソースパック、ビヘイビアーパック、設定が失われていないことを確認してください。</string>
-    <string name="migration_cleanup_unavailable_not_completed">ストレージ移行がまだ完了していません。古いディレクトリを削除する前に移行を完了してください。</string>
-    <string name="migration_cleanup_unavailable_missing">古い games/org.levimc ディレクトリが見つからないか、すでに削除されています。</string>
-    <string name="migration_cleanup_ready">古いディレクトリを削除できます。続行する前に、移行済みのすべてのインスタンスが正常であることを確認してください。</string>
-    <string name="migration_cleanup_success">履歴ディレクトリを削除しました: %1$d 個のファイルを削除 (%2$s)。</string>
-    <string name="migration_cleanup_failed">履歴ディレクトリの削除に失敗しました: %1$s</string>
-    <string name="shared_storage_layout_title">共有コンテンツディレクトリ</string>
-    <string name="shared_storage_layout_desc">Internal と External の共有コンテンツに新しい _shared ディレクトリを使用します。オフにすると、元の internal/external ゲームデータディレクトリを使用します。ファイルは移動されません。</string>
-    <string name="shared_storage_layout_mode_new">新しい _shared ディレクトリ</string>
-    <string name="shared_storage_layout_mode_legacy">元の internal/external ディレクトリ</string>
-    <string name="shared_storage_layout_status">現在のモード: %1$s\nInternal: %2$s\nExternal: %3$s</string>
-    <string name="shared_storage_layout_changed">ストレージディレクトリの選択を更新しました。変更を完全に反映するには Minecraft を再起動し、コンテンツ管理を開き直してください。</string>
     <!-- Theme -->
     <string name="theme_title">テーマモード</string>
     <string name="theme_follow_system">システムに従う</string>
@@ -222,7 +182,7 @@ LeviLauncher を続行するには移行を完了する必要があります。<
 
     <string name="error_no_browser">利用可能なブラウザがありません</string>
     <!-- License & Security -->
-    <string name="eula_title">LeviLauncher 使用許諾契約</string>
+    <string name="eula_title">LeviLauncher使用許諾契約</string>
     <string name="eula_message"><b>LeviLauncher へようこそ</b>\n\nこのソフトウェアを使用することにより、以下に同意したとみなされます：\n\n• これは<b>非公式</b>の Minecraft ランチャーです\n• <b>ライセンスされた</b> Minecraft のコピーを所有している必要があります\n• いかなる形式の海賊版やチートも禁止されています\n• モッドやリソースパックの使用は自己責任です\n• Mojang / Microsoft とは提携していません\n\n継続使用は同意を構成します</string>
     <string name="eula_agree">同意する</string>
     <string name="eula_exit">拒否する</string>
@@ -237,9 +197,12 @@ LeviLauncher を続行するには移行を完了する必要があります。<
     <string name="toast_delete_failed">削除に失敗しました: %1$s</string>
     <string name="error_delete_builtin_version">組み込みバージョンは削除できません</string>
     <string name="invalid_mod_file">失敗</string>
-    <string name="invalid_mod_file_reason">.so ファイル、.zip モッドパッケージ、または .levipack モッドパッケージのみ許可されています。</string>
+    <string name="invalid_mod_file_reason">.so ファイル、.zip モッドパッケージ、または .levipack/.mcmod モッドパッケージのみ許可されています。</string>
     <string name="invalid_zip_mod_package_title">無効な ZIP モッドパッケージ</string>
     <string name="invalid_zip_mod_package_message">ZIP モッドパッケージには manifest.json と .so ファイルが含まれている必要があります。</string>
+    <string name="invalid_mcmod_package_title">無効な .mcmod パッケージ</string>
+    <string name="invalid_mcmod_package_message">.mcmod の中身は mods/&lt;name&gt;/ の内容そのものです: ルートに manifest.json があり、\"name\" がフォルダー名、\"type\" が \"preload-native\"、\"entry\" がパッケージ内の .so ファイルを指している必要があります。</string>
+    <string name="mod_import_refused_by_packages">mods/%1$s にインポートできません: %2$s。代わりにパッケージマネージャーで更新または削除してください。</string>
     <string name="error_versions">エラーバージョン</string>
 
     <string name="dialog_title_delete_mod">モッドの削除</string>
@@ -253,6 +216,7 @@ LeviLauncher を続行するには移行を完了する必要があります。<
     <string name="instance_tab_general">一般</string>
     <string name="instance_tab_launch_options">起動オプション</string>
     <string name="instance_tab_management">管理</string>
+    <string name="instance_tab_loader">ローダー</string>
     <string name="instance_new_name">新しい名前</string>
     <string name="instance_rename_hint">フォルダ名のみを変更します。バージョンとタイプには影響しません。</string>
     <string name="instance_custom_icon">カスタムアイコン (正方形が必要)</string>
@@ -452,23 +416,9 @@ LeviLauncher を続行するには移行を完了する必要があります。<
     <string name="invalid_license_detected_toast">非正規品が検出されました。Play ストアからの Minecraft であることを確認してください。</string>
 
     <string name="full_mods_title">モッド </string>
-    <string name="total_mods">合計モッド数:</string>
+    <string name="total_mods">Mod総数:</string>
     <string name="enabled_mods">有効化:</string>
     <string name="add_mod">モッドを追加</string>
-    <string name="scan_downloads">スキャン</string>
-    <string name="scan_downloads_scanning">スキャン中…</string>
-    <string name="scan_downloads_none_found">ダウンロードに .levipack または .so の Mod が見つかりませんでした</string>
-    <string name="scan_downloads_failed">ダウンロードをスキャンできませんでした</string>
-    <string name="scan_downloads_permission_denied">ダウンロードをスキャンするにはストレージへのアクセスが必要です</string>
-    <string name="scan_downloads_results_title">ダウンロード内の Mod</string>
-    <string name="scan_downloads_results_subtitle">追加する Mod を選択してください。スキャン対象はメインのダウンロードフォルダーのみです。</string>
-    <string name="scan_downloads_add">追加</string>
-    <string name="scan_downloads_adding">追加中…</string>
-    <string name="scan_downloads_added">追加済み</string>
-    <string name="scan_downloads_added_message">%1$s を追加しました</string>
-    <string name="scan_downloads_levipack">LeviPack</string>
-    <string name="scan_downloads_native_library">ネイティブライブラリ</string>
-    <string name="scan_downloads_file_details">%1$s • %2$s</string>
     <string name="external_mods">外部 Mod</string>
     <string name="external_mods_subtitle">Minecraft %1$s 向けコミュニティ Mod</string>
     <string name="external_mods_no_version">Mod をインストールする前に Minecraft のバージョンを選択してください</string>
@@ -515,7 +465,7 @@ LeviLauncher を続行するには移行を完了する必要があります。<
     <string name="mod_filename_format">ファイル: %s</string>
     <string name="mod_enable_status">有効状態</string>
     <string name="mod_icon_content_description">Mod アイコン</string>
-    <string name="mod_author_byline">by %s</string>
+    <string name="mod_author_byline">作者: %s</string>
     <string name="mod_version_chip">バージョン %s</string>
     <string name="mod_metadata_title">情報</string>
     <string name="mod_actions_title">操作</string>
@@ -656,6 +606,8 @@ LeviLauncher を続行するには移行を完了する必要があります。<
     <!-- Crash & Diagnostics -->
     <string name="crash_title">アプリがクラッシュしました</string>
     <string name="crash_upload">クラッシュレポートをアップロード</string>
+    <string name="discord_rich_presence">Discord Rich Presence</string>
+    <string name="discord_rich_presence_desc">ランチャーのアクティビティ、Minecraft のバージョン、経過時間を Discord に表示します</string>
     <string name="crash_details_title">クラッシュの詳細</string>
     <string name="crash_back_to_main">ホームに戻る</string>
     <string name="crash_share_log">ログを共有</string>
@@ -671,13 +623,13 @@ LeviLauncher を続行するには移行を完了する必要があります。<
     <string name="dialog_title_exit_app">アプリを終了</string>
     <string name="dialog_message_exit_app">本当に終了してもよろしいですか？</string>
     <string name="dialog_positive_exit">終了</string>
-    <string name="show_logcat_overlay">Logcat オーバーレイ</string>
-    <string name="foreground_service">フォアグラウンドサービス</string>
-    <string name="foreground_service_desc">アプリを切り替えても、Bedrock が実行中のセッションを一時停止しないようにし、プロセス、CPU、Wi-Fi を動作状態に保つことで Minecraft を実行し続けます。</string>
-    <string name="foreground_service_warning">注意: 端末が通常より早く熱くなり、バッテリー消費が増える場合があります。</string>
-    <string name="foreground_service_channel">Minecraft バックグラウンド保護</string>
-    <string name="foreground_service_notification_title">Minecraft を動作状態に保っています</string>
-    <string name="foreground_service_notification_text">Minecraft のバックグラウンドモードが有効です。現在のセッションで CPU とネットワークアクセスを利用できる状態に保っています。</string>
+    <string name="show_logcat_overlay">Logcatオーバーレイ</string>
+
+
+
+
+
+
     <string name="logcat_live">Logcat: <b>ライブ</b></string>
     <string name="logcat_paused">Logcat: 一時停止中</string>
     <!-- Logcat Overlay i18n -->
@@ -707,8 +659,9 @@ LeviLauncher を続行するには移行を完了する必要があります。<
     <string name="inbuilt_mod_quick_drop_desc">アイテムをすばやく落とす</string>
     <string name="inbuilt_mod_camera">クイック視点</string>
     <string name="inbuilt_mod_camera_desc">カメラの視点を切り替える</string>
-    <string name="inbuilt_mod_hud">HUD を隠す</string>
+    <string name="inbuilt_mod_hud">HUDを非表示</string>
     <string name="inbuilt_mod_hud_desc">ホットバーと UI を非表示にする</string>
+    <string name="mod_config_hide_launcher_hud">ランチャーの HUD とオーバーレイボタンも非表示にする</string>
     <string name="inbuilt_mod_autosprint">オートスプリント</string>
     <string name="inbuilt_mod_autosprint_desc">スプリントのオン/オフを切り替える</string>
     <string name="inbuilt_mod_chick_pet">ひよこペット</string>
@@ -783,6 +736,10 @@ LeviLauncher を続行するには移行を完了する必要があります。<
     <string name="mod_menu_appearance">外観</string>
     <string name="mod_menu_pause_menu_only">ポーズメニューのみ</string>
     <string name="mod_menu_pause_menu_only_desc">ポーズ画面でのみModメニューを表示</string>
+    <string name="mod_menu_keybind">モッドメニューのキー割り当て</string>
+    <string name="mod_menu_keybind_desc">押してキーボードショートカットを変更</string>
+    <string name="mod_menu_keybind_reset">M にリセット</string>
+    <string name="mod_menu_keybind_unbound">未割り当て</string>
     <string name="mod_menu_default_percent" formatted="false">100%</string>
     <string name="mod_menu_percent_value">%1$d%%</string>
     <string name="mod_menu_settings_coming">設定は近日追加予定</string>
@@ -869,7 +826,7 @@ LeviLauncher を続行するには移行を完了する必要があります。<
 
     <!-- Quick Launch Dialogs -->
     <string name="server_ip_hint">サーバー IP アドレス</string>
-    <string name="server_port_hint">ポート (デフォルト: 19132)</string>
+    <string name="server_port_hint">ポート（既定: 19132）</string>
     <string name="server_name_hint">サーバー名</string>
     <string name="realm_invite_code_hint">Realm 招待コード</string>
     <string name="world_name_hint">ワールド名</string>
@@ -910,6 +867,7 @@ LeviLauncher を続行するには移行を完了する必要があります。<
 
     <!-- Navigation Bar -->
     <string name="nav_launch">起動</string>
+    <string name="nav_download">ダウンロード</string>
     <string name="nav_import">インポート</string>
     <string name="nav_instances">インスタンス</string>
     <string name="nav_about">アプリについて</string>
@@ -939,7 +897,7 @@ LeviLauncher を続行するには移行を完了する必要があります。<
     <string name="about_license_note">ライセンスの詳細はリポジトリの LICENSE をご覧ください。</string>
     <string name="about_contribute_title">貢献</string>
     <string name="about_contribute_desc">Issues や Pull Requests を通じた貢献を歓迎します。</string>
-    <string name="about_issues">Issue</string>
+    <string name="about_issues">問題を報告</string>
     <string name="about_star_fork">スター / フォーク</string>
 
     <string-array name="launcher_tips">
@@ -954,6 +912,12 @@ LeviLauncher を続行するには移行を完了する必要があります。<
         <item>ランチャー内で複数の Xbox アカウントを管理し、シームレスに切り替えます。</item>
         <item>CurseForge からコミュニティコンテンツを直接ダウンロードできます。</item>
         <item>外部の SO モジュールをロードして、Minecraft の機能とパフォーマンスを向上させます。</item>
+        <item>アニメーションGIFもランチャーの壁紙として使用できます。</item>
+        <item>インスタンスのアイコンは、そのインスタンスの設定で変更できます。</item>
+        <item>Modメニューでモジュールに星を付けると、お気に入りから簡単に探せます。</item>
+        <item>Modメニューはタイトルをドラッグして移動、右下の角でサイズ変更できます。</item>
+        <item>外部Modの「対応Modのみ」で、使用中のMinecraftバージョンに絞り込めます。</item>
+        <item>NBTデータを編集する前に、ワールドをバックアップしましょう。</item>
     </string-array>
     <!-- Personalization -->
     <string name="theme_color_title">テーマの色</string>
@@ -1030,7 +994,7 @@ LeviLauncher を続行するには移行を完了する必要があります。<
     <string name="more_buttons_add_button">ボタンを追加</string>
     <string name="more_buttons_limit_reached">カスタムボタンの上限 %1$d 個に達しました。</string>
     <string name="more_buttons_empty">カスタムボタンはまだありません。「ボタンを追加」をタップして作成してください。</string>
-    <string name="more_buttons_mode_toggle">トグル</string>
+    <string name="more_buttons_mode_toggle">切り替え</string>
     <string name="more_buttons_mode_momentary">モーメンタリ</string>
     <string name="more_buttons_summary_format">%1$s  •  %2$s  •  アイコン %3$d%%</string>
     <string name="more_buttons_tap_again_delete">もう一度タップして削除</string>
@@ -1045,7 +1009,7 @@ LeviLauncher を続行するには移行を完了する必要があります。<
     <string name="more_buttons_tutorial_body">1. アイコンライブラリからシンプルな SVG アイコンをダウンロードします。SVG Repo と The SVG が便利です。\n\n2. ボタンを追加し、キーボードキーを1つだけ選択します。\n\n3. 通常 SVG を読み込みます。初期設定では純黒 (#000000) に変更されます。\n\n4. 押下時 SVG は任意です。指定しない場合は通常 SVG が再利用されます。初期設定では押下アイコンは #E6E6E6 に変更され、Minecraft のボタンのように少し下へ移動します。\n\n5. 「元の色を保持」を使うと、通常状態と押下状態それぞれで SVG の色を保持できます。\n\n6. 「アイコンサイズ」と「アイコン X/Y オフセット」で Minecraft 風ボタン内の図柄を調整します。「ボタンサイズ」は画面上のコントロール全体の大きさを変更します。\n\n7. キー割り当てをモーメンタリまたはトグルから選びます。モーメンタリはボタンを押している間だけキーを押し、トグルはタップするたびにキーの押下と解放を切り替えます。\n\n追加ボタンは意図的に1ボタンにつき1キーのみをサポートし、マクロ、キーシーケンス、自動リピート、オートクリックは提供しません。</string>
     <string name="more_buttons_open_svg_repo">SVG Repo を開く</string>
     <string name="more_buttons_open_the_svg">The SVG を開く</string>
-    <string name="more_buttons_edit_title">%1$s を編集</string>
+    <string name="more_buttons_edit_title">%1$sを編集</string>
     <string name="more_buttons_preview_normal_state">通常状態をプレビュー</string>
     <string name="more_buttons_preview_pressed_state">押下状態をプレビュー</string>
     <string name="more_buttons_name">名前</string>
@@ -1143,4 +1107,17 @@ LeviLauncher を続行するには移行を完了する必要があります。<
     <string name="batch_transferring">%2$d 件中 %1$d 件を転送中…</string>
     <string name="batch_result">%1$d 件完了、%2$d 件失敗</string>
     <string name="choose_export_folder">エクスポート先フォルダーを選択</string>
+    <string name="mod_config_activation_keybind">有効化のキー割り当て</string>
+    <string name="mod_config_edit_controls">操作ボタンを編集</string>
+    <string name="mod_config_display_size_dp">表示サイズ (dp)</string>
+    <string name="mod_config_clear_keybind">キー割り当てを解除</string>
+    <string name="bg_media_title">背景</string>
+    <string name="bg_media_desc">写真または GIF を選択</string>
+    <string name="bg_media_select">背景を選択</string>
+    <string name="bg_media_none">背景が選択されていません</string>
+    <string name="bg_media_importing">背景をインポート中…</string>
+    <string name="bg_media_import_failed">この背景を読み込めませんでした。対応している写真または GIF を選択してください。</string>
+    <string name="bg_media_blur_unavailable">Android 12 以降</string>
+    <string name="screenshot_saved">スクリーンショットを保存しました</string>
+    <string name="backup_select_downloads">Downloads フォルダーを選択すると、バックアップが Downloads/LeviLauncher/Backups に保存されます。</string>
 </resources>
