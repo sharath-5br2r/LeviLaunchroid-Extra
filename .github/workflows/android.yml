@@ -347,15 +347,15 @@ jobs:
             exit 1
           fi
 
-          APK_NAME="levilaunchroid-extra-v${VERSION}-arm64-v8a.apk"
+          APK_NAME="levilaunchroid-extra-v${VERSION}-all.apk"
           cp "$SIGNED_APK" "$APK_NAME"
           echo "Created $APK_NAME"
 
       - name: Upload Signed APK Artifact
         uses: actions/upload-artifact@v4.6.2
         with:
-          name: levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-arm64-v8a
-          path: levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-arm64-v8a.apk
+          name: levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-all
+          path: levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-all.apk
 
       - name: Generate Release Notes
         run: |
@@ -380,7 +380,7 @@ jobs:
           import os, json, glob, subprocess, zipfile, re
 
           build_json = {}
-          apk = "levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-arm64-v8a.apk"
+          apk = "levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-all.apk"
           if os.path.exists(apk):
               filename = os.path.basename(apk)
               changelog = open("release_notes.md").read() if os.path.exists("release_notes.md") else ""
@@ -427,7 +427,7 @@ jobs:
               entry_key = filename.lower()
               asset_obj = {
                   "name": filename,
-                  "arch": "arm64-v8a",
+                  "arch": "all",
                   "ext": ".apk",
                   "os": "Android",
                   "min_sdk": min_sdk,
@@ -466,7 +466,7 @@ jobs:
           prerelease: false
           make_latest: true
           files: |
-            levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-arm64-v8a.apk
+            levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-all.apk
             build.json
           body_path: release_notes.md
         env:
