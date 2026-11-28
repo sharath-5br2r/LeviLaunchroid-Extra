@@ -12,6 +12,7 @@ public class FeatureSettings {
     private boolean memoryEditorEnabled = false;
     private boolean appLevelLoggingEnabled = false;
     private boolean foregroundServiceEnabled = false;
+    private boolean discordRpcEnabled = false;
     private Boolean crashUploadEnabled = true;
     /** Package mirror mode: "on" or "off"; null means auto (region detection). */
     private String pkgMirrorMode;
