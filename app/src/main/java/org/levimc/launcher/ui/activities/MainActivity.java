@@ -558,6 +558,7 @@ public class MainActivity extends BaseActivity {
     }
 
     private void initMiscellaneousSection() {
+        binding.miscCosmosRow.setOnClickListener(v -> startActivity(new Intent(this, CosmosActivity.class)));
         if (CurseForgeClient.isConfigured()) {
             binding.miscCurseforgeRow.setOnClickListener(v -> startActivity(new Intent(this, CurseForgeActivity.class)));
         } else {

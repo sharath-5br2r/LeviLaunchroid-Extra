@@ -472,6 +472,45 @@
                         android:layout_height="wrap_content"
                         android:orientation="vertical">
 
+                        <!-- Cosmos Row -->
+                        <LinearLayout
+                            android:id="@+id/misc_cosmos_row"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingTop="8dp"
+                            android:paddingBottom="8dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <ImageView
+                                android:id="@+id/home_cosmos_icon"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:src="@drawable/ic_cosmos2"
+                                android:scaleType="fitCenter"
+                                android:importantForAccessibility="no" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginStart="8dp"
+                                android:text="@string/cosmos"
+                                android:textSize="13sp"
+                                android:singleLine="true"
+                                android:ellipsize="end" />
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:src="@drawable/ic_ui_chevron_right"
+                                app:tint="@color/text_secondary"
+                                android:importantForAccessibility="no" />
+                        </LinearLayout>
+
                         <!-- CurseForge Row -->
                         <LinearLayout
                             android:id="@+id/misc_curseforge_row"
