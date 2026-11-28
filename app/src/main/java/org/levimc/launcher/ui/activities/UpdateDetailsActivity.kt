@@ -102,7 +102,7 @@ class UpdateDetailsActivity : ComponentActivity() {
         }
     }
 
-    private val misans = FontFamily(Font(R.font.misans))
+    private val misans = FontFamily.Default
     private lateinit var updater: GithubReleaseUpdater
     private lateinit var markwon: Markwon
     private lateinit var notificationPermissionLauncher: ActivityResultLauncher<String>

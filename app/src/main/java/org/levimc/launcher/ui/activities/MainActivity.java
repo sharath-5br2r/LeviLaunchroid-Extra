@@ -705,7 +705,6 @@ public class MainActivity extends BaseActivity {
         gamertag.setText(XboxLiveClient.displayName(friend));
         gamertag.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12);
         gamertag.setTextColor(ContextCompat.getColor(this, R.color.on_surface));
-        gamertag.setTypeface(getResources().getFont(R.font.misans));
         gamertag.setMaxLines(1);
         gamertag.setEllipsize(TextUtils.TruncateAt.END);
 
@@ -713,7 +712,6 @@ public class MainActivity extends BaseActivity {
         presence.setText(XboxLiveClient.presenceLabel(this, friend));
         presence.setTextColor(XboxLiveClient.presenceColor(this, friend));
         presence.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 10);
-        presence.setTypeface(getResources().getFont(R.font.misans));
 
         column.addView(gamertag);
         column.addView(presence);

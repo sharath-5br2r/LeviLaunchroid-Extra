@@ -203,7 +203,6 @@ public class CreateWorldActivity extends BaseActivity {
         label.setText(labelRes);
         label.setTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.on_surface));
         label.setTextSize(13f);
-        label.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this, R.font.misans));
 
         SwitchMaterial switchView = new SwitchMaterial(this);
         switchView.setChecked(initial);

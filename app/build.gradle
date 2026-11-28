@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.google.services)
     alias(libs.plugins.firebase.crashlytics)
 }
@@ -87,6 +88,7 @@ android {
 
     buildFeatures {
         viewBinding true
+        compose true
     }
     buildFeatures {
         prefab true
@@ -212,6 +214,18 @@ dependencies {
     implementation libs.androidx.browser
     implementation libs.xcrash
     implementation libs.play.services.games.v2
+    implementation platform(libs.androidx.compose.bom)
+    implementation libs.androidx.activity.compose
+    implementation libs.androidx.compose.ui
+    implementation libs.androidx.compose.foundation
+    implementation libs.androidx.compose.animation
+    implementation libs.androidx.compose.material3
+    implementation(libs.markwon.core) {
+        exclude group: 'com.atlassian.commonmark'
+    }
+    implementation(libs.markwon.ext.tables) {
+        exclude group: 'com.atlassian.commonmark'
+    }
     testImplementation libs.junit
     androidTestImplementation libs.ext.junit
     androidTestImplementation libs.espresso.core

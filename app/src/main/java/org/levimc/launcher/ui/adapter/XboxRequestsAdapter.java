@@ -101,7 +101,7 @@ public class XboxRequestsAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
             header.setText(context.getString(R.string.xbox_friends_outgoing_section));
             header.setTextColor(context.getColor(R.color.text_secondary));
             header.setTextSize(13);
-            header.setTypeface(ResourcesCompat.getFont(context, R.font.misans), Typeface.BOLD);
+            header.setTypeface(null, Typeface.BOLD);
             return new SectionHolder(header);
         }
 
