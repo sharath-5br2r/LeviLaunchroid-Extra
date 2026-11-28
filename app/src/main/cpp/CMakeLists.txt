@@ -38,5 +38,6 @@ if(CMAKE_ANDROID_ARCH_ABI STREQUAL "x86" OR CMAKE_ANDROID_ARCH_ABI STREQUAL "x86
         VERBATIM
     )
     add_library(maesdk SHARED "${_maesdk_stub}")
+    set_target_properties(maesdk PROPERTIES LINKER_LANGUAGE C)
     target_link_options(maesdk PRIVATE -nostdlib -Wl,-z,max-page-size=16384)
 endif()

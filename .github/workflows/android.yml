@@ -309,13 +309,6 @@ jobs:
           yes | sdkmanager --licenses || true
           sdkmanager "build-tools;35.0.0"
 
-      - name: Setup Xmake
-        uses: xmake-io/github-action-setup-xmake@v1
-        with:
-          xmake-version: "2.9.9"
-          actions-cache-folder: ".xmake-cache"
-          actions-cache-key: "ubuntulinux-ci"
-
       - name: Setup Android NDK
         uses: nttld/setup-ndk@v1
         with:
@@ -325,27 +318,9 @@ jobs:
       - name: Grant Execute Permission to gradlew
         run: chmod +x ./gradlew
 
-      - name: Build APKs
+      - name: Build Release APK
         run: |
-          ./gradlew assembleDebug assembleBeta assembleRelease -PversionName="${{ needs.check.outputs.version_name }}" --stacktrace
-
-      - name: Upload Debug APK
-        uses: actions/upload-artifact@v4.6.2
-        with:
-          name: LeviLaunchroid-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
-
-      - name: Upload Unsigned Release APK
-        uses: actions/upload-artifact@v4.6.2
-        with:
-          name: LeviLaunchroid-release-unsigned-apk
-          path: app/build/outputs/apk/release/*-unsigned.apk
-
-      - name: Upload Beta APK
-        uses: actions/upload-artifact@v4.6.2
-        with:
-          name: LeviLaunchroid-beta-apk
-          path: app/build/outputs/apk/beta/*.apk
+          ./gradlew assembleRelease -PversionName="${{ needs.check.outputs.version_name }}" --stacktrace
 
       - name: Sign Release APK
         uses: kevin-david/zipalign-sign-android-release@v2
