@@ -29,7 +29,11 @@ public final class AppLevelLogSink {
     private static volatile boolean installed;
 
     static {
-        System.loadLibrary("loghook");
+        try {
+            System.loadLibrary("loghook");
+        } catch (UnsatisfiedLinkError e) {
+            installFailed = true;
+        }
     }
 
     private AppLevelLogSink() {}

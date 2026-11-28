@@ -184,7 +184,6 @@ android {
 }
 
 dependencies {
-    implementation libs.shadowhook
     implementation project(':minecraft')
     implementation project(':pojav_controls')
     implementation libs.commonmark
