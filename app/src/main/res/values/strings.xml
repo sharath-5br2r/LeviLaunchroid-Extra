@@ -34,7 +34,6 @@
     <string name="copyright">©2024–2026 LeviMC. All rights reserved.</string>
     <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLaunchroid</string>
     <string name="font_license">This app uses the Misans font.</string>
-    <string name="about_footer_github" translatable="false">GitHub: https://github.com/sang765/LeviDroid-Modder</string>
     <string name="quick_actions_title">Quick Actions</string>
     <string name="content_mgmt_section_title">Content Management</string>
     <string name="misc_section_title">Miscellaneous</string>
@@ -1394,7 +1393,6 @@
     <string name="memory_editor_base_address">MC Base: %1$s</string>
     <string name="memory_editor_base_loading">Loading base address…</string>
 
-    <string name="news_notification_channel_description">New LeviLauncher Modder announcements and important notices</string>
     <string name="mod_config_category_slots">Slots</string>
     <string name="mod_config_category_appearance">Appearance</string>
     <string name="mod_config_category_behavior">Behavior</string>
