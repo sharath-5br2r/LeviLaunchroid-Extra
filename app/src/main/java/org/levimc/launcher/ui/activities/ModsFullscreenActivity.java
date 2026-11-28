@@ -387,7 +387,8 @@ public class ModsFullscreenActivity extends BaseActivity {
     }
 
     private void setupRecyclerView() {
-        inbuiltRecycler = findViewById(R.id.inbuilt_mods_recycler_fullscreen);
+        int inbuiltId = getResources().getIdentifier("inbuilt_mods_recycler_fullscreen", "id", getPackageName());
+        inbuiltRecycler = inbuiltId != 0 ? findViewById(inbuiltId) : null;
         if (inbuiltRecycler != null) {
             List<org.levimc.launcher.core.mods.inbuilt.UnifiedMod> inbuiltMods =
                     org.levimc.launcher.core.mods.inbuilt.InbuiltModuleProvider.load(this);
@@ -878,9 +879,6 @@ public class ModsFullscreenActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (permissionsHandler != null) {
-            permissionsHandler.setActivity(this, permissionResultLauncher);
-        }
         setupViews();
         if (inbuiltAdapter != null) {
             List<org.levimc.launcher.core.mods.inbuilt.UnifiedMod> inbuiltMods =

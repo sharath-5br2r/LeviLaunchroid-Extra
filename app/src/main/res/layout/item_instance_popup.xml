@@ -56,6 +56,7 @@
         android:gravity="center"
         android:textSize="10sp"
         android:textStyle="bold"
+
         android:textColor="@color/primary"
         android:background="@drawable/bg_mod_menu_toggle"
         android:visibility="gone" />
