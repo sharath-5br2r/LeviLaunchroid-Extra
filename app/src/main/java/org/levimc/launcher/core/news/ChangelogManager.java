@@ -146,6 +146,7 @@ public final class ChangelogManager {
 
     private static void addSection(Context context, LinearLayout parent, Section section, List<TextView> translatable) {
         float density = context.getResources().getDisplayMetrics().density;
+        String normalized = section.title == null ? "" : section.title.toLowerCase(java.util.Locale.ROOT);
         TextView title = new TextView(context);
         title.setText(section.title);
         title.setTextColor(context.getColor(R.color.on_surface));

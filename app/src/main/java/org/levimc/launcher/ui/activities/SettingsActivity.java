@@ -65,6 +65,7 @@ import org.levimc.launcher.ui.widget.SegmentedControl;
 import org.levimc.launcher.ui.widget.SettingsNavigationView;
 import org.levimc.launcher.ui.widget.UiKit;
 import org.levimc.launcher.util.GithubReleaseUpdater;
+import org.levimc.launcher.core.discord.DiscordRpcManager;
 import org.levimc.launcher.util.LanguageManager;
 import org.levimc.launcher.util.LauncherBackgroundController;
 import org.levimc.launcher.util.LauncherStorage;

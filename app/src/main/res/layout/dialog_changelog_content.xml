@@ -14,16 +14,43 @@
         android:paddingEnd="4dp"
         android:paddingBottom="6dp">
 
-        <TextView
-            android:id="@+id/changelog_version"
-            android:layout_width="wrap_content"
-            android:layout_height="22dp"
-            android:background="@drawable/bg_news_category"
-            android:gravity="center"
-            android:paddingHorizontal="10dp"
-            android:textColor="@color/primary"
-            android:textSize="10sp"
-            android:textStyle="bold" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/changelog_version"
+                android:layout_width="wrap_content"
+                android:layout_height="22dp"
+                android:background="@drawable/bg_news_category"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:textColor="@color/primary"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/changelog_translate"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:text="@string/changelog_translate"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/changelog_headline"
