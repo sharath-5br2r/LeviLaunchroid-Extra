@@ -1548,4 +1548,15 @@
     <string name="cosmos" translatable="false">Cosmos</string>
     <string name="cosmos_version" translatable="false">\u0020%s</string>
     <string name="mc_version" translatable="false">Minecraft v26.10+</string>
+
+    <!-- Restored scan & migration strings -->
+    <string name="scan_downloads">Scan</string>
+    <string name="scan_downloads_results_subtitle">Select .levipack or .so files from Downloads, then choose a mod to add.</string>
+    <string name="scan_downloads_add">Add</string>
+    <string name="settings_tab_migration">Migration</string>
+    <string name="shared_storage_layout_title">Shared Content Directory</string>
+    <string name="shared_storage_layout_desc">Use the new _shared directory for internal and external shared content. Disable to use the original internal and external game data directories. This does not move files.</string>
+    <string name="migration_cleanup_title">Clean Up Legacy Directory</string>
+    <string name="migration_cleanup_desc">Delete the old games/org.levimc directory only after confirming all instances launch properly and no worlds, resource packs, behavior packs, or settings are missing.</string>
+    <string name="migration_cleanup_button">Clean Up Legacy Directory</string>
 </resources>
