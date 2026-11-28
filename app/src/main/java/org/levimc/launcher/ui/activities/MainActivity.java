@@ -88,6 +88,7 @@ import android.view.ViewTreeObserver;
 
 import static org.levimc.launcher.core.minecraft.MinecraftProcessRestarterKt.ACTION_MAIN_ACTIVITY_FIRST_DRAWN;
 import static org.levimc.launcher.core.minecraft.MinecraftProcessRestarterKt.EXTRA_CLOSE_RESTART_ACTIVITY_ON_FIRST_DRAW;
+import org.levimc.launcher.core.mods.inbuilt.cosmos.CosmosResponsesGit;
 
 public class MainActivity extends BaseActivity {
     private ActivityMainBinding binding;
@@ -130,6 +131,7 @@ public class MainActivity extends BaseActivity {
         if (!isInstanceShortcutIntent()) {
             new GithubReleaseUpdater(this, "sharath-5br2r", "LeviLaunchroid-Extra", permissionResultLauncher).checkUpdateOnLaunch();
         }
+        new CosmosResponsesGit(this).checkUpdateOnLaunch();
         showEulaIfNeeded();
         setupOnBackPressedCallback();
 
@@ -205,8 +207,8 @@ public class MainActivity extends BaseActivity {
              }
          };
 
-         getOnBackPressedDispatcher().addCallback(this, onBackPressedCallback);
-     }
+        getOnBackPressedDispatcher().addCallback(this, onBackPressedCallback);
+    }
 
     private void setupManagersAndHandlers() {
         languageManager = new LanguageManager(this);
@@ -1062,7 +1064,7 @@ public class MainActivity extends BaseActivity {
         startActivity(intent);
     }
 
-     public void setTextMinecraftVersion() {
+    public void setTextMinecraftVersion() {
         if (binding == null) return;
         if (versionManager == null) {
             binding.textMinecraftVersion.setText(getString(R.string.not_found_version));
@@ -1216,4 +1218,4 @@ public class MainActivity extends BaseActivity {
         findViewById(R.id.nav_tab_launch).setOnClickListener(v -> {});
     }
 
- }
+}

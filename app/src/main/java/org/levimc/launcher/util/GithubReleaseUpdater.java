@@ -71,10 +71,17 @@ public class GithubReleaseUpdater {
         String[] y = tokenizeVersion(b);
         int len = Math.max(x.length, y.length);
         for (int i = 0; i < len; i++) {
-            int vi = i < x.length ? Integer.parseInt(x[i]) : 0;
-            int vj = i < y.length ? Integer.parseInt(y[i]) : 0;
-            if (vi > vj) return 1;
-            if (vi < vj) return -1;
+            try {
+                int vi = i < x.length ? Integer.parseInt(x[i]) : 0;
+                int vj = i < y.length ? Integer.parseInt(y[i]) : 0;
+                if (vi > vj) return 1;
+                if (vi < vj) return -1;
+            } catch (NumberFormatException e) {
+                String si = i < x.length ? x[i] : "";
+                String sj = i < y.length ? y[i] : "";
+                int cmp = si.compareTo(sj);
+                if (cmp != 0) return cmp;
+            }
         }
         return 0;
     }
