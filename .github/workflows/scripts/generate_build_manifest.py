@@ -32,19 +32,12 @@ def main():
             if match:
                 data[key] = match.group(1).split() if key.endswith("s") else match.group(1)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    applied = [
-        "Removed Google Play store verification requirement",
-        "Removed package name lock",
-        "Restored memory editor feature",
-        "Removed forced version isolation",
-        "CurseForge API integration",
-    ]
     file_data = {
         "name": "levilaunchroid-extra", "version": version,
         "appKey": "levilaunchroid-extra", "appName": "LeviLaunchroid Extra",
-        "arch": "arm64-v8a", "fileType": "APK", "brandKey": None, "brandName": None,
+        "arch": "all", "fileType": "APK", "brandKey": None, "brandName": None,
         "variant": None, "subVariant": None, "packageName": "org.levimc.launcher",
-        "patchSources": [], "changelogs": [], "appliedPatches": applied,
+        "patchSources": [], "changelogs": [],
         "originBuild": version, "publishedAt": now,
     }
     for key in ("minSdk", "versionCode", "densities", "nativeLibraries"):

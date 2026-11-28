@@ -454,7 +454,7 @@ jobs:
       - name: Convert build.json to release manifest
         env:
           RELEASE_VERSION: ${{ needs.check.outputs.version_name }}
-          APK_FILE: levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-arm64-v8a.apk
+          APK_FILE: levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-all.apk
         run: python3 .github/workflows/scripts/generate_build_manifest.py
 
       - name: Create GitHub Release
