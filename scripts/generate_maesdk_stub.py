@@ -1,3 +1,5 @@
+import argparse
+import shutil
 import subprocess
 import sys
 
@@ -6,12 +8,33 @@ def fail(message):
     raise SystemExit(message)
 
 
+def find_readelf():
+    for candidate in ("readelf", "llvm-readelf"):
+        path = shutil.which(candidate)
+        if path:
+            return path
+    return None
+
+
 def main():
-    if len(sys.argv) != 3:
-        fail("usage: generate_maesdk_stub.py <libmaesdk.so> <out.S>")
-    source, out_path = sys.argv[1], sys.argv[2]
+    parser = argparse.ArgumentParser(description="Generate a no-op maesdk assembly stub.")
+    parser.add_argument("source", help="Path to reference libmaesdk.so")
+    parser.add_argument("out_path", help="Output .S assembly file")
+    parser.add_argument(
+        "--arch",
+        choices=("arm", "x86", "x86_64"),
+        default="arm",
+        help="Target assembly architecture (default: arm)",
+    )
+    parser.add_argument("--readelf", default=None, help="Path to readelf / llvm-readelf")
+    args = parser.parse_args()
+
+    readelf_bin = args.readelf or find_readelf()
+    if not readelf_bin:
+        fail("readelf / llvm-readelf not found")
+
     dump = subprocess.run(
-        ["readelf", "--dyn-syms", "-W", source],
+        [readelf_bin, "--dyn-syms", "-W", args.source],
         capture_output=True,
         text=True,
     )
@@ -49,39 +72,51 @@ def main():
             objects.append((name, size))
     if not funcs and not objects:
         fail("no defined symbols found")
-    text = [".arm", ".section .text", "__maesdk_stub_noop:", "    bx lr"]
+
+    if args.arch == "arm":
+        text = [".arm", ".section .text", "__maesdk_stub_noop:", "    bx lr"]
+        type_prefix = "%"
+        ptr_size = 4
+        ptr_dir = ".word"
+        fn_body = ["    mov r0, #0", "    bx lr"]
+    else:
+        text = [".section .text", "__maesdk_stub_noop:", "    ret"]
+        type_prefix = "@"
+        ptr_size = 8 if args.arch == "x86_64" else 4
+        ptr_dir = ".quad" if args.arch == "x86_64" else ".long"
+        fn_body = ["    xor %eax, %eax", "    ret"]
+
     vtables = ['.section .data.rel.ro,"aw"']
     rodata = [".section .rodata"]
     for name, size in funcs:
         text.append(f".global {name}")
-        text.append(f".type {name}, %function")
+        text.append(f".type {name}, {type_prefix}function")
         text.append(f"{name}:")
-        text.append("    mov r0, #0")
-        text.append("    bx lr")
+        text.extend(fn_body)
         text.append(f".size {name}, .-{name}")
     for name, size in objects:
         if name.startswith(("_ZTV", "_ZTT", "_ZTC")):
             vtables.append(f".global {name}")
-            vtables.append(f".type {name}, %object")
-            vtables.append(".balign 4")
+            vtables.append(f".type {name}, {type_prefix}object")
+            vtables.append(f".balign {ptr_size}")
             vtables.append(f"{name}:")
-            words = size // 4
+            words = size // ptr_size
             vtables.append(f"    .rept {words}")
-            vtables.append("    .word __maesdk_stub_noop")
+            vtables.append(f"    {ptr_dir} __maesdk_stub_noop")
             vtables.append("    .endr")
-            vtables.append(f"    .zero {size % 4}")
+            vtables.append(f"    .zero {size % ptr_size}")
             vtables.append(f".size {name}, {size}")
         else:
             rodata.append(f".global {name}")
-            rodata.append(f".type {name}, %object")
-            rodata.append(".balign 4")
+            rodata.append(f".type {name}, {type_prefix}object")
+            rodata.append(f".balign {ptr_size}")
             rodata.append(f"{name}:")
             rodata.append(f"    .zero {size}")
             rodata.append(f".size {name}, {size}")
-    payload = text + vtables + rodata + ['.section .note.GNU-stack,"",%progbits']
-    with open(out_path, "w", encoding="utf-8") as out:
+    payload = text + vtables + rodata + [f'.section .note.GNU-stack,"",{type_prefix}progbits']
+    with open(args.out_path, "w", encoding="utf-8") as out:
         out.write("\n".join(payload) + "\n")
-    print(f"{len(funcs)} functions, {len(objects)} objects -> {out_path}")
+    print(f"{len(funcs)} functions, {len(objects)} objects -> {args.out_path}")
 
 
 if __name__ == "__main__":
