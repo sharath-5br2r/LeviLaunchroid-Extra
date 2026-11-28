@@ -605,8 +605,6 @@
     <!-- Crash & Diagnostics -->
     <string name="crash_title">O aplicativo falhou</string>
     <string name="crash_upload">Enviar relatório de falha</string>
-    <string name="discord_rich_presence">Discord Rich Presence</string>
-    <string name="discord_rich_presence_desc">Mostrar a atividade do launcher, a versão do Minecraft e o tempo decorrido no Discord</string>
     <string name="crash_details_title">Detalhes da falha</string>
     <string name="crash_back_to_main">Voltar ao Início</string>
     <string name="crash_share_log">Compartilhar Log</string>

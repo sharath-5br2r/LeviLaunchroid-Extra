@@ -11,7 +11,6 @@ public class FeatureSettings {
     private boolean memoryEditorEnabled = false;
     private boolean foregroundServiceEnabled = false;
     private Boolean crashUploadEnabled = true;
-    private boolean discordRichPresenceEnabled = true;
     /** Package mirror mode: "on" or "off"; null means auto (region detection). */
     private String pkgMirrorMode;
     /** Whether packages' hook scripts run; null means true. */
@@ -58,8 +57,6 @@ public class FeatureSettings {
     public boolean isMemoryEditorEnabled() { return memoryEditorEnabled; }
     public void setMemoryEditorEnabled(boolean enabled) { this.memoryEditorEnabled = enabled; autoSave(); }
 
-    public boolean isDiscordRichPresenceEnabled() { return discordRichPresenceEnabled; }
-    public void setDiscordRichPresenceEnabled(boolean enabled) { this.discordRichPresenceEnabled = enabled; autoSave(); }
 
     public String getPkgMirrorMode() { return pkgMirrorMode; }
     public void setPkgMirrorMode(String mode) { this.pkgMirrorMode = mode; autoSave(); }

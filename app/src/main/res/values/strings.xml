@@ -605,8 +605,6 @@
     <!-- Crash & Diagnostics -->
     <string name="crash_title">Application crashed</string>
     <string name="crash_upload">Crash report upload</string>
-    <string name="discord_rich_presence">Discord Rich Presence</string>
-    <string name="discord_rich_presence_desc">Show launcher activity, Minecraft version, and elapsed time on Discord</string>
     <string name="crash_details_title">Crash details</string>
     <string name="crash_back_to_main">Back to Home</string>
     <string name="crash_share_log">Share Log</string>

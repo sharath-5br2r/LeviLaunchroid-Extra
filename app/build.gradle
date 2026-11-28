@@ -11,19 +11,6 @@ if (localPropertiesFile.exists()) {
     localProperties.load(new FileInputStream(localPropertiesFile))
 }
 
-def discordProperties = new Properties()
-def discordPropertiesFile = rootProject.file('discord.properties')
-if (discordPropertiesFile.exists()) {
-    discordPropertiesFile.withInputStream { discordProperties.load(it) }
-}
-def discordApplicationId = providers.gradleProperty('discord.application_id')
-        .getOrElse(discordProperties.getProperty('application_id', '0')).trim()
-if (!(discordApplicationId ==~ /[0-9]+/) ||
-        new BigInteger(discordApplicationId) > BigInteger.valueOf(Long.MAX_VALUE)) {
-    throw new GradleException('discord.application_id must be a numeric Discord Application ID, or 0 to disable the integration.')
-}
-discordApplicationId = new BigInteger(discordApplicationId).toString()
-def discordLargeImage = providers.gradleProperty('discord.large_image')
         .getOrElse(discordProperties.getProperty('large_image', '')).trim()
 
 def curseForgeApiKey = localProperties.getProperty('curseforge.api_key', '').trim()
@@ -86,8 +73,6 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         // curseforge official launcher key
         buildConfigField "String", "CURSEFORGE_API_KEY", "\"${localProperties.getProperty('curseforge.api_key', '\$2a\$10\$bL4bIL5pUWqfcO7KQtnMReakwtfHbNKh6v1uTpKlzhwoueEJQnPnm')}\""
-        buildConfigField 'long', 'DISCORD_APPLICATION_ID', "${discordApplicationId}L"
-        buildConfigField 'String', 'DISCORD_LARGE_IMAGE', groovy.json.JsonOutput.toJson(discordLargeImage)
         buildConfigField 'boolean', 'SKIP_PLAY_STORE_CHECK', 'false'
         ndk {
             //noinspection ChromeOsAbiSupport
@@ -199,7 +184,6 @@ android {
 }
 
 dependencies {
-    implementation files('libs/discord_partner_sdk.aar')
     implementation project(':minecraft')
     implementation project(':pojav_controls')
     implementation libs.commonmark
